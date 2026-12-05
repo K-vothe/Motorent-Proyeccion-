@@ -468,8 +468,24 @@
   }
   .notif-dropdown,
   .profile-dropdown {
-    width: min(312px, calc(100vw - 24px));
-    right: -6px;
+    position: fixed;
+    top: 72px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: 420px;
+    margin-left: auto;
+    box-sizing: border-box;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+  .notif-list {
+    max-height: calc(100vh - 190px);
+  }
+  .notif-title,
+  .notif-desc {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .switch-confirm-actions {
     flex-direction: column-reverse;
