@@ -166,9 +166,19 @@ export const listarRentasPorUsuario = async (userId: string, rol: string) => {
         select: {
           id: true,
           amount: true,
+          amountInCents: true,
+          currency: true,
+          provider: true,
           method: true,
           reference: true,
+          externalTransactionId: true,
           status: true,
+          escrowStatus: true,
+          platformFeeAmount: true,
+          ownerNetAmount: true,
+          payoutReference: true,
+          releasedAt: true,
+          failureReason: true,
           paidAt: true,
         },
       },
@@ -234,17 +244,57 @@ export const registrarPago = async (
     reference: string;
     status: string;
     paidAt: Date;
+    platformFeeAmount?: number;
+    ownerNetAmount?: number;
   }
 ) =>
   prisma.$transaction(async (tx) => {
-    const pago = await tx.payment.create({
-      data: { rentalId, ...data },
+    const amountInCents = Math.round(data.amount * 100);
+    const platformFeeAmount =
+      typeof data.platformFeeAmount === "number"
+        ? data.platformFeeAmount
+        : Math.round(data.amount * 0.15);
+    const ownerNetAmount =
+      typeof data.ownerNetAmount === "number"
+        ? data.ownerNetAmount
+        : data.amount - platformFeeAmount;
+
+    const pago = await tx.payment.upsert({
+      where: { rentalId },
+      create: {
+        rentalId,
+        amount: data.amount,
+        amountInCents,
+        currency: "COP",
+        provider: "SANDBOX_DIRECT",
+        method: data.method,
+        reference: data.reference,
+        status: data.status,
+        escrowStatus: "HELD_IN_ESCROW",
+        platformFeeAmount,
+        ownerNetAmount,
+        paidAt: data.paidAt,
+      },
+      update: {
+        amount: data.amount,
+        amountInCents,
+        currency: "COP",
+        provider: "SANDBOX_DIRECT",
+        method: data.method,
+        reference: data.reference,
+        status: data.status,
+        escrowStatus: "HELD_IN_ESCROW",
+        platformFeeAmount,
+        ownerNetAmount,
+        paidAt: data.paidAt,
+      },
       select: {
         id: true,
         amount: true,
         method: true,
         reference: true,
         status: true,
+        escrowStatus: true,
         paidAt: true,
       },
     });
@@ -314,6 +364,10 @@ export const registrarActaDevolucion = async (
       where: { id: motoId },
       data: { status: "AVAILABLE", KM: datos.mileage },
     });
+    await tx.payment.updateMany({
+      where: { rentalId, status: "APPROVED", escrowStatus: "HELD_IN_ESCROW" },
+      data: { escrowStatus: "READY_FOR_PAYOUT" },
+    });
     return acta;
   });
 
@@ -338,6 +392,10 @@ export const cancelarRenta = async (
     if (liberarMoto) {
       await tx.moto.update({ where: { id: motoId }, data: { status: "AVAILABLE" } });
     }
+    await tx.payment.updateMany({
+      where: { rentalId, status: "APPROVED", escrowStatus: "HELD_IN_ESCROW" },
+      data: { status: "REFUNDED", escrowStatus: "REFUNDED_ON_CANCEL" },
+    });
     return renta;
   });
 
@@ -369,6 +427,10 @@ export const registrarIncidente = async (
       where: { id: motoId },
       data: { status: motoStatus },
       select: { id: true, status: true },
+    }),
+    prisma.payment.updateMany({
+      where: { rentalId, status: "APPROVED", escrowStatus: "HELD_IN_ESCROW" },
+      data: { escrowStatus: "FROZEN_INCIDENT" },
     }),
   ]);
   return { renta, moto };

@@ -272,7 +272,7 @@ async function main() {
 
   await prisma.renter.upsert({
     where: { idUser: sofiaPendiente.id },
-    update: {},
+    update: { estadoVerificacion: "PENDING", motivoRechazo: null, fechaVerificacion: null },
     create: {
       idUser: sofiaPendiente.id,
       cedulaNumero: "1095443322",

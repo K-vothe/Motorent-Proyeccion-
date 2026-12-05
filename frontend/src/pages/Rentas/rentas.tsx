@@ -10,15 +10,22 @@ import {
 import { EmptyState, SkeletonRentasList, useToast } from "../../components/UiFeedback";
 import {
   cancelarRentaApi,
+  confirmarSandboxWompiApi,
   firmarContratoApi,
+  iniciarCheckoutWompiApi,
+  liquidarPagoAdminApi,
   obtenerClausulas,
+  obtenerLiquidacionesAdminApi,
+  obtenerMisIngresosEscrowApi,
   obtenerMisRentas,
-  pagarRentaApi,
   registrarDevolucionApi,
   registrarEntregaApi,
   reportarIncidenteApi,
   type ClausulaApi,
   type RentaApi,
+  type ResumenEscrowOwnerApi,
+  type ResumenLiquidacionesAdminApi,
+  type SesionCheckoutWompi,
 } from "../../services/rentas.service";
 import { enviarResena } from "../../services/resenas.service";
 import {
@@ -27,19 +34,28 @@ import {
 } from "../../utils/resenas.utils";
 import {
   calcularPasoCicloRenta,
+  ETIQUETAS_ESCROW,
   ETIQUETAS_ESTADO_RENTA,
   ETIQUETAS_INCIDENTE,
-  METODOS_PAGO,
+  METODOS_CHECKOUT_WOMPI,
   PASOS_CICLO_RENTA,
   validarFormularioActa,
   validarFormularioIncidente,
-  type MetodoPago,
+  type MetodoCheckoutWompi,
   type TipoIncidente,
 } from "../../utils/rentas.utils";
 import "./rentas.css";
 
 type FiltroTab = "TODAS" | "EN_CURSO" | "COMPLETADAS" | "CERRADAS";
-type TipoPanel = "contrato" | "pago" | "pickup" | "return" | "incidente" | "cancelar" | "evaluar";
+type TipoPanel =
+  | "contrato"
+  | "pago"
+  | "pickup"
+  | "return"
+  | "incidente"
+  | "cancelar"
+  | "evaluar"
+  | "liquidar";
 
 function formatearFecha(fecha: string) {
   return new Date(fecha).toLocaleDateString("es-CO", {
@@ -104,7 +120,13 @@ function Rentas() {
   // Estados de formularios del ciclo de vida
   const [aceptoClausulas, setAceptoClausulas] = useState(false);
   const [obsContrato, setObsContrato] = useState("");
-  const [metodoPago, setMetodoPago] = useState<MetodoPago>("PSE");
+  const [metodoPago, setMetodoPago] = useState<MetodoCheckoutWompi>("PSE");
+  const [sesionCheckout, setSesionCheckout] = useState<SesionCheckoutWompi | null>(null);
+  const [cargandoCheckout, setCargandoCheckout] = useState(false);
+  const [payoutRefManual, setPayoutRefManual] = useState("");
+  const [resumenEscrowOwner, setResumenEscrowOwner] = useState<ResumenEscrowOwnerApi | null>(null);
+  const [resumenAdminPagos, setResumenAdminPagos] =
+    useState<ResumenLiquidacionesAdminApi | null>(null);
   const [actaKm, setActaKm] = useState("");
   const [actaFuel, setActaFuel] = useState("100");
   const [actaObs, setActaObs] = useState("");
@@ -127,7 +149,19 @@ function Rentas() {
     if (!resRentas.ok) {
       setErrorCarga(resRentas.mensaje);
     } else {
-      setRentas(resRentas.data ?? []);
+      const lista = resRentas.data ?? [];
+      setRentas(lista);
+
+      const tieneComoAdmin = lista.some((r) => r.rolEnRenta === "ADMIN");
+      const tieneComoOwner = lista.some((r) => r.rolEnRenta === "OWNER");
+
+      if (tieneComoAdmin) {
+        const resAdm = await obtenerLiquidacionesAdminApi();
+        if (resAdm.ok && resAdm.data) setResumenAdminPagos(resAdm.data);
+      } else if (tieneComoOwner) {
+        const resOwn = await obtenerMisIngresosEscrowApi();
+        if (resOwn.ok && resOwn.data) setResumenEscrowOwner(resOwn.data);
+      }
     }
     if (resClausulas.ok && resClausulas.data) {
       setClausulas(resClausulas.data);
@@ -142,6 +176,18 @@ function Rentas() {
     return () => window.clearTimeout(id);
   }, [cargarDatos]);
 
+  async function prepararCheckoutWompi(rentaId: string, metodo: MetodoCheckoutWompi) {
+    setCargandoCheckout(true);
+    setErrorAccion("");
+    const res = await iniciarCheckoutWompiApi(rentaId, metodo);
+    setCargandoCheckout(false);
+    if (!res.ok || !res.data) {
+      setErrorAccion(res.mensaje);
+      return;
+    }
+    setSesionCheckout(res.data);
+  }
+
   function abrirPanel(renta: RentaApi, tipo: TipoPanel) {
     setErrorAccion("");
     setAvisoGlobal("");
@@ -149,6 +195,8 @@ function Rentas() {
     setAceptoClausulas(false);
     setObsContrato("");
     setMetodoPago("PSE");
+    setSesionCheckout(null);
+    setPayoutRefManual("");
     const pickup = renta.handovers.find((h) => h.type === "PICKUP");
     const kmSugerido = pickup ? Math.max(pickup.mileage, renta.moto.KM) : renta.moto.KM;
     setActaKm(String(kmSugerido));
@@ -160,6 +208,10 @@ function Rentas() {
     setRatingMoto(5);
     setRatingContraparte(5);
     setComentarioEval("");
+
+    if (tipo === "pago") {
+      void prepararCheckoutWompi(renta.id, "PSE");
+    }
   }
 
   function cerrarPanel() {
@@ -187,17 +239,47 @@ function Rentas() {
     await cargarDatos();
   }
 
-  async function ejecutarPago(rentaId: string) {
+  async function ejecutarConfirmacionSandbox(
+    rentaId: string,
+    outcome: "APPROVED" | "DECLINED"
+  ) {
     setEnviando(true);
     setErrorAccion("");
-    const res = await pagarRentaApi(rentaId, metodoPago);
+    const res = await confirmarSandboxWompiApi(rentaId, metodoPago, outcome);
+    setEnviando(false);
+    if (!res.ok) {
+      setErrorAccion(res.mensaje);
+      return;
+    }
+
+    if (outcome === "DECLINED") {
+      setErrorAccion(
+        "Transacción rechazada por el banco (Webhook DECLINED verificado). Puedes elegir otro medio y reintentar."
+      );
+      await cargarDatos();
+      void prepararCheckoutWompi(rentaId, metodoPago);
+      return;
+    }
+
+    cerrarPanel();
+    const msg =
+      "Pago verificado vía Webhook SHA-256 y retenido en custodia Escrow. Moto reservada para entrega (PICKUP).";
+    setAvisoGlobal(msg);
+    mostrarToast(msg);
+    await cargarDatos();
+  }
+
+  async function ejecutarLiquidacionOwner(paymentId: string) {
+    setEnviando(true);
+    setErrorAccion("");
+    const res = await liquidarPagoAdminApi(paymentId, payoutRefManual.trim() || undefined);
     setEnviando(false);
     if (!res.ok) {
       setErrorAccion(res.mensaje);
       return;
     }
     cerrarPanel();
-    const msg = "Pago confirmado. La moto quedó reservada y lista para entrega (PICKUP).";
+    const msg = `Fondos liberados al propietario (85%) · Comprobante ${res.data?.payoutReference ?? "registrado"}.`;
     setAvisoGlobal(msg);
     mostrarToast(msg);
     await cargarDatos();
@@ -361,6 +443,59 @@ function Rentas() {
           </div>
         )}
 
+        {/* RESUMEN FINANCIERO ESCROW (ADMIN O PROPIETARIO) */}
+        {resumenAdminPagos && (
+          <section className="escrow-kpi-strip" aria-label="Resumen contable MotoRent">
+            <div className="escrow-kpi-card escrow-kpi-card--highlight">
+              <span className="escrow-kpi-label">Ingresos netos MotoRent (15%)</span>
+              <strong>
+                ${resumenAdminPagos.kpis.ingresosNetosMotoRent.toLocaleString("es-CO")} COP
+              </strong>
+            </div>
+            <div className="escrow-kpi-card">
+              <span className="escrow-kpi-label">Volumen bruto procesado</span>
+              <strong>
+                ${resumenAdminPagos.kpis.volumenBrutoAprobado.toLocaleString("es-CO")} COP
+              </strong>
+            </div>
+            <div className="escrow-kpi-card">
+              <span className="escrow-kpi-label">En custodia Escrow activa</span>
+              <strong>
+                ${resumenAdminPagos.kpis.custodiaActivaEscrow.toLocaleString("es-CO")} COP
+              </strong>
+            </div>
+            <div className="escrow-kpi-card">
+              <span className="escrow-kpi-label">Listo por dispersar a dueños (85%)</span>
+              <strong>
+                ${resumenAdminPagos.kpis.pendienteLiquidarOwners.toLocaleString("es-CO")} COP
+              </strong>
+            </div>
+          </section>
+        )}
+
+        {!resumenAdminPagos && resumenEscrowOwner && (
+          <section className="escrow-kpi-strip" aria-label="Tu billetera de propietario">
+            <div className="escrow-kpi-card">
+              <span className="escrow-kpi-label">Retenido en custodia (rentas activas)</span>
+              <strong>
+                ${resumenEscrowOwner.retenidoEnEscrow.toLocaleString("es-CO")} COP
+              </strong>
+            </div>
+            <div className="escrow-kpi-card escrow-kpi-card--highlight">
+              <span className="escrow-kpi-label">Listo para dispersión (tu 85%)</span>
+              <strong>
+                ${resumenEscrowOwner.listoParaDispersar.toLocaleString("es-CO")} COP
+              </strong>
+            </div>
+            <div className="escrow-kpi-card">
+              <span className="escrow-kpi-label">Transferido a tu cuenta</span>
+              <strong>
+                ${resumenEscrowOwner.transferidoACuenta.toLocaleString("es-CO")} COP
+              </strong>
+            </div>
+          </section>
+        )}
+
         {pendientesEvaluacion.length > 0 && (
           <div className="rentas-pending-eval" role="status">
             <IconAlert size={18} />
@@ -452,6 +587,14 @@ function Rentas() {
                 renta.status === "ACTIVE";
               const puedeCancelar = renta.status === "PENDING" || renta.status === "PAID";
               const puedeIncidente = renta.status === "PAID" || renta.status === "ACTIVE";
+              const puedeLiquidar =
+                renta.rolEnRenta === "ADMIN" &&
+                renta.payment?.status === "APPROVED" &&
+                renta.payment?.escrowStatus === "READY_FOR_PAYOUT";
+              const infoEscrow =
+                renta.payment?.escrowStatus && renta.payment.escrowStatus !== "NONE"
+                  ? ETIQUETAS_ESCROW[renta.payment.escrowStatus]
+                  : null;
               const panelDeEsta = panel?.rentaId === renta.id ? panel.tipo : null;
 
               return (
@@ -528,12 +671,22 @@ function Rentas() {
                       </span>
                     </div>
                     <div>
-                      <span className="renta-meta-label">Pago</span>
+                      <span className="renta-meta-label">Pago y custodia</span>
                       <span className="renta-meta-val">
                         {renta.payment
-                          ? `${renta.payment.method} (${renta.payment.reference})`
-                          : "Pendiente"}
+                          ? renta.payment.status === "APPROVED"
+                            ? `${renta.payment.method} · ${renta.payment.reference}`
+                            : `${renta.payment.status} · ${renta.payment.reference}`
+                          : "Pendiente de checkout"}
                       </span>
+                      {infoEscrow && (
+                        <span className={`escrow-pill ${infoEscrow.clase}`}>
+                          {infoEscrow.texto}
+                          {renta.payment?.payoutReference
+                            ? ` · ${renta.payment.payoutReference}`
+                            : ""}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -590,8 +743,19 @@ function Rentas() {
                         className="renta-btn renta-btn-primary"
                         onClick={() => abrirPanel(renta, "pago")}
                       >
+                        <IconShieldCheck size={15} />
+                        Pagar con Wompi (Escrow)
+                      </button>
+                    )}
+
+                    {puedeLiquidar && (
+                      <button
+                        type="button"
+                        className="renta-btn renta-btn-primary"
+                        onClick={() => abrirPanel(renta, "liquidar")}
+                      >
                         <IconCheckCircle size={15} />
-                        Confirmar pago
+                        Dispersar 85% al dueño
                       </button>
                     )}
 
@@ -709,31 +873,143 @@ function Rentas() {
 
                   {panelDeEsta === "pago" && (
                     <div className="renta-action-panel">
-                      <h3>Confirmar pago (${renta.total.toLocaleString("es-CO")} COP)</h3>
+                      <div className="wompi-checkout-head">
+                        <div>
+                          <span className="wompi-security-badge">
+                            PCI-DSS v4.0 SAQ-A · SHA-256 · ESCROW PROTEGIDO
+                          </span>
+                          <h3>Checkout seguro Wompi (${renta.total.toLocaleString("es-CO")} COP)</h3>
+                        </div>
+                      </div>
+
                       <p className="renta-panel-help">
-                        Selecciona el método de pago para confirmar la reserva (pasarela simulada en
-                        entorno MVP).
+                        Tu dinero queda protegido en custodia (Escrow MotoRent): el propietario solo
+                        recibe su 85% (${renta.ownerEarnings.toLocaleString("es-CO")} COP) cuando la
+                        motocicleta es devuelta y cerrada con acta. MotoRent percibe el 15% ($
+                        {renta.platformFee.toLocaleString("es-CO")} COP) por respaldo tecnológico.
                       </p>
-                      <select
+
+                      <label className="wompi-field-label">
+                        <span>Medio de pago digital autorizado</span>
+                        <select
+                          className="renta-input"
+                          value={metodoPago}
+                          disabled={cargandoCheckout || enviando}
+                          onChange={(e) => {
+                            const nuevo = e.target.value as MetodoCheckoutWompi;
+                            setMetodoPago(nuevo);
+                            void prepararCheckoutWompi(renta.id, nuevo);
+                          }}
+                        >
+                          {METODOS_CHECKOUT_WOMPI.map((m) => (
+                            <option key={m.valor} value={m.valor}>
+                              {m.etiqueta}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+
+                      {cargandoCheckout ? (
+                        <p className="renta-panel-help">
+                          Generando orden firmada con SHA-256 e Idempotency-Key...
+                        </p>
+                      ) : (
+                        sesionCheckout && (
+                          <div className="wompi-integrity-box">
+                            <div>
+                              <span>Referencia única:</span>
+                              <code>{sesionCheckout.reference}</code>
+                            </div>
+                            <div>
+                              <span>Firma de integridad SHA-256:</span>
+                              <code>{sesionCheckout.integritySignature.slice(0, 24)}…</code>
+                            </div>
+                            <div>
+                              <span>Ambiente:</span>
+                              <strong>
+                                {sesionCheckout.environment === "sandbox"
+                                  ? "Wompi Sandbox (Pruebas certificadas)"
+                                  : "Wompi Producción"}
+                              </strong>
+                            </div>
+                          </div>
+                        )
+                      )}
+
+                      {errorAccion && <p className="renta-error-inline">{errorAccion}</p>}
+
+                      <div className="renta-panel-btns">
+                        {sesionCheckout?.sandboxAvailable && (
+                          <>
+                            <button
+                              type="button"
+                              className="renta-btn renta-btn-primary"
+                              disabled={enviando || cargandoCheckout}
+                              onClick={() => ejecutarConfirmacionSandbox(renta.id, "APPROVED")}
+                            >
+                              {enviando
+                                ? "Verificando Webhook..."
+                                : "Aprobar en Wompi Sandbox (Webhook SHA-256)"}
+                            </button>
+                            <button
+                              type="button"
+                              className="renta-btn renta-btn-ghost"
+                              disabled={enviando || cargandoCheckout}
+                              onClick={() => ejecutarConfirmacionSandbox(renta.id, "DECLINED")}
+                            >
+                              Simular rechazo bancario
+                            </button>
+                          </>
+                        )}
+
+                        {sesionCheckout && (
+                          <a
+                            href={sesionCheckout.checkoutUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="renta-btn renta-btn-ghost"
+                          >
+                            Abrir pasarela externa Wompi ↗
+                          </a>
+                        )}
+
+                        <button
+                          type="button"
+                          className="renta-btn renta-btn-ghost"
+                          onClick={cerrarPanel}
+                        >
+                          Cerrar
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {panelDeEsta === "liquidar" && renta.payment && (
+                    <div className="renta-action-panel">
+                      <h3>Dispersar ganancias al propietario (85% neto)</h3>
+                      <p className="renta-panel-help">
+                        La devolución (RETURN) ya fue verificada. Se liberarán{" "}
+                        <strong>${renta.ownerEarnings.toLocaleString("es-CO")} COP</strong> a{" "}
+                        <strong>{renta.propietario?.nombre ?? "Propietario"}</strong> y quedarán{" "}
+                        <strong>${renta.platformFee.toLocaleString("es-CO")} COP</strong> (15%)
+                        contabilizados como ingreso neto de MotoRent.
+                      </p>
+                      <input
+                        type="text"
                         className="renta-input"
-                        value={metodoPago}
-                        onChange={(e) => setMetodoPago(e.target.value as MetodoPago)}
-                      >
-                        {METODOS_PAGO.map((m) => (
-                          <option key={m.valor} value={m.valor}>
-                            {m.etiqueta}
-                          </option>
-                        ))}
-                      </select>
+                        placeholder="Referencia bancaria / Nequi opcional (ej. NEQUI-984412)..."
+                        value={payoutRefManual}
+                        onChange={(e) => setPayoutRefManual(e.target.value)}
+                      />
                       {errorAccion && <p className="renta-error-inline">{errorAccion}</p>}
                       <div className="renta-panel-btns">
                         <button
                           type="button"
                           className="renta-btn renta-btn-primary"
                           disabled={enviando}
-                          onClick={() => ejecutarPago(renta.id)}
+                          onClick={() => ejecutarLiquidacionOwner(renta.payment!.id)}
                         >
-                          {enviando ? "Procesando..." : "Pagar y reservar moto"}
+                          {enviando ? "Registrando dispersión..." : "Confirmar transferencia del 85%"}
                         </button>
                         <button
                           type="button"

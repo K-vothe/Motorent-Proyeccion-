@@ -1,5 +1,11 @@
 import { API_URL } from "./motos.service";
-import type { EstadoRenta, MetodoPago, TipoIncidente } from "../utils/rentas.utils";
+import type {
+  EscrowStatus,
+  EstadoRenta,
+  MetodoCheckoutWompi,
+  MetodoPago,
+  TipoIncidente,
+} from "../utils/rentas.utils";
 
 export interface ClausulaApi {
   id: string;
@@ -59,12 +65,56 @@ export interface RentaApi {
   payment: {
     id: string;
     amount: number;
+    amountInCents?: number;
+    currency?: string;
+    provider?: string;
     method: string;
     reference: string;
     status: string;
-    paidAt: string;
+    escrowStatus?: EscrowStatus;
+    platformFeeAmount?: number;
+    ownerNetAmount?: number;
+    payoutReference?: string | null;
+    failureReason?: string | null;
+    paidAt: string | null;
+    releasedAt?: string | null;
   } | null;
   handovers: ActaHandoverApi[];
+}
+
+export interface SesionCheckoutWompi {
+  idempotentReplay: boolean;
+  paymentId: string;
+  rentalId: string;
+  reference: string;
+  currency: string;
+  amount: number;
+  amountInCents: number;
+  platformFeeAmount: number;
+  ownerNetAmount: number;
+  publicKey: string;
+  integritySignature: string;
+  checkoutUrl: string;
+  environment: "sandbox" | "production";
+  sandboxAvailable: boolean;
+}
+
+export interface ResumenEscrowOwnerApi {
+  retenidoEnEscrow: number;
+  listoParaDispersar: number;
+  transferidoACuenta: number;
+  comisionPlataformaPorcentaje: number;
+  participacionPropietarioPorcentaje: number;
+}
+
+export interface ResumenLiquidacionesAdminApi {
+  kpis: {
+    volumenBrutoAprobado: number;
+    ingresosNetosMotoRent: number;
+    custodiaActivaEscrow: number;
+    pendienteLiquidarOwners: number;
+    totalDispersadoOwners: number;
+  };
 }
 
 interface RespuestaApi<T = unknown> {
@@ -191,5 +241,51 @@ export async function reportarIncidenteApi(
   return solicitarJson(`/api/rentas/${rentalId}/incidente`, {
     method: "POST",
     body: JSON.stringify({ type, notes }),
+  });
+}
+
+export async function iniciarCheckoutWompiApi(
+  rentalId: string,
+  preferredMethod: MetodoCheckoutWompi,
+  idempotencyKey?: string
+): Promise<RespuestaApi<SesionCheckoutWompi>> {
+  const llave =
+    idempotencyKey ??
+    `idem_${rentalId.slice(0, 12)}_${preferredMethod}_${crypto.randomUUID().slice(0, 12)}`;
+  return solicitarJson<SesionCheckoutWompi>("/api/pagos/checkout", {
+    method: "POST",
+    headers: { "Idempotency-Key": llave },
+    body: JSON.stringify({ rentalId, preferredMethod }),
+  });
+}
+
+export async function confirmarSandboxWompiApi(
+  rentalId: string,
+  method: MetodoCheckoutWompi,
+  outcome: "APPROVED" | "DECLINED"
+): Promise<RespuestaApi<{ paymentStatus: string; escrowStatus: EscrowStatus; reference: string }>> {
+  return solicitarJson(`/api/pagos/sandbox/confirmar/${rentalId}`, {
+    method: "POST",
+    body: JSON.stringify({ method, outcome }),
+  });
+}
+
+export async function obtenerMisIngresosEscrowApi(): Promise<RespuestaApi<ResumenEscrowOwnerApi>> {
+  return solicitarJson<ResumenEscrowOwnerApi>("/api/pagos/mis-ingresos");
+}
+
+export async function obtenerLiquidacionesAdminApi(): Promise<
+  RespuestaApi<ResumenLiquidacionesAdminApi>
+> {
+  return solicitarJson<ResumenLiquidacionesAdminApi>("/api/pagos/admin/liquidaciones");
+}
+
+export async function liquidarPagoAdminApi(
+  paymentId: string,
+  payoutReference?: string
+): Promise<RespuestaApi<{ payoutReference: string; escrowStatus: EscrowStatus }>> {
+  return solicitarJson(`/api/pagos/${paymentId}/liquidar`, {
+    method: "POST",
+    body: JSON.stringify({ payoutReference }),
   });
 }

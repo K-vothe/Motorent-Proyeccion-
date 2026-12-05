@@ -222,6 +222,8 @@ export async function listarMisRentas(
         ? {
             ...r.payment,
             amount: Number(r.payment.amount),
+            platformFeeAmount: Number(r.payment.platformFeeAmount ?? 0),
+            ownerNetAmount: Number(r.payment.ownerNetAmount ?? 0),
           }
         : null,
       handovers: r.handovers.map((h) => ({

@@ -18,6 +18,35 @@ export type TipoIncidente = "ACCIDENT" | "THEFT" | "DISAPPEARANCE";
 
 export type MetodoPago = "PSE" | "NEQUI" | "DAVIPLATA" | "TARJETA" | "EFECTIVO";
 
+export type MetodoCheckoutWompi = "PSE" | "NEQUI" | "CARD" | "BANCOLOMBIA_TRANSFER";
+
+export type EscrowStatus =
+  | "NONE"
+  | "HELD_IN_ESCROW"
+  | "READY_FOR_PAYOUT"
+  | "RELEASED_TO_OWNER"
+  | "REFUNDED_ON_CANCEL"
+  | "FROZEN_INCIDENT";
+
+export const METODOS_CHECKOUT_WOMPI: { valor: MetodoCheckoutWompi; etiqueta: string }[] = [
+  { valor: "PSE", etiqueta: "PSE · Débito bancario (todos los bancos)" },
+  { valor: "NEQUI", etiqueta: "Nequi · Aprobación en app" },
+  { valor: "CARD", etiqueta: "Tarjeta crédito o débito (Visa / Mastercard)" },
+  { valor: "BANCOLOMBIA_TRANSFER", etiqueta: "Botón Bancolombia" },
+];
+
+export const ETIQUETAS_ESCROW: Record<
+  EscrowStatus,
+  { texto: string; clase: string }
+> = {
+  NONE: { texto: "Sin fondos retenidos", clase: "escrow-none" },
+  HELD_IN_ESCROW: { texto: "En custodia Escrow MotoRent", clase: "escrow-held" },
+  READY_FOR_PAYOUT: { texto: "Listo para dispersar (85% dueño)", clase: "escrow-ready" },
+  RELEASED_TO_OWNER: { texto: "Dispersado al propietario", clase: "escrow-released" },
+  REFUNDED_ON_CANCEL: { texto: "Reembolsado por cancelación", clase: "escrow-refunded" },
+  FROZEN_INCIDENT: { texto: "Retenido por incidente", clase: "escrow-frozen" },
+};
+
 export const METODOS_PAGO: { valor: MetodoPago; etiqueta: string }[] = [
   { valor: "PSE", etiqueta: "PSE (Transferencia bancaria)" },
   { valor: "NEQUI", etiqueta: "Nequi" },

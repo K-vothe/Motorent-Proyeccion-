@@ -40,6 +40,7 @@ async function run() {
   const base = `http://127.0.0.1:${address.port}`;
 
   let createdRentalId: string | null = null;
+  let createdPaymentRef: string | null = null;
   let targetMotoId = "";
   let originalKm = 0;
 
@@ -123,12 +124,77 @@ async function run() {
     const jSign = (await rSign.json()) as { data?: { documentHash?: string } };
     assert.equal(jSign.data?.documentHash?.length, 64);
 
-    const rPay = await fetch(`${base}/api/rentas/${createdRentalId}/pago`, {
+    const idemKey = `e2e_idem_${Date.now()}`;
+    const rCheckout1 = await fetch(`${base}/api/pagos/checkout`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${renterAuth.token}`,
+        "Idempotency-Key": idemKey,
+      },
+      body: JSON.stringify({ rentalId: createdRentalId, preferredMethod: "PSE" }),
+    });
+    assert.equal(rCheckout1.status, 201, "Primer checkout debe responder 201");
+    const jCheckout1 = (await rCheckout1.json()) as {
+      data?: { paymentId: string; reference: string; integritySignature: string };
+    };
+    const paymentId = jCheckout1.data?.paymentId ?? "";
+    createdPaymentRef = jCheckout1.data?.reference ?? null;
+    assert.ok(paymentId && createdPaymentRef);
+    assert.equal(jCheckout1.data?.integritySignature.length, 64);
+
+    // Reintento idempotente con la misma Idempotency-Key debe devolver 200 y la misma referencia
+    const rCheckout2 = await fetch(`${base}/api/pagos/checkout`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${renterAuth.token}`,
+        "Idempotency-Key": idemKey,
+      },
+      body: JSON.stringify({ rentalId: createdRentalId, preferredMethod: "PSE" }),
+    });
+    assert.equal(rCheckout2.status, 200, "Replay idempotente debe responder 200");
+
+    // Intento de webhook forjado con firma inválida debe bloquearse con 401
+    const rWebhookForjado = await fetch(`${base}/api/pagos/webhook/wompi`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Event-Checksum": "0".repeat(64) },
+      body: JSON.stringify({
+        event: "transaction.updated",
+        data: {
+          transaction: {
+            id: "tx_fake",
+            reference: createdPaymentRef,
+            status: "APPROVED",
+            amount_in_cents: 100,
+          },
+        },
+        signature: {
+          properties: ["transaction.id", "transaction.status", "transaction.amount_in_cents"],
+          checksum: "0".repeat(64),
+        },
+        timestamp: Math.floor(Date.now() / 1000),
+      }),
+    });
+    assert.equal(rWebhookForjado.status, 401, "Webhook con firma falsa debe responder 401");
+
+    // Confirmación Sandbox vía Webhook firmado SHA-256 -> HELD_IN_ESCROW
+    const rPay = await fetch(`${base}/api/pagos/sandbox/confirmar/${createdRentalId}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${renterAuth.token}` },
-      body: JSON.stringify({ method: "PSE" }),
+      body: JSON.stringify({ method: "PSE", outcome: "APPROVED" }),
     });
-    assert.equal(rPay.status, 201);
+    assert.equal(rPay.status, 200);
+    const jPay = (await rPay.json()) as { data?: { escrowStatus?: string } };
+    assert.equal(jPay.data?.escrowStatus, "HELD_IN_ESCROW");
+
+    // Intento prematuro de liberar escrow antes de devolución debe bloquearse con 409
+    const rEarlyPayout = await fetch(`${base}/api/pagos/${paymentId}/liquidar`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${adminAuth.token}` },
+      body: JSON.stringify({}),
+    });
+    assert.equal(rEarlyPayout.status, 409, "No se debe dispersar escrow antes de RETURN");
 
     const rPickup = await fetch(`${base}/api/rentas/${createdRentalId}/entrega`, {
       method: "POST",
@@ -143,6 +209,16 @@ async function run() {
       body: JSON.stringify({ mileage: originalKm + 85, fuelLevel: 92, observations: "E2E RETURN" }),
     });
     assert.equal(rReturn.status, 201);
+
+    // Al cerrar con RETURN, el pago queda READY_FOR_PAYOUT y ADMIN dispersa el 85% al propietario
+    const rRelease = await fetch(`${base}/api/pagos/${paymentId}/liquidar`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${adminAuth.token}` },
+      body: JSON.stringify({ payoutReference: "E2E-PAYOUT-OK" }),
+    });
+    assert.equal(rRelease.status, 200);
+    const jRelease = (await rRelease.json()) as { data?: { escrowStatus?: string } };
+    assert.equal(jRelease.data?.escrowStatus, "RELEASED_TO_OWNER");
 
     console.log("[E2E] 5/6 Verificando reseñas bidireccionales y liberación doble ciego...");
     const revMoto = await fetch(`${base}/api/resenas`, {
@@ -199,6 +275,9 @@ async function run() {
       await prisma.handoverEvidence.deleteMany({ where: { handover: { rentalId: createdRentalId } } });
       await prisma.vehicleHandover.deleteMany({ where: { rentalId: createdRentalId } });
       await prisma.rentalClause.deleteMany({ where: { rentalId: createdRentalId } });
+      if (createdPaymentRef) {
+        await prisma.paymentWebhookEvent.deleteMany({ where: { reference: createdPaymentRef } });
+      }
       await prisma.payment.deleteMany({ where: { rentalId: createdRentalId } });
       await prisma.contract.deleteMany({ where: { rentalId: createdRentalId } });
       await prisma.rental.delete({ where: { id: createdRentalId } });

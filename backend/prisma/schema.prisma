@@ -87,6 +87,15 @@ enum ReviewTargetType {
   RENTER
 }
 
+enum EscrowStatus {
+  NONE
+  HELD_IN_ESCROW
+  READY_FOR_PAYOUT
+  RELEASED_TO_OWNER
+  REFUNDED_ON_CANCEL
+  FROZEN_INCIDENT
+}
+
 // ----------------------------------------------------
 // USER AND PROFILE MODELS
 // ----------------------------------------------------
@@ -331,17 +340,45 @@ model RentalClause {
 }
 
 model Payment {
-  id        String    @id @default(uuid())
-  rentalId  String    @unique
-  amount    Decimal   @db.Decimal(10, 2)
-  method    String
-  reference String    @unique
-  status    String    @default("APPROVED")
-  paidAt    DateTime  @default(now())
+  id                    String       @id @default(uuid())
+  rentalId              String       @unique
+  amount                Decimal      @db.Decimal(10, 2)
+  amountInCents         Int          @default(0)
+  currency              String       @default("COP")
+  provider              String       @default("WOMPI")
+  method                String       @default("PENDING")
+  reference             String       @unique
+  idempotencyKey        String?      @unique
+  integritySignature    String?
+  externalTransactionId String?      @unique
+  status                String       @default("PENDING")
+  escrowStatus          EscrowStatus @default(NONE)
+  platformFeeAmount     Decimal      @default(0) @db.Decimal(10, 2)
+  ownerNetAmount        Decimal      @default(0) @db.Decimal(10, 2)
+  payoutReference       String?
+  releasedAt            DateTime?
+  releasedByUserId      String?
+  failureReason         String?
+  paidAt                DateTime?
+  updatedAt             DateTime     @default(now()) @updatedAt
 
-  rental    Rental    @relation(fields: [rentalId], references: [id])
+  rental                Rental       @relation(fields: [rentalId], references: [id])
 
-  createdAt DateTime  @default(now())
+  createdAt             DateTime     @default(now())
+}
+
+model PaymentWebhookEvent {
+  id            String   @id @default(uuid())
+  eventId       String   @unique
+  provider      String   @default("WOMPI")
+  eventType     String
+  reference     String?
+  transactionId String?
+  status        String?
+  checksum      String
+  timestamp     Int
+  rawPayload    String
+  processedAt   DateTime @default(now())
 }
 
 model MotoLegalDocument {
