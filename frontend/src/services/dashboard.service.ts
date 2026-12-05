@@ -10,7 +10,7 @@
 
 import type { UsuarioSesion } from "../utils/roles.utils";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
 
 export interface EstadisticasDashboard {
   rentasComoCliente: number;

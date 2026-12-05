@@ -2,6 +2,7 @@ import "./Register.css";
 import logo from "../../assets/logo/logo.png";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../../services/motos.service";
 
 function Register() {
   const navigate = useNavigate();
@@ -95,7 +96,7 @@ function Register() {
     setCargando(true);
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/register`, {
+      const response = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

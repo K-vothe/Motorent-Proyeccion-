@@ -9,12 +9,12 @@ const options: swaggerJSDoc.Options = {
             description:"API rest de motorent"
         },
     
-    servers:[
-        {
-            url:"http://localhost:3000",
-            description:"Servidor backend motorent"
-            },
-        ],
+    servers: [
+      {
+        url: process.env.PUBLIC_API_URL || "http://localhost:3000",
+        description: "Servidor backend MotoRent",
+      },
+    ],
 
         components: {
       securitySchemes: {
@@ -29,7 +29,7 @@ const options: swaggerJSDoc.Options = {
 },
 
 
-    apis:["./src/routes/*.ts"]
+    apis: ["./src/routes/*.ts", "./dist/routes/*.js"]
 }
 
 export const swaggerSpec = swaggerJSDoc(options);

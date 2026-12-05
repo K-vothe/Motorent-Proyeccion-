@@ -21,7 +21,7 @@ import {
 } from "../../utils/roles.utils";
 import "./perfil.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
 
 interface PerfilExtendido extends UsuarioSesion {
   fullName?: string;

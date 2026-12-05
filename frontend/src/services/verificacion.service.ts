@@ -14,7 +14,7 @@
  * puede definir VITE_SIMULAR_VERIFICACION=true en `frontend/.env`.
  */
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
 
 /** Opt-in por variable de entorno; en operación normal apunta al backend real. */
 export const USAR_SIMULACION_LOCAL =

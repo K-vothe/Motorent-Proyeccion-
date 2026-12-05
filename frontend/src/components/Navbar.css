@@ -456,7 +456,7 @@
 
 @media (max-width: 768px) {
   .global-navbar {
-    padding: 0 16px;
+    padding: 0 14px;
   }
   .navbar-links,
   .guest-buttons,
@@ -465,6 +465,18 @@
   }
   .mobile-menu-toggle {
     display: inline-flex;
+  }
+  .notif-dropdown,
+  .profile-dropdown {
+    width: min(312px, calc(100vw - 24px));
+    right: -6px;
+  }
+  .switch-confirm-actions {
+    flex-direction: column-reverse;
+  }
+  .switch-btn {
+    width: 100%;
+    min-height: 44px;
   }
 }
 

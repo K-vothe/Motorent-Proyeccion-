@@ -133,3 +133,22 @@
   border-color: #0F2537;
   color: #0F2537;
 }
+
+@media (max-width: 480px) {
+  .role-gate-page {
+    padding: 24px 14px;
+    min-height: calc(100dvh - 70px);
+  }
+  .role-gate-card {
+    padding: 26px 18px;
+  }
+  .role-gate-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .role-gate-btn-primary,
+  .role-gate-btn-secondary {
+    width: 100%;
+    min-height: 44px;
+  }
+}

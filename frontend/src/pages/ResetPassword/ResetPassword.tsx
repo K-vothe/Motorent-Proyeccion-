@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import logo from "../../assets/logo/logo.png";
+import { API_URL } from "../../services/motos.service";
 import "../Register/Register.css";
 
 function ResetPassword() {
@@ -52,7 +53,7 @@ function ResetPassword() {
     setCargando(true);
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/reset-password`, {
+      const response = await fetch(`${API_URL}/auth/reset-password`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

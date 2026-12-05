@@ -9,7 +9,10 @@
 
 import type { FotoApi, MotoCatalogo } from "../utils/moto.utils";
 
-export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(
+  /\/+$/,
+  ""
+);
 
 export interface GaleriaMotoApi {
   motoId: string;

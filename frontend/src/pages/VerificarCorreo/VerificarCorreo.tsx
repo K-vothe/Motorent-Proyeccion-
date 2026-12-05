@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import logo from "../../assets/logo/logo.png";
+import { API_URL } from "../../services/motos.service";
 import "../Login/Login.css";
 
 function VerificarCorreo() {
@@ -14,7 +15,7 @@ function VerificarCorreo() {
     peticionEnviada.current = true;
 
     // Una sola llamada limpia al backend
-    fetch(`${import.meta.env.VITE_API_URL}/auth/verify-email/${token}`)
+    fetch(`${API_URL}/auth/verify-email/${token}`)
       .then(async (res) => {
         const data = await res.json();
         if (res.ok && data.ok) {

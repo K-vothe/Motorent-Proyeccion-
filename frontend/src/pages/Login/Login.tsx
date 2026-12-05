@@ -4,6 +4,7 @@ import logo from "../../assets/logo/logo.png";
 import { IconEye, IconEyeOff } from "../../components/Icons";
 import { useAppTransition } from "../../components/SessionTransitionOverlay";
 import { limpiarEstadoRolTemporal } from "../../utils/rolActivo.storage";
+import { API_URL } from "../../services/motos.service";
 import "./Login.css";
 
 interface LoginLocationState {
@@ -61,7 +62,7 @@ function Login() {
     setCargando(true);
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
+      const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
