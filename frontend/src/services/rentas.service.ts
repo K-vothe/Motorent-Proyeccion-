@@ -51,8 +51,9 @@ export interface RentaApi {
     dailyRate: number;
     status: string;
   };
-  propietario: { id: string; nombre: string } | null;
-  arrendatario: { id: string; nombre: string };
+  propietario: { id: string; nombre: string; telefono?: string | null } | null;
+  arrendatario: { id: string; nombre: string; telefono?: string | null };
+  ownerApprovedAt: string | null;
   contract: {
     id: string;
     contractNumber: string;
@@ -183,6 +184,12 @@ export async function solicitarRentaApi(
   return solicitarJson<{ id: string }>("/api/rentas", {
     method: "POST",
     body: JSON.stringify({ motoId, startDate, endDate }),
+  });
+}
+
+export async function aprobarRentaApi(rentalId: string): Promise<RespuestaApi<{ id: string }>> {
+  return solicitarJson(`/api/rentas/${rentalId}/aprobar`, {
+    method: "POST",
   });
 }
 

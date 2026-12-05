@@ -75,27 +75,30 @@ export const ETIQUETAS_INCIDENTE: Record<TipoIncidente, string> = {
 
 export const PASOS_CICLO_RENTA = [
   "Solicitud",
+  "Aprobación",
   "Contrato",
   "Pago",
-  "Entrega (PICKUP)",
-  "Devolución (RETURN)",
+  "Entrega",
+  "Devolución",
 ] as const;
 
 /**
- * Devuelve el número de paso completado (1 a 5) dentro del flujo normal de renta.
+ * Devuelve el número de paso completado (1 a 6) dentro del flujo normal de renta.
  * Retorna 0 si la renta fue cancelada o presenta incidente.
  */
 export function calcularPasoCicloRenta(renta: {
   status: EstadoRenta;
+  ownerApprovedAt?: string | null;
   contract?: { accepted?: boolean } | null;
   tienePickup?: boolean;
   tieneReturn?: boolean;
 }): number {
   if (renta.status === "CANCELLED" || renta.status === "INCIDENT") return 0;
-  if (renta.status === "COMPLETED" || renta.tieneReturn) return 5;
-  if (renta.status === "ACTIVE" || renta.tienePickup) return 4;
-  if (renta.status === "PAID") return 3;
-  if (renta.contract?.accepted) return 2;
+  if (renta.status === "COMPLETED" || renta.tieneReturn) return 6;
+  if (renta.status === "ACTIVE" || renta.tienePickup) return 5;
+  if (renta.status === "PAID") return 4;
+  if (renta.contract?.accepted) return 3;
+  if (renta.ownerApprovedAt) return 2;
   return 1;
 }
 

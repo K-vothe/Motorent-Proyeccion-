@@ -9,12 +9,16 @@ import {
 test("calcularPasoCicloRenta refleja cada etapa del flujo de renta", () => {
   assert.equal(calcularPasoCicloRenta({ status: "PENDING", contract: null }), 1);
   assert.equal(
-    calcularPasoCicloRenta({ status: "PENDING", contract: { accepted: true } }),
+    calcularPasoCicloRenta({ status: "PENDING", ownerApprovedAt: "2026-12-05T00:00:00Z", contract: null }),
     2
   );
-  assert.equal(calcularPasoCicloRenta({ status: "PAID" }), 3);
-  assert.equal(calcularPasoCicloRenta({ status: "ACTIVE", tienePickup: true }), 4);
-  assert.equal(calcularPasoCicloRenta({ status: "COMPLETED", tieneReturn: true }), 5);
+  assert.equal(
+    calcularPasoCicloRenta({ status: "PENDING", contract: { accepted: true } }),
+    3
+  );
+  assert.equal(calcularPasoCicloRenta({ status: "PAID" }), 4);
+  assert.equal(calcularPasoCicloRenta({ status: "ACTIVE", tienePickup: true }), 5);
+  assert.equal(calcularPasoCicloRenta({ status: "COMPLETED", tieneReturn: true }), 6);
   assert.equal(calcularPasoCicloRenta({ status: "CANCELLED" }), 0);
   assert.equal(calcularPasoCicloRenta({ status: "INCIDENT" }), 0);
 });

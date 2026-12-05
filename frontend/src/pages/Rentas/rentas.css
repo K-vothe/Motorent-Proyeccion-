@@ -558,7 +558,7 @@
 .renta-stepper {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 6px;
   padding: 12px 10px;
   margin: 0 0 16px;
@@ -1099,5 +1099,226 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+}
+
+
+/* ====================================================================== */
+/* APROBACIÓN DEL DUEÑO, CONTRATO Y CHECKOUT REDISEÑADOS                  */
+/* ====================================================================== */
+.renta-approval-box {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+}
+.renta-approval-box.ok {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+.renta-approval-box strong {
+  display: block;
+  font-size: 14px;
+  color: #0f2537;
+  margin-bottom: 4px;
+}
+.renta-approval-box p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #475569;
+}
+.renta-approval-box p:last-child {
+  margin-bottom: 0;
+}
+.renta-btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  text-align: center;
+}
+.renta-btn-whatsapp:hover {
+  background: #1ebe5b;
+}
+
+.contract-panel,
+.checkout-panel {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.panel-head {
+  margin-bottom: 14px;
+}
+.panel-step {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff1eb;
+  color: #ff6a3d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+.panel-head h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: #0f2537;
+}
+.panel-head p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.contract-parties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.contract-parties dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  margin: 0 0 2px;
+}
+.contract-parties dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f2537;
+}
+.contract-panel .renta-clausulas-list {
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  padding: 6px 14px;
+  margin-bottom: 14px;
+}
+.contract-panel .renta-clausula-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.contract-panel .renta-clausula-item:last-child {
+  border-bottom: none;
+}
+.clausula-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #0f2537;
+  color: #fff;
+  font-size: 11px;
+}
+
+.checkout-summary {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f2537, #1e3a52);
+  color: #fff;
+  margin-bottom: 16px;
+}
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.checkout-total span {
+  font-size: 13px;
+  opacity: 0.8;
+}
+.checkout-total strong {
+  font-size: 22px;
+}
+.checkout-split {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.checkout-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+.checkout-method {
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f2537;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.checkout-method.active {
+  border-color: #ff6a3d;
+  background: #fff7ed;
+}
+.checkout-method:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.checkout-tech {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #64748b;
+}
+.checkout-tech summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.checkout-tech .wompi-integrity-box {
+  margin-top: 8px;
+  word-break: break-all;
+}
+
+@media (max-width: 560px) {
+  .renta-stepper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .contract-parties,
+  .checkout-methods {
+    grid-template-columns: 1fr;
+  }
+  .checkout-total strong {
+    font-size: 19px;
+  }
+  .renta-panel-btns {
+    flex-direction: column;
+  }
+  .renta-panel-btns .renta-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .renta-actions-bar .renta-btn {
+    flex: 1 1 100%;
+    justify-content: center;
   }
 }

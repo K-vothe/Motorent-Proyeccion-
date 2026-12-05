@@ -79,7 +79,7 @@ export const buscarRentaConRelaciones = async (rentalId: string) =>
         select: {
           id: true,
           idUser: true,
-          user: { select: { id: true, fullName: true } },
+          user: { select: { id: true, fullName: true, phone: true } },
         },
       },
       moto: {
@@ -93,7 +93,7 @@ export const buscarRentaConRelaciones = async (rentalId: string) =>
             select: {
               id: true,
               idUser: true,
-              user: { select: { id: true, fullName: true } },
+              user: { select: { id: true, fullName: true, phone: true } },
             },
           },
         },
@@ -109,6 +109,14 @@ export const buscarRentaConRelaciones = async (rentalId: string) =>
       },
     },
   });
+
+export const aprobarRentaPorDueno = async (rentalId: string, fecha: Date) => {
+  return prisma.rental.update({
+    where: { id: rentalId },
+    data: { ownerApprovedAt: fecha },
+    select: { id: true, status: true, ownerApprovedAt: true },
+  });
+};
 
 export const listarRentasPorUsuario = async (userId: string, rol: string) => {
   const where =
@@ -129,7 +137,7 @@ export const listarRentasPorUsuario = async (userId: string, rol: string) => {
         select: {
           id: true,
           idUser: true,
-          user: { select: { id: true, fullName: true } },
+          user: { select: { id: true, fullName: true, phone: true } },
         },
       },
       moto: {
@@ -146,7 +154,7 @@ export const listarRentasPorUsuario = async (userId: string, rol: string) => {
             select: {
               id: true,
               idUser: true,
-              user: { select: { id: true, fullName: true } },
+              user: { select: { id: true, fullName: true, phone: true } },
             },
           },
         },

@@ -273,6 +273,9 @@ model Rental {
 
   status        RentalStatus @default(PENDING)
 
+  // Aprobación del propietario: sin ella no se puede firmar contrato ni pagar
+  ownerApprovedAt DateTime?
+
   // Incidentes reportados durante la renta (Fase 9)
   incidentType  IncidentType?
   incidentNotes String?

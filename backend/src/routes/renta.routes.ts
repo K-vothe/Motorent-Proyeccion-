@@ -4,6 +4,7 @@ import {
   listarClausulas,
   listarMisRentas,
   crearRenta,
+  aprobarRenta,
   firmarContrato,
   pagarRenta,
   registrarEntrega,
@@ -17,6 +18,7 @@ const router = Router();
 router.get("/clausulas", listarClausulas);
 router.get("/rentas/mias", verificarToken, listarMisRentas);
 router.post("/rentas", verificarToken, crearRenta);
+router.post("/rentas/:id/aprobar", verificarToken, aprobarRenta);
 router.post("/rentas/:id/contrato/firmar", verificarToken, firmarContrato);
 router.post("/rentas/:id/pago", verificarToken, pagarRenta);
 router.post("/rentas/:id/entrega", verificarToken, registrarEntrega);

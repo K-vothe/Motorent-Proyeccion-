@@ -9,6 +9,7 @@ import {
 } from "../../components/Icons";
 import { EmptyState, SkeletonRentasList, useToast } from "../../components/UiFeedback";
 import {
+  aprobarRentaApi,
   cancelarRentaApi,
   confirmarSandboxWompiApi,
   firmarContratoApi,
@@ -217,6 +218,29 @@ function Rentas() {
   function cerrarPanel() {
     setPanel(null);
     setErrorAccion("");
+  }
+
+  async function ejecutarAprobar(rentaId: string) {
+    setEnviando(true);
+    setErrorAccion("");
+    const res = await aprobarRentaApi(rentaId);
+    setEnviando(false);
+    if (!res.ok) {
+      setErrorAccion(res.mensaje);
+      mostrarToast(res.mensaje);
+      return;
+    }
+    const msg = "Solicitud aprobada. Ya puedes coordinar con el arrendatario; él firmará el contrato y pagará.";
+    setAvisoGlobal(msg);
+    mostrarToast(msg);
+    await cargarDatos();
+  }
+
+  function enlaceWhatsapp(telefono: string, motoNombre: string) {
+    const digitos = telefono.replace(/\D/g, "");
+    const numero = digitos.length === 10 ? `57${digitos}` : digitos;
+    const texto = encodeURIComponent(`Hola, te escribo por la renta de la ${motoNombre} en MotoRent.`);
+    return `https://wa.me/${numero}?text=${texto}`;
   }
 
   async function ejecutarFirmar(rentaId: string) {
@@ -571,9 +595,18 @@ function Rentas() {
                   : renta.arrendatario;
               const etiquetaContraparte =
                 renta.rolEnRenta === "RENTER" ? "Propietario" : "Arrendatario";
+              const aprobada = Boolean(renta.ownerApprovedAt);
+              const puedeAprobar =
+                (renta.rolEnRenta === "OWNER" || renta.rolEnRenta === "ADMIN") &&
+                renta.status === "PENDING" &&
+                !aprobada;
+              const esperandoAprobacion =
+                renta.rolEnRenta === "RENTER" && renta.status === "PENDING" && !aprobada;
+              const telefonoContraparte = contraparte?.telefono ?? null;
               const puedeFirmar =
                 (renta.rolEnRenta === "RENTER" || renta.rolEnRenta === "ADMIN") &&
                 renta.status === "PENDING" &&
+                aprobada &&
                 !renta.contract;
               const puedePagar =
                 (renta.rolEnRenta === "RENTER" || renta.rolEnRenta === "ADMIN") &&
@@ -724,8 +757,53 @@ function Rentas() {
                     </div>
                   )}
 
+                  {/* ESTADO DE APROBACIÓN Y CONTACTO */}
+                  {renta.status === "PENDING" && (
+                    <div className={`renta-approval-box ${aprobada ? "ok" : "wait"}`}>
+                      <strong>
+                        {aprobada
+                          ? "Solicitud aprobada por el propietario"
+                          : renta.rolEnRenta === "OWNER"
+                          ? "Tienes una solicitud por revisar"
+                          : "Esperando la aprobación del propietario"}
+                      </strong>
+                      <p>
+                        {aprobada
+                          ? "Coordinen entrega y detalles por contacto directo. Después el arrendatario firma el contrato y paga con Wompi."
+                          : renta.rolEnRenta === "OWNER"
+                          ? "Revisa las fechas y el perfil del arrendatario. Si aceptas, se comparte tu contacto para coordinar; si no, recházala."
+                          : "Aún no puedes firmar ni pagar. Cuando el propietario acepte, verás su contacto para coordinar."}
+                      </p>
+                      {aprobada && telefonoContraparte && (
+                        <a
+                          className="renta-btn renta-btn-whatsapp"
+                          href={enlaceWhatsapp(
+                            telefonoContraparte,
+                            `${renta.moto.brand} ${renta.moto.model}`
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Escribir a {contraparte?.nombre} por WhatsApp
+                        </a>
+                      )}
+                    </div>
+                  )}
+
                   {/* BARRA DE ACCIONES CONTEXTUALES */}
                   <div className="renta-actions-bar">
+                    {puedeAprobar && (
+                      <button
+                        type="button"
+                        className="renta-btn renta-btn-primary"
+                        disabled={enviando}
+                        onClick={() => ejecutarAprobar(renta.id)}
+                      >
+                        <IconCheckCircle size={15} />
+                        {enviando ? "Aprobando..." : "Aprobar solicitud"}
+                      </button>
+                    )}
+
                     {puedeFirmar && (
                       <button
                         type="button"
@@ -815,19 +893,52 @@ function Rentas() {
                         className="renta-btn renta-btn-ghost"
                         onClick={() => abrirPanel(renta, "cancelar")}
                       >
-                        Cancelar renta
+                        {puedeAprobar || esperandoAprobacion ? "Rechazar / cancelar solicitud" : "Cancelar renta"}
                       </button>
                     )}
                   </div>
 
                   {/* PANELES INLINE DE ACCIÓN */}
                   {panelDeEsta === "contrato" && (
-                    <div className="renta-action-panel">
-                      <h3>Cláusulas del contrato de alquiler</h3>
+                    <div className="renta-action-panel contract-panel">
+                      <div className="panel-head">
+                        <span className="panel-step">Paso 3 de 6 · Contrato</span>
+                        <h3>Contrato de alquiler de motocicleta</h3>
+                        <p>Lee las cláusulas con calma. Al firmar quedan registradas con sello digital SHA-256.</p>
+                      </div>
+                      <dl className="contract-parties">
+                        <div>
+                          <dt>Arrendador</dt>
+                          <dd>{renta.propietario?.nombre ?? "MotoRent"}</dd>
+                        </div>
+                        <div>
+                          <dt>Arrendatario</dt>
+                          <dd>{renta.arrendatario.nombre}</dd>
+                        </div>
+                        <div>
+                          <dt>Motocicleta</dt>
+                          <dd>
+                            {renta.moto.brand} {renta.moto.model} · {renta.moto.licensePlate}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Periodo</dt>
+                          <dd>
+                            {formatearFecha(renta.startDate)} → {formatearFecha(renta.endDate)}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Total</dt>
+                          <dd>${renta.total.toLocaleString("es-CO")} COP</dd>
+                        </div>
+                      </dl>
                       <div className="renta-clausulas-list">
-                        {clausulas.map((c) => (
+                        {clausulas.map((c, i) => (
                           <div key={c.id} className="renta-clausula-item">
-                            <strong>{c.title}</strong>
+                            <strong>
+                              <span className="clausula-num">{i + 1}</span>
+                              {c.title}
+                            </strong>
                             <p>{c.body}</p>
                           </div>
                         ))}
@@ -838,15 +949,12 @@ function Rentas() {
                           checked={aceptoClausulas}
                           onChange={(e) => setAceptoClausulas(e.target.checked)}
                         />
-                        <span>
-                          He leído y acepto todas las cláusulas vigentes para firmar este contrato
-                          digital con respaldo SHA-256.
-                        </span>
+                        <span>He leído y acepto todas las cláusulas de este contrato.</span>
                       </label>
                       <input
                         type="text"
                         className="renta-input"
-                        placeholder="Observaciones opcionales del contrato..."
+                        placeholder="Observaciones (opcional)"
                         value={obsContrato}
                         onChange={(e) => setObsContrato(e.target.value)}
                       />
@@ -855,10 +963,10 @@ function Rentas() {
                         <button
                           type="button"
                           className="renta-btn renta-btn-primary"
-                          disabled={enviando}
+                          disabled={enviando || !aceptoClausulas}
                           onClick={() => ejecutarFirmar(renta.id)}
                         >
-                          {enviando ? "Firmando..." : "Firmar contrato"}
+                          {enviando ? "Firmando..." : "Firmar y continuar al pago"}
                         </button>
                         <button
                           type="button"
@@ -872,68 +980,50 @@ function Rentas() {
                   )}
 
                   {panelDeEsta === "pago" && (
-                    <div className="renta-action-panel">
-                      <div className="wompi-checkout-head">
-                        <div>
-                          <span className="wompi-security-badge">
-                            PCI-DSS v4.0 SAQ-A · SHA-256 · ESCROW PROTEGIDO
+                    <div className="renta-action-panel checkout-panel">
+                      <div className="panel-head">
+                        <span className="panel-step">Paso 4 de 6 · Pago</span>
+                        <h3>Pagar con Wompi</h3>
+                        <p>Tu dinero queda en custodia y solo se libera al dueño cuando devuelves la moto.</p>
+                      </div>
+
+                      <div className="checkout-summary">
+                        <div className="checkout-total">
+                          <span>Total a pagar</span>
+                          <strong>${renta.total.toLocaleString("es-CO")} COP</strong>
+                        </div>
+                        <div className="checkout-split">
+                          <span>
+                            Propietario (85%): ${renta.ownerEarnings.toLocaleString("es-CO")}
                           </span>
-                          <h3>Checkout seguro Wompi (${renta.total.toLocaleString("es-CO")} COP)</h3>
+                          <span>
+                            MotoRent (15%): ${renta.platformFee.toLocaleString("es-CO")}
+                          </span>
                         </div>
                       </div>
 
-                      <p className="renta-panel-help">
-                        Tu dinero queda protegido en custodia (Escrow MotoRent): el propietario solo
-                        recibe su 85% (${renta.ownerEarnings.toLocaleString("es-CO")} COP) cuando la
-                        motocicleta es devuelta y cerrada con acta. MotoRent percibe el 15% ($
-                        {renta.platformFee.toLocaleString("es-CO")} COP) por respaldo tecnológico.
-                      </p>
+                      <span className="wompi-field-label">Elige cómo pagar</span>
+                      <div className="checkout-methods" role="radiogroup" aria-label="Medio de pago">
+                        {METODOS_CHECKOUT_WOMPI.map((m) => (
+                          <button
+                            key={m.valor}
+                            type="button"
+                            role="radio"
+                            aria-checked={metodoPago === m.valor}
+                            className={`checkout-method ${metodoPago === m.valor ? "active" : ""}`}
+                            disabled={cargandoCheckout || enviando}
+                            onClick={() => {
+                              setMetodoPago(m.valor);
+                              void prepararCheckoutWompi(renta.id, m.valor);
+                            }}
+                          >
+                            {m.etiqueta}
+                          </button>
+                        ))}
+                      </div>
 
-                      <label className="wompi-field-label">
-                        <span>Medio de pago digital autorizado</span>
-                        <select
-                          className="renta-input"
-                          value={metodoPago}
-                          disabled={cargandoCheckout || enviando}
-                          onChange={(e) => {
-                            const nuevo = e.target.value as MetodoCheckoutWompi;
-                            setMetodoPago(nuevo);
-                            void prepararCheckoutWompi(renta.id, nuevo);
-                          }}
-                        >
-                          {METODOS_CHECKOUT_WOMPI.map((m) => (
-                            <option key={m.valor} value={m.valor}>
-                              {m.etiqueta}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-
-                      {cargandoCheckout ? (
-                        <p className="renta-panel-help">
-                          Generando orden firmada con SHA-256 e Idempotency-Key...
-                        </p>
-                      ) : (
-                        sesionCheckout && (
-                          <div className="wompi-integrity-box">
-                            <div>
-                              <span>Referencia única:</span>
-                              <code>{sesionCheckout.reference}</code>
-                            </div>
-                            <div>
-                              <span>Firma de integridad SHA-256:</span>
-                              <code>{sesionCheckout.integritySignature.slice(0, 24)}…</code>
-                            </div>
-                            <div>
-                              <span>Ambiente:</span>
-                              <strong>
-                                {sesionCheckout.environment === "sandbox"
-                                  ? "Wompi Sandbox (Pruebas certificadas)"
-                                  : "Wompi Producción"}
-                              </strong>
-                            </div>
-                          </div>
-                        )
+                      {cargandoCheckout && (
+                        <p className="renta-panel-help">Preparando tu orden de pago segura...</p>
                       )}
 
                       {errorAccion && <p className="renta-error-inline">{errorAccion}</p>}
@@ -947,9 +1037,7 @@ function Rentas() {
                               disabled={enviando || cargandoCheckout}
                               onClick={() => ejecutarConfirmacionSandbox(renta.id, "APPROVED")}
                             >
-                              {enviando
-                                ? "Verificando Webhook..."
-                                : "Aprobar en Wompi Sandbox (Webhook SHA-256)"}
+                              {enviando ? "Procesando..." : "Simular pago aprobado (pruebas)"}
                             </button>
                             <button
                               type="button"
@@ -957,19 +1045,19 @@ function Rentas() {
                               disabled={enviando || cargandoCheckout}
                               onClick={() => ejecutarConfirmacionSandbox(renta.id, "DECLINED")}
                             >
-                              Simular rechazo bancario
+                              Simular pago rechazado
                             </button>
                           </>
                         )}
 
-                        {sesionCheckout && (
+                        {sesionCheckout && !sesionCheckout.sandboxAvailable && (
                           <a
                             href={sesionCheckout.checkoutUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="renta-btn renta-btn-ghost"
+                            className="renta-btn renta-btn-primary"
                           >
-                            Abrir pasarela externa Wompi ↗
+                            Ir a pagar en Wompi ↗
                           </a>
                         )}
 
@@ -981,6 +1069,30 @@ function Rentas() {
                           Cerrar
                         </button>
                       </div>
+
+                      {sesionCheckout && (
+                        <details className="checkout-tech">
+                          <summary>Detalles técnicos de seguridad</summary>
+                          <div className="wompi-integrity-box">
+                            <div>
+                              <span>Referencia:</span>
+                              <code>{sesionCheckout.reference}</code>
+                            </div>
+                            <div>
+                              <span>Firma SHA-256:</span>
+                              <code>{sesionCheckout.integritySignature.slice(0, 24)}…</code>
+                            </div>
+                            <div>
+                              <span>Ambiente:</span>
+                              <strong>
+                                {sesionCheckout.environment === "sandbox"
+                                  ? "Pruebas (Sandbox)"
+                                  : "Producción"}
+                              </strong>
+                            </div>
+                          </div>
+                        </details>
+                      )}
                     </div>
                   )}
 

@@ -4,6 +4,7 @@ import {
   calcularDesgloseRenta,
   validarRangoFechasRenta,
   crearRenta,
+  aprobarRenta,
   firmarContrato,
   pagarRenta,
   registrarEntregaPickup,
@@ -187,6 +188,7 @@ test("firmarContrato genera numero MR-YYYY-... y hash SHA-256 al aceptar cláusu
       endDate: new Date("2026-11-27T00:00:00Z"),
       total: 200000,
       contract: null,
+      ownerApprovedAt: AHORA_FIJO,
       renter: { id: "renter-1", idUser: "u-renter", user: { id: "u-renter", fullName: "Mateo" } },
       moto: { id: "moto-1", KM: 5000, status: "AVAILABLE", owner: { id: "o-1", idUser: "u-owner" } },
       handovers: [],
@@ -203,6 +205,37 @@ test("firmarContrato genera numero MR-YYYY-... y hash SHA-256 al aceptar cláusu
   );
   assert.match(contrato.contractNumber, /^MR-2026-[A-F0-9]{8}$/);
   assert.equal(contrato.documentHash?.length, 64);
+});
+
+test("firmarContrato exige aprobación previa del propietario y aprobarRenta solo lo hace el dueño", async () => {
+  const rentaSinAprobar = {
+    id: "r-1",
+    renterId: "renter-1",
+    motoId: "moto-1",
+    status: "PENDING",
+    startDate: new Date("2026-11-25T00:00:00Z"),
+    endDate: new Date("2026-11-27T00:00:00Z"),
+    total: 200000,
+    contract: null,
+    ownerApprovedAt: null,
+    renter: { id: "renter-1", idUser: "u-renter" },
+    moto: { id: "moto-1", owner: { id: "o-1", idUser: "u-owner" } },
+  };
+  const deps = crearDepsMock({
+    buscarRentaConRelaciones: async () => rentaSinAprobar,
+    aprobarRentaPorDueno: async (id: string, fecha: Date) => ({ id, status: "PENDING", ownerApprovedAt: fecha }),
+  });
+
+  await assert.rejects(
+    () => firmarContrato({ id: "u-renter", role: "RENTER" }, "r-1", { accepted: true }, "127.0.0.1", deps),
+    (err: unknown) => err instanceof AppError && err.status === 409
+  );
+  await assert.rejects(
+    () => aprobarRenta({ id: "u-renter", role: "RENTER" }, "r-1", deps),
+    (err: unknown) => err instanceof AppError && err.status === 403
+  );
+  const aprobada = await aprobarRenta({ id: "u-owner", role: "OWNER" }, "r-1", deps);
+  assert.equal(aprobada.ownerApprovedAt?.toISOString(), AHORA_FIJO.toISOString());
 });
 
 test("pagarRenta exige contrato firmado y valida método permitido", async () => {

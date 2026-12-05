@@ -19,6 +19,12 @@ export const crearRenta = ejecutar(async (req, res) => {
   return responseSuccess(res, "Solicitud de renta creada", data, 201);
 });
 
+export const aprobarRenta = ejecutar(async (req, res) => {
+  const u = exigirUsuario(req);
+  const data = await service.aprobarRenta(u, String(req.params.id));
+  return responseSuccess(res, "Solicitud aprobada por el propietario", data, 200);
+});
+
 export const firmarContrato = ejecutar(async (req, res) => {
   const u = exigirUsuario(req);
   const data = await service.firmarContrato(u, String(req.params.id), req.body ?? {}, req.ip);

@@ -211,12 +211,16 @@ export async function listarMisRentas(
         ? {
             id: r.moto.owner.user.id,
             nombre: r.moto.owner.user.fullName,
+            // El contacto solo se comparte cuando el propietario aprobó la solicitud
+            telefono: r.ownerApprovedAt && !esOwner ? r.moto.owner.user.phone : null,
           }
         : null,
       arrendatario: {
         id: r.renter.user.id,
         nombre: r.renter.user.fullName,
+        telefono: r.ownerApprovedAt && !esRenter ? r.renter.user.phone : null,
       },
+      ownerApprovedAt: r.ownerApprovedAt ? r.ownerApprovedAt.toISOString() : null,
       contract: r.contract,
       payment: r.payment
         ? {
@@ -305,6 +309,25 @@ export async function crearRenta(
   });
 }
 
+export async function aprobarRenta(
+  requester: RequesterRenta,
+  rentalId: string,
+  deps: DependenciasRenta = dependenciasPorDefecto
+) {
+  const renta = await deps.repo.buscarRentaConRelaciones(rentalId);
+  if (!renta) throw new AppError("Renta no encontrada", 404);
+  if (renta.moto.owner?.idUser !== requester.id && requester.role !== "ADMIN") {
+    throw new AppError("Solo el propietario de la moto puede aprobar esta solicitud", 403);
+  }
+  if (renta.status !== "PENDING") {
+    throw new AppError("Solo se puede aprobar una solicitud pendiente", 409);
+  }
+  if (renta.ownerApprovedAt) {
+    throw new AppError("Esta solicitud ya fue aprobada", 409);
+  }
+  return deps.repo.aprobarRentaPorDueno(rentalId, deps.ahora());
+}
+
 export async function firmarContrato(
   requester: RequesterRenta,
   rentalId: string,
@@ -322,6 +345,12 @@ export async function firmarContrato(
   }
   if (renta.contract) {
     throw new AppError("Esta renta ya tiene un contrato firmado", 409);
+  }
+  if (!renta.ownerApprovedAt) {
+    throw new AppError(
+      "El propietario aún debe aprobar tu solicitud antes de firmar el contrato. Contáctalo para coordinar.",
+      409
+    );
   }
   if (body?.accepted !== true) {
     throw new AppError("Debes leer y aceptar expresamente las cláusulas del contrato", 400);
