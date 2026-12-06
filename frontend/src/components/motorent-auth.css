@@ -20,7 +20,7 @@
   background: rgba(247, 248, 250, 0.94);
 }
 :root[data-theme="dark"] .mra-overlay {
-  background: rgba(10, 17, 24, 0.94);
+  background: rgba(0, 0, 0, 0.94);
 }
 .mra-motion--signup .mra-overlay,
 :root[data-theme="dark"] .mra-motion--signup .mra-overlay {

@@ -15,23 +15,33 @@
  */
 
 /* 1. SUPERFICIES PRINCIPALES DE PÁGINA */
+:root[data-theme="dark"] .home,
 :root[data-theme="dark"] .dashboard,
 :root[data-theme="dark"] .motos-page,
 :root[data-theme="dark"] .perfil-page,
+:root[data-theme="dark"] .perfil-publico-page,
 :root[data-theme="dark"] .rentas-page,
 :root[data-theme="dark"] .publish-page,
 :root[data-theme="dark"] .role-gate-page,
 :root[data-theme="dark"] .renter-page,
 :root[data-theme="dark"] .owner-page,
-:root[data-theme="dark"] .config-page {
+:root[data-theme="dark"] .config-page,
+:root[data-theme="dark"] .auth-page,
+:root[data-theme="dark"] .login-page,
+:root[data-theme="dark"] .register-page {
   background-color: var(--bg-main);
   color: var(--text-main);
 }
 
-/* 2. NAVBAR Y MENÚS DESPLEGABLES */
+/* 2. NAVBAR Y MENÚS DESPLEGABLES (NEGRO PURO OLED) */
+.global-navbar {
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+
 :root[data-theme="dark"] .global-navbar {
-  background-color: #0E1924;
-  border-bottom-color: var(--border-color);
+  background-color: #000000;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
 }
 
 :root[data-theme="dark"] .navbar-logo {
@@ -57,27 +67,27 @@
 }
 
 :root[data-theme="dark"] .icon-button {
-  background-color: var(--bg-elevated);
-  border-color: var(--border-color);
-  color: var(--text-body);
+  background-color: #121212;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #E4E4E7;
 }
 
 :root[data-theme="dark"] .icon-button:hover {
-  background-color: #20354A;
+  background-color: #1F1F1F;
   border-color: var(--border-strong);
 }
 
 :root[data-theme="dark"] .avatar-button,
 :root[data-theme="dark"] .avatar-small {
-  background-color: #1E3A54;
+  background-color: #181818;
   border-color: var(--border-strong);
   color: #FFFFFF;
 }
 
 :root[data-theme="dark"] .dropdown-menu {
-  background-color: #142333;
-  border-color: var(--border-strong);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  background-color: #0D0D0D;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78);
 }
 
 :root[data-theme="dark"] .dropdown-header,
@@ -134,9 +144,9 @@
 }
 
 :root[data-theme="dark"] .navbar-role-pill--user {
-  background-color: #1E2D3D;
-  border-color: #334A61;
-  color: #CBD5E1;
+  background-color: #141414;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #D4D4D8;
 }
 
 :root[data-theme="dark"] .navbar-role-pill--renter {
@@ -281,7 +291,7 @@
 
 /* 5. INPUTS, SELECTS, BOTONES SECUNDARIOS Y CHIPS */
 :root[data-theme="dark"] .motos-search-field {
-  background-color: #0E1924;
+  background-color: #0D0D0D;
   border-color: var(--border-strong);
   color: var(--text-muted);
 }
@@ -299,14 +309,46 @@
 :root[data-theme="dark"] input[type="date"],
 :root[data-theme="dark"] select,
 :root[data-theme="dark"] textarea {
-  background-color: #0E1924 !important;
+  background-color: #111111 !important;
   border-color: var(--border-strong) !important;
   color: var(--text-main) !important;
 }
 
+:root[data-theme="dark"] select option {
+  background-color: #0D0D0D;
+  color: #FFFFFF;
+}
+
 :root[data-theme="dark"] input::placeholder,
 :root[data-theme="dark"] textarea::placeholder {
-  color: #7E93A8;
+  color: #71717A;
+}
+
+/* Buscador flotante del Hero: se adapta a negro limpio sin cajas interiores desfasadas */
+:root[data-theme="dark"] .hero-search-dock {
+  background-color: #0C0C0C;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="dark"] .hero-search-dock .dock-field label {
+  color: #A1A1AA;
+}
+
+:root[data-theme="dark"] .hero-search-dock .dock-field input,
+:root[data-theme="dark"] .hero-search-dock .dock-field select {
+  background-color: transparent !important;
+  border: none !important;
+  color: #FFFFFF !important;
+}
+
+:root[data-theme="dark"] .hero-search-dock .dock-field input::placeholder {
+  color: #71717A;
+}
+
+:root[data-theme="dark"] .hero-search-dock .dock-divider {
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 /* Tipografías y cajas de formularios (Verificación, Publicar Moto, Perfil, Modales) */
@@ -427,8 +469,8 @@
 :root[data-theme="dark"] .icon-chip--primary,
 :root[data-theme="dark"] .icon-chip--neutral,
 :root[data-theme="dark"] .role-gate-icon {
-  background-color: #1D3349;
-  color: #E2E8F0;
+  background-color: #181818;
+  color: #E4E4E7;
 }
 
 :root[data-theme="dark"] .icon-chip--accent {
