@@ -1,387 +1,136 @@
 /* frontend/src/pages/Dashboard/dashboard.css */
+/* ========================================================================== */
+/* DASHBOARD — SISTEMA DE SUPERFICIES ARQUITECTÓNICAS (MotoRent Design System) */
+/* ========================================================================== */
 
 .dashboard {
-  min-height: 100vh;
-  background-color: var(--bg-main, #F4F7F6);
-  color: #1A1A1A;
+  min-height: calc(100dvh - 68px);
+  background-color: var(--bg-main);
+  color: var(--text-main);
   display: flex;
   flex-direction: column;
 }
 
-/* ====================================================================== */
-/* NAVBAR SUPERIOR DEL DASHBOARD                                          */
-/* ====================================================================== */
+/* ========================================================================== */
+/* NAVBAR LEGACY DEL DASHBOARD (compatibilidad si se monta de forma aislada)  */
+/* ========================================================================== */
 .dashboard-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 60px;
-  background-color: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
+  padding: 14px var(--container-pad);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 50;
 }
 
 .dashboard-navbar .logo {
-  font-size: 22px;
+  font-family: var(--font-display);
+  font-size: 20px;
   font-weight: 800;
+  letter-spacing: -0.02em;
   text-decoration: none;
-  color: #0F2537;
+  color: var(--text-main);
 }
 
 .dashboard-navbar .logo span {
-  color: #FF6A3D;
+  color: var(--accent);
 }
 
 .dashboard-nav-links {
   display: flex;
-  gap: 24px;
+  gap: 20px;
   align-items: center;
 }
 
 .dashboard-nav-links a {
-  color: #4A5568;
+  color: var(--text-body);
   text-decoration: none;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
-  transition: color 0.2s ease;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.dashboard-nav-links a:hover,
+@media (hover: hover) {
+  .dashboard-nav-links a:hover {
+    color: var(--accent-ink);
+  }
+}
+
 .nav-link-active {
-  color: #FF6A3D !important;
+  color: var(--accent-ink) !important;
 }
 
 .btn-nav-publicar {
-  background-color: rgba(255, 106, 61, 0.12);
-  color: #FF6A3D !important;
-  padding: 8px 14px;
-  border-radius: 8px;
+  background-color: var(--accent-soft);
+  color: var(--accent-ink) !important;
+  border: 1px solid var(--accent-border);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
 }
 
-.btn-nav-publicar:hover {
-  background-color: #FF6A3D;
-  color: #FFFFFF !important;
+@media (hover: hover) {
+  .btn-nav-publicar:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff !important;
+  }
 }
 
 .logout-button {
-  background: none;
-  border: 1.5px solid #E2E8F0;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 13px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
   font-weight: 600;
-  color: #718096;
+  color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
-.logout-button:hover {
-  border-color: #E53E3E;
-  color: #E53E3E;
+@media (hover: hover) {
+  .logout-button:hover {
+    border-color: var(--status-danger-fg);
+    color: var(--status-danger-fg);
+    background-color: var(--status-danger-bg);
+  }
 }
 
-/* ====================================================================== */
-/* CONTENIDO PRINCIPAL                                                    */
-/* ====================================================================== */
+/* ========================================================================== */
+/* CONTENEDOR PRINCIPAL Y ESTADO DE CARGA                                     */
+/* ========================================================================== */
 .dashboard-content {
-  max-width: 1200px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 40px 40px 80px;
+  padding: clamp(24px, 3.8vw, 40px) var(--container-pad) 80px;
   width: 100%;
 }
 
-/* BIENVENIDA */
-.welcome-banner {
-  margin-bottom: 30px;
-}
-
-.welcome-tag {
-  display: inline-block;
-  background-color: rgba(255, 106, 61, 0.12);
-  color: #FF6A3D;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  margin-bottom: 8px;
-}
-
-.welcome-banner h1 {
-  font-size: 32px;
-  font-weight: 800;
-  color: #0F2537;
-  margin-bottom: 6px;
-}
-
-.welcome-description {
-  color: #718096;
-  font-size: 15px;
-}
-
-/* ====================================================================== */
-/* BANNER DE RENTA ACTIVA (ALTO IMPACTO VISUAL)                           */
-/* ====================================================================== */
-.active-rental-banner {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  background-color: #0F2537;
-  border-radius: 16px;
-  padding: 24px 30px;
-  margin-bottom: 32px;
-  color: #FFFFFF;
-  box-shadow: 0 10px 15px -3px rgba(15, 37, 55, 0.15);
-}
-
-.active-rental-icon {
-  font-size: 36px;
-}
-
-.active-rental-info {
-  flex: 1;
-}
-
-.active-rental-badge {
-  display: inline-block;
-  background-color: #22C55E;
-  color: #FFFFFF;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 6px;
-  letter-spacing: 0.5px;
-}
-
-.active-rental-title {
-  font-size: 18px;
-  font-weight: 800;
-  color: #FFFFFF;
-  margin-bottom: 4px;
-}
-
-.active-rental-text {
-  font-size: 14px;
-  color: #CBD5E0;
-}
-
-.active-rental-button {
-  background-color: #FF6A3D;
-  color: #FFFFFF;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 10px 20px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.active-rental-button:hover {
-  background-color: #E5541F;
-}
-
-/* ====================================================================== */
-/* TARJETAS DE ESTADÍSTICAS                                               */
-/* ====================================================================== */
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-bottom: 36px;
-}
-
-.stat-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 14px;
-  padding: 22px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-  display: flex;
-  flex-direction: column;
-}
-
-.stat-card.highlight {
-  border-color: #86EFAC;
-  background-color: #F0FDF4;
-}
-
-.stat-icon {
-  font-size: 24px;
-  margin-bottom: 12px;
-}
-
-.stat-number {
-  font-size: 24px;
-  font-weight: 800;
-  color: #0F2537;
-  margin-bottom: 4px;
-}
-
-.stat-card.highlight .stat-number {
-  color: #15803D;
-}
-
-.stat-label {
-  font-size: 13px;
-  color: #718096;
-  font-weight: 600;
-}
-
-/* ====================================================================== */
-/* BANNER INVITACIÓN PROPIETARIOS (ESTILO SOBRIO Y EMPRESARIAL)           */
-/* ====================================================================== */
-.owner-promo-card {
-  background-color: #FFFFFF;
-  color: #0F2537;
-  border: 1px solid #E2E8F0;
-  border-left: 4px solid #0F2537;
-  border-radius: 14px;
-  padding: 24px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 36px;
-  box-shadow: 0 2px 6px rgba(15, 37, 55, 0.04);
-}
-
-.owner-promo-text h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: #0F2537;
-  margin-bottom: 6px;
-}
-
-.owner-promo-text p {
-  font-size: 14px;
-  color: #556470;
-  max-width: 650px;
-  line-height: 1.55;
-}
-
-.btn-promo-publish {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background-color: #0F2537;
-  color: #FFFFFF;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 11px 20px;
-  border-radius: 9px;
-  white-space: nowrap;
-  transition: background-color 0.2s ease;
-}
-
-.btn-promo-publish:hover {
-  background-color: #163752;
-}
-
-/* ====================================================================== */
-/* ACCIONES RÁPIDAS (QUICK ACTIONS)                                       */
-/* ====================================================================== */
-.section-title-box {
-  margin-bottom: 20px;
-}
-
-.section-title-box h2 {
-  font-size: 20px;
-  font-weight: 800;
-  color: #0F2537;
-  margin-bottom: 4px;
-}
-
-.section-title-box p {
-  color: #718096;
-  font-size: 14px;
-}
-
-.quick-actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-}
-
-.action-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 16px;
-  padding: 28px;
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.25s ease;
-  display: flex;
-  flex-direction: column;
-}
-
-.action-card:hover {
-  transform: translateY(-4px);
-  border-color: #FF6A3D;
-  box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.08);
-}
-
-.action-number {
-  font-size: 13px;
-  font-weight: 800;
-  color: #FF6A3D;
-  margin-bottom: 14px;
-}
-
-.action-card h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: #0F2537;
-  margin-bottom: 8px;
-}
-
-.action-card p {
-  color: #718096;
-  font-size: 14px;
-  line-height: 1.5;
-  margin-bottom: 20px;
-  flex-grow: 1;
-}
-
-.action-link {
-  font-size: 14px;
-  font-weight: 700;
-  color: #FF6A3D;
-}
-
-.action-card--static {
-  cursor: default;
-}
-
-.action-card--static:hover {
-  transform: none;
-  border-color: #E2E8F0;
-  box-shadow: none;
-}
-
-.action-badge-pending {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: #FEF3C7;
-  color: #92400E;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* ====================================================================== */
-/* DASHBOARD POR ROLES (FASE 2)                                           */
-/* ====================================================================== */
 .dashboard-loading {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 50vh;
+  min-height: 52vh;
+}
+
+.dashboard-loading-text {
+  color: var(--text-muted);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+/* ========================================================================== */
+/* ENCABEZADO DE BIENVENIDA                                                   */
+/* ========================================================================== */
+.welcome-banner {
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .welcome-banner--flex {
@@ -395,35 +144,65 @@
 .welcome-badges {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
-.welcome-badges .welcome-tag {
-  margin-bottom: 0;
+.welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
 }
 
 .role-header-badge {
-  display: inline-block;
-  background-color: #0F2537;
-  color: #FFFFFF;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 11px;
-  border-radius: 999px;
-  letter-spacing: 0.4px;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.01em;
 }
 
-/* Switch de modo dual (Arrendatario / Propietario) */
+.welcome-banner h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.welcome-description {
+  color: var(--text-muted);
+  font-size: var(--text-base);
+  max-width: 66ch;
+  line-height: 1.55;
+}
+
+/* ========================================================================== */
+/* SWITCH DE MODO DUAL Y BARRA DEV                                            */
+/* ========================================================================== */
 .dual-role-switch {
   display: inline-flex;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
   padding: 4px;
   gap: 4px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .dual-switch-btn {
@@ -431,93 +210,51 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  padding: 9px 16px;
-  border-radius: 9px;
+  padding: 8px 15px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
 
-.dual-switch-btn:hover {
-  color: #0F2537;
-  background-color: #F4F7F6;
+@media (hover: hover) {
+  .dual-switch-btn:hover {
+    color: var(--text-main);
+    background-color: var(--bg-surface);
+  }
 }
 
 .dual-switch-btn.active {
-  background-color: #0F2537;
-  color: #FFFFFF;
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-main);
+  box-shadow: var(--shadow-xs);
 }
 
-/* Contenedor sobrio para íconos vectoriales SVG */
-.icon-chip {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-  flex-shrink: 0;
-}
-
-.role-card-top .icon-chip {
-  margin-bottom: 0;
-}
-
-.icon-chip--primary {
-  background-color: #EFF4F8;
-  color: #0F2537;
-}
-
-.icon-chip--accent {
-  background-color: #FFF4F0;
-  color: #D94E22;
-}
-
-.icon-chip--success {
-  background-color: #ECFDF5;
-  color: #065F46;
-}
-
-.icon-chip--neutral {
-  background-color: #F1F5F9;
-  color: #334155;
-}
-
-.icon-chip--dark-surface {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
-  margin-bottom: 0;
-}
-
-.dashboard-loading-text {
-  color: #475569;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-/* Barra de vista previa de roles (solo DEV — diseño neutro y discreto) */
 .dev-role-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  background-color: #F8FAFC;
-  border: 1px dashed #CBD5E1;
-  border-radius: 10px;
-  padding: 9px 14px;
+  background-color: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
   margin-bottom: 24px;
 }
 
 .dev-role-label {
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .dev-role-buttons {
@@ -527,115 +264,565 @@
 }
 
 .dev-role-btn {
-  border: 1px solid #CBD5E1;
-  background-color: #FFFFFF;
-  color: #334155;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-body);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
-.dev-role-btn:hover {
-  border-color: #0F2537;
-  color: #0F2537;
+@media (hover: hover) {
+  .dev-role-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text-main);
+  }
 }
 
 .dev-role-btn.active {
-  background-color: #0F2537;
-  border-color: #0F2537;
-  color: #FFFFFF;
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--bg-surface);
 }
 
-/* Advertencia suave de conexión parcial */
+/* ========================================================================== */
+/* ADVERTENCIA DE CONEXIÓN PARCIAL                                            */
+/* ========================================================================== */
 .dashboard-warning-banner {
   display: flex;
   align-items: center;
   gap: 10px;
-  background-color: #FFFBEB;
-  border: 1px solid #FDE68A;
-  color: #92400E;
+  background-color: var(--status-warning-bg);
+  border: 1px solid transparent;
+  color: var(--status-warning-fg);
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   margin-bottom: 24px;
-  font-size: 13px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.dashboard-warning-banner svg {
+  flex-shrink: 0;
+}
+
+/* ========================================================================== */
+/* BANNER DE RENTA ACTIVA (SUPERFICIE ARQUITECTÓNICA DE ALTO CONTRASTE)       */
+/* ========================================================================== */
+.active-rental-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--ink-900);
+  border: 1px solid var(--ink-800);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  color: var(--ink-0);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme="dark"] .active-rental-banner {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+.active-rental-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.active-rental-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.active-rental-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 8px;
+  letter-spacing: 0.06em;
+}
+
+.active-rental-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--ink-0);
+  margin-bottom: 4px;
+}
+
+.active-rental-text {
+  font-size: var(--text-sm);
+  color: var(--ink-300);
+  font-variant-numeric: tabular-nums;
+}
+
+.active-rental-text strong {
+  color: var(--ink-0);
   font-weight: 600;
 }
 
-/* Tarjetas de Onboarding para rol USER */
+.active-rental-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  background-color: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .active-rental-button:hover {
+    background-color: var(--accent-hover);
+  }
+}
+
+/* ========================================================================== */
+/* TARJETAS KPI / ESTADÍSTICAS                                                */
+/* ========================================================================== */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.stat-card.highlight {
+  border-color: var(--border-color);
+  box-shadow: inset 3px 0 0 var(--status-success-fg), var(--shadow-xs);
+}
+
+.stat-icon {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.stat-card.highlight .stat-number {
+  color: var(--status-success-fg);
+}
+
+.stat-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ========================================================================== */
+/* CHIPS DE ÍCONOS VECTORIALES                                                */
+/* ========================================================================== */
+.icon-chip {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.role-card-top .icon-chip {
+  margin-bottom: 0;
+}
+
+.icon-chip--primary {
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.icon-chip--accent {
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
+}
+
+.icon-chip--success {
+  background-color: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+
+.icon-chip--neutral {
+  background-color: var(--bg-subtle);
+  color: var(--text-body);
+  border: 1px solid var(--border-subtle);
+}
+
+.icon-chip--dark-surface {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--ink-0);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  margin-bottom: 0;
+}
+
+/* ========================================================================== */
+/* BANNERS CONTEXTUALES (OWNER, RENTER VACÍO, ROL SECUNDARIO)                 */
+/* ========================================================================== */
+.owner-promo-card {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-xs);
+}
+
+.owner-promo-text h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.owner-promo-text p {
+  font-size: var(--text-sm);
+  color: var(--text-body);
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+.btn-promo-publish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  background-color: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn-promo-publish:hover {
+    background-color: var(--accent-hover);
+  }
+}
+
+.empty-rental-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-xs);
+}
+
+.empty-rental-banner h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 4px;
+}
+
+.empty-rental-banner p {
+  font-size: var(--text-sm);
+  color: var(--text-body);
+  margin: 0;
+  max-width: 60ch;
+}
+
+.secondary-role-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  margin-bottom: 32px;
+}
+
+.secondary-role-banner strong {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--text-main);
+  font-size: var(--text-base);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.secondary-role-banner p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  max-width: 62ch;
+}
+
+.secondary-role-link {
+  color: var(--accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .secondary-role-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ========================================================================== */
+/* TÍTULOS DE SECCIÓN Y ACCIONES RÁPIDAS                                      */
+/* ========================================================================== */
+.section-title-box {
+  margin-bottom: 18px;
+}
+
+.section-title-box h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.section-title-box p {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.action-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .action-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+.action-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.action-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.action-card p {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.action-link {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.action-card--static {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .action-card--static:hover {
+    transform: none;
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-xs);
+  }
+}
+
+.action-badge-pending {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ========================================================================== */
+/* ONBOARDING PARA ROL USER                                                   */
+/* ========================================================================== */
 .onboarding-section {
-  margin-bottom: 40px;
+  margin-bottom: 36px;
 }
 
 .role-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
 }
 
 .role-onboarding-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 16px;
-  padding: 28px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 26px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-xs);
 }
 
 .role-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .role-card-icon {
-  font-size: 30px;
+  font-size: 28px;
 }
 
 .role-onboarding-card h3 {
-  font-size: 19px;
-  font-weight: 800;
-  color: #0F2537;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-main);
   margin: 0;
 }
 
 .role-card-desc {
-  color: #556470;
-  font-size: 14px;
+  color: var(--text-body);
+  font-size: var(--text-sm);
   line-height: 1.55;
   margin: 0 0 8px;
   flex-grow: 1;
 }
 
+/* Píldoras semánticas de estado */
 .role-status-pill {
+  display: inline-flex;
+  align-items: center;
   padding: 4px 11px;
-  border-radius: 999px;
-  font-size: 11px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
 }
 
 .role-status-pill--neutral {
-  background-color: #F1F5F9;
-  color: #475569;
+  background-color: var(--bg-subtle);
+  color: var(--text-body);
+  border: 1px solid var(--border-color);
 }
 
 .role-status-pill--pending {
-  background-color: #FEF3C7;
-  color: #92400E;
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning-fg);
 }
 
 .role-status-pill--approved {
-  background-color: #DCFCE7;
-  color: #166534;
+  background-color: var(--status-success-bg);
+  color: var(--status-success-fg);
 }
 
 .role-status-pill--rejected {
-  background-color: #FEE2E2;
-  color: #991B1B;
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-fg);
 }
 
 .role-cta-button {
@@ -644,39 +831,47 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 20px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 700;
-  color: #FFFFFF;
-  transition: background-color 0.2s ease;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
 .role-cta-button--accent {
-  background-color: #FF6A3D;
+  background-color: var(--accent);
+  color: #ffffff;
 }
 
-.role-cta-button--accent:hover {
-  background-color: #E5541F;
+@media (hover: hover) {
+  .role-cta-button--accent:hover {
+    background-color: var(--accent-hover);
+  }
 }
 
 .role-cta-button--primary {
-  background-color: #0F2537;
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
 }
 
-.role-cta-button--primary:hover {
-  background-color: #163752;
+@media (hover: hover) {
+  .role-cta-button--primary:hover {
+    background-color: var(--bg-elevated);
+    border-color: var(--text-muted);
+  }
 }
 
 .role-pending-box {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  background-color: #FFFBEB;
-  border: 1px solid #FDE68A;
-  color: #92400E;
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning-fg);
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.45;
@@ -688,100 +883,42 @@
 }
 
 .role-rejection-note {
-  background-color: #FEF2F2;
-  border: 1px solid #FECACA;
-  color: #991B1B;
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-fg);
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 12.5px;
   line-height: 1.45;
 }
 
-/* Banners secundarios para Renter / Owner / Admin */
-.empty-rental-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-left: 4px solid #0F2537;
-  border-radius: 14px;
-  padding: 22px 26px;
-  margin-bottom: 28px;
-}
-
-.empty-rental-banner h3 {
-  font-size: 17px;
-  font-weight: 800;
-  color: #0F2537;
-  margin: 0 0 4px;
-}
-
-.empty-rental-banner p {
-  font-size: 14px;
-  color: #556470;
-  margin: 0;
-}
-
-.secondary-role-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 14px;
-  padding: 20px 24px;
-  margin-bottom: 36px;
-}
-
-.secondary-role-banner strong {
-  display: block;
-  color: #0F2537;
-  font-size: 15px;
-  margin-bottom: 4px;
-}
-
-.secondary-role-banner p {
-  margin: 0;
-  color: #556470;
-  font-size: 13.5px;
-}
-
-.secondary-role-link {
-  color: #FF6A3D;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.secondary-role-link:hover {
-  text-decoration: underline;
-}
-
+/* ========================================================================== */
+/* PANEL ADMINISTRATIVO (CENTRO DE CONTROL, TABS, COLAS Y VISOR PRIVADO)      */
+/* ========================================================================== */
 .admin-notice-banner {
-  background-color: #F0F6FB;
-  border: 1px solid #BFDBFE;
-  border-left: 4px solid #0F2537;
-  border-radius: 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--status-info-fg);
+  border-radius: var(--radius-lg);
   padding: 18px 22px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-xs);
 }
 
 .admin-notice-banner strong {
   display: block;
-  color: #0F2537;
-  font-size: 15px;
-  margin-bottom: 6px;
+  font-family: var(--font-display);
+  color: var(--text-main);
+  font-size: var(--text-md);
+  font-weight: 700;
+  margin-bottom: 4px;
 }
 
 .admin-notice-banner p {
   margin: 0;
-  color: #334155;
-  font-size: 13.5px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
   line-height: 1.5;
+  max-width: 68ch;
 }
 
 .admin-notice-banner--flex {
@@ -795,25 +932,31 @@
 .admin-refresh-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  background-color: #FFFFFF;
-  color: #0F2537;
-  border: 1px solid #CBD5E1;
-  border-radius: 8px;
-  padding: 8px 14px;
+  min-height: 38px;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
-.admin-refresh-btn:hover:not(:disabled) {
-  border-color: #0F2537;
-  background-color: #F8FAFC;
+@media (hover: hover) {
+  .admin-refresh-btn:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background-color: var(--bg-subtle);
+  }
 }
 
 .admin-refresh-btn:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
@@ -822,33 +965,52 @@
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   margin-bottom: 24px;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.45;
+  flex-wrap: wrap;
+}
+
+.admin-feedback-banner svg {
+  flex-shrink: 0;
 }
 
 .admin-feedback-banner--info {
-  background-color: #F8FAFC;
-  border: 1px solid #CBD5E1;
-  color: #334155;
+  background-color: var(--status-info-bg);
+  color: var(--status-info-fg);
 }
 
 .admin-feedback-banner--error {
-  background-color: #FEF2F2;
-  border: 1px solid #FECACA;
-  color: #991B1B;
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-fg);
 }
 
 .admin-feedback-banner--success {
-  background-color: #ECFDF5;
-  border: 1px solid #A7F3D0;
-  color: #065F46;
+  background-color: var(--status-success-bg);
+  color: var(--status-success-fg);
 }
 
 .admin-queue-section {
   margin-bottom: 40px;
+}
+
+/* Barra principal de pestañas del Panel Admin */
+.admin-main-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.admin-main-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .admin-queue-header {
@@ -864,76 +1026,105 @@
   margin-bottom: 0;
 }
 
+/* Control segmentado para sub-pestañas (Arrendatarios / Propietarios) */
 .admin-tabs {
   display: inline-flex;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 10px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
   padding: 4px;
   gap: 4px;
 }
 
 .admin-tab-btn {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  color: #475569;
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   padding: 8px 14px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
 
-.admin-tab-btn:hover {
-  color: #0F2537;
-  background-color: #F8FAFC;
+@media (hover: hover) {
+  .admin-tab-btn:hover {
+    color: var(--text-main);
+    background-color: var(--bg-subtle);
+  }
 }
 
-.admin-tab-btn.active {
-  background-color: #0F2537;
-  color: #FFFFFF;
+.admin-main-tabs .admin-tab-btn.active {
+  background-color: var(--primary);
+  color: var(--bg-surface);
+  border-color: var(--primary);
 }
 
+.admin-tabs .admin-tab-btn.active {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Lista de solicitudes / motos / usuarios / reseñas */
 .admin-queue-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .admin-empty-queue {
   display: flex;
   align-items: center;
   gap: 14px;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 14px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
   padding: 22px 24px;
-  color: #065F46;
+  color: var(--status-success-fg);
+  box-shadow: var(--shadow-xs);
+}
+
+.admin-empty-queue svg {
+  flex-shrink: 0;
 }
 
 .admin-empty-queue strong {
   display: block;
-  color: #0F2537;
-  font-size: 15px;
-  margin-bottom: 3px;
+  font-family: var(--font-display);
+  color: var(--text-main);
+  font-size: var(--text-base);
+  margin-bottom: 2px;
 }
 
 .admin-empty-queue p {
   margin: 0;
-  color: #64748B;
+  color: var(--text-muted);
   font-size: 13.5px;
 }
 
 .admin-request-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 14px;
-  padding: 22px 24px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  box-shadow: 0 2px 5px rgba(15, 37, 55, 0.04);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .admin-request-card:hover {
+    border-color: var(--border-strong);
+  }
 }
 
 .admin-request-top {
@@ -945,41 +1136,57 @@
 }
 
 .admin-request-top h3 {
+  font-family: var(--font-display);
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: var(--text-md);
   font-weight: 700;
-  color: #0F2537;
+  color: var(--text-main);
 }
 
 .admin-request-meta {
   margin: 0;
   font-size: 13px;
-  color: #64748B;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 
+.admin-request-top h3 .admin-request-meta {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Rejilla de metadatos (cédula, licencia, placa, soportes) */
 .admin-request-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-  background-color: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 10px;
-  padding: 12px 16px;
+  gap: 14px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
 }
 
 .admin-request-grid span {
   display: block;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  color: #64748B;
-  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
 }
 
 .admin-request-grid strong {
-  font-size: 13.5px;
-  color: #0F2537;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
 }
 
+/* Botones de acción en tarjetas administrativas (1 acento relleno por grupo) */
 .admin-request-actions {
   display: flex;
   align-items: center;
@@ -987,105 +1194,124 @@
   flex-wrap: wrap;
 }
 
+.admin-btn-approve,
+.admin-btn-reject,
+.admin-btn-danger,
+.admin-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
 .admin-btn-approve {
-  border: none;
-  background-color: #0F2537;
-  color: #FFFFFF;
-  padding: 9px 18px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
 }
 
-.admin-btn-approve:hover:not(:disabled) {
-  background-color: #163752;
-}
-
-.admin-btn-reject {
-  border: 1px solid #CBD5E1;
-  background-color: #FFFFFF;
-  color: #991B1B;
-  padding: 9px 18px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.admin-btn-reject:hover:not(:disabled) {
-  border-color: #DC2626;
-  background-color: #FEF2F2;
-}
-
-.admin-btn-danger {
-  border: none;
-  background-color: #B91C1C;
-  color: #FFFFFF;
-  padding: 9px 18px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.admin-btn-danger:hover:not(:disabled) {
-  background-color: #991B1B;
+@media (hover: hover) {
+  .admin-btn-approve:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
 }
 
 .admin-btn-secondary {
-  border: 1px solid #CBD5E1;
-  background-color: #FFFFFF;
-  color: #475569;
-  padding: 9px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
 }
 
+@media (hover: hover) {
+  .admin-btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
+}
+
+.admin-btn-reject {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--status-danger-fg);
+}
+
+@media (hover: hover) {
+  .admin-btn-reject:hover:not(:disabled) {
+    border-color: var(--status-danger-fg);
+    background-color: var(--status-danger-bg);
+  }
+}
+
+.admin-btn-danger {
+  border: 1px solid var(--crimson-700);
+  background-color: var(--crimson-700);
+  color: #ffffff;
+}
+
+@media (hover: hover) {
+  .admin-btn-danger:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
+}
+
+.admin-btn-approve:disabled,
+.admin-btn-reject:disabled,
+.admin-btn-danger:disabled,
+.admin-btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Caja de motivo de rechazo inline */
 .admin-reject-box {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-top: 6px;
-  border-top: 1px solid #E2E8F0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .admin-reject-box label {
   font-size: 12.5px;
   font-weight: 600;
-  color: #334155;
+  color: var(--text-body);
 }
 
 .admin-reject-box textarea {
   width: 100%;
-  border: 1px solid #CBD5E1;
-  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-sm);
   padding: 10px 12px;
   font-size: 13.5px;
   font-family: inherit;
-  color: #0F2537;
+  color: var(--text-main);
   resize: vertical;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.admin-reject-box textarea::placeholder {
+  color: var(--text-muted);
 }
 
 .admin-reject-box textarea:focus {
   outline: none;
-  border-color: #0F2537;
+  border-color: var(--accent);
+  background-color: var(--bg-surface);
 }
 
-/* Módulos avanzados del Panel ADMIN (Fase 7) */
-.admin-main-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-color, #E2E8F0);
-}
-
+/* Documentos privados y visor */
 .admin-docs-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1098,75 +1324,153 @@
   align-items: center;
   gap: 6px;
   padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong, #CBD5E1);
-  background-color: var(--bg-elevated, #F8FAFC);
-  color: var(--text-main, #0F2537);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
-.admin-doc-chip:hover {
-  border-color: var(--accent, #FF6A3D);
+@media (hover: hover) {
+  .admin-doc-chip:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+  }
 }
 
 .admin-doc-preview {
-  background-color: var(--bg-surface, #FFFFFF);
-  border: 1px solid var(--border-strong, #CBD5E1);
-  border-radius: 14px;
-  padding: 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 18px;
   margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+  overscroll-behavior: contain;
 }
 
 .admin-doc-preview-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-doc-preview-top strong {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  color: var(--text-main);
 }
 
 .admin-doc-img {
   max-width: 100%;
-  max-height: 420px;
-  border-radius: 8px;
+  max-height: 440px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
   display: block;
   margin: 0 auto;
 }
 
 .admin-doc-iframe {
   width: 100%;
-  height: 420px;
-  border: 1px solid var(--border-color, #E2E8F0);
-  border-radius: 8px;
+  height: 440px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
 }
 
+/* Filtros del directorio de usuarios */
 .admin-users-filters {
   display: flex;
+  align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+}
+
+.admin-users-filters .motos-search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 14px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.admin-users-filters .motos-search-field:focus-within {
+  border-color: var(--accent);
+}
+
+.admin-users-filters .motos-search-field input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.admin-users-filters .motos-search-field input::placeholder {
+  color: var(--text-muted);
 }
 
 .admin-role-select {
   height: 42px;
   padding: 0 14px;
-  border-radius: 10px;
-  border: 1.5px solid #CBD5E1;
-  background-color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
   font-size: 13.5px;
   font-weight: 600;
-  color: #0F2537;
+  color: var(--text-main);
+  cursor: pointer;
 }
 
-/* ====================================================================== */
-/* RESPONSIVE                                                             */
-/* ====================================================================== */
-@media (max-width: 800px) {
+.admin-role-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ========================================================================== */
+/* RESPONSIVE (TABLET <= 768px Y MÓVIL <= 560px)                              */
+/* ========================================================================== */
+@media (max-width: 768px) {
+  .dashboard-navbar {
+    padding: 14px var(--container-pad);
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dashboard-content {
+    padding: 24px var(--container-pad) 64px;
+  }
+
+  .welcome-banner {
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+
+  .active-rental-banner,
   .empty-rental-banner,
-  .secondary-role-banner {
+  .owner-promo-card,
+  .secondary-role-banner,
+  .admin-notice-banner--flex {
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
   }
 
   .dual-role-switch {
@@ -1177,23 +1481,69 @@
     flex: 1;
     text-align: center;
   }
-  .dashboard-navbar {
-    padding: 16px 20px;
-    flex-direction: column;
+
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
-  .active-rental-banner {
-    flex-direction: column;
+  .admin-queue-header {
     align-items: flex-start;
   }
 
-  .owner-promo-card {
-    flex-direction: column;
-    align-items: flex-start;
+  .admin-tabs {
+    width: 100%;
   }
 
-  .dashboard-content {
-    padding: 24px 20px;
+  .admin-tabs .admin-tab-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .admin-users-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-role-select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .role-cards-grid,
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card,
+  .action-card,
+  .role-onboarding-card,
+  .admin-request-card {
+    padding: 18px;
+  }
+
+  .active-rental-button,
+  .btn-promo-publish,
+  .admin-refresh-btn {
+    width: 100%;
+  }
+
+  .admin-request-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-request-actions button {
+    width: 100%;
+  }
+
+  .admin-request-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }

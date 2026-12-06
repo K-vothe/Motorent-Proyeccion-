@@ -1,13 +1,29 @@
-* {
-  box-sizing: border-box;
-}
+/* frontend/src/pages/Rentas/rentas.css */
+/* ========================================================================== */
+/* RENTAS — CICLO DE VIDA EN VIVO, CONTRATO, CHECKOUT WOMPI Y ESCROW          */
+/* Tokens semánticos globales (Light + Dark) · Superficies con bordes de 1px  */
+/* ========================================================================== */
 
 .rentas-page {
-  min-height: calc(100vh - 76px);
-  background-color: var(--bg-main, #F4F7F6);
-  color: #1A1A1A;
+  min-height: calc(100dvh - 68px);
+  background-color: var(--bg-main);
+  color: var(--text-main);
   color-scheme: light;
 }
+
+:root[data-theme="dark"] .rentas-page {
+  color-scheme: dark;
+}
+
+.rentas-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px) var(--container-pad) 80px;
+}
+
+/* ========================================================================== */
+/* ENCABEZADO DE PÁGINA                                                       */
+/* ========================================================================== */
 
 .rentas-header {
   display: flex;
@@ -15,417 +31,69 @@
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .rentas-tag {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.8px;
-  color: #FF6A3D;
-  background-color: rgba(255, 106, 61, 0.12);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   padding: 4px 10px;
-  border-radius: 5px;
-  margin-bottom: 8px;
-}
-
-.rentas-lead {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: #64748B;
-}
-
-.rentas-cta-link {
-  color: #0F2537;
-  font-size: 13.5px;
-  font-weight: 700;
-  text-decoration: none;
-  padding: 9px 16px;
-  background-color: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  border-radius: 9px;
-  transition: all 0.2s ease;
-}
-
-.rentas-cta-link:hover {
-  border-color: #0F2537;
-  background-color: #F8FAFC;
-}
-
-.rentas-demo-notice {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-left: 3px solid #0F2537;
-  border-radius: 10px;
-  padding: 11px 15px;
-  margin-bottom: 24px;
-  font-size: 13px;
-  color: #475569;
-}
-
-.rentas-demo-notice svg {
-  flex-shrink: 0;
-  color: #0F2537;
-}
-
-/* Nota H7 (Fase 11): estilos legados de .rentas-navbar eliminados (ahora se usa global-navbar) */
-
-.rentas-content {
-  padding: 48px 60px 80px;
-  max-width: 900px;
-  margin: 0 auto;
+  border-radius: var(--radius-pill);
+  margin-bottom: 10px;
 }
 
 .rentas-content h1 {
-  color: #1A1A1A;
-  font-size: 26px;
-  font-weight: 700;
-  margin-bottom: 24px;
-}
-
-/* Tarjeta de la renta activa */
-.rentas-card.active-card {
-  background-color: #0F2537;
-  color: #FFFFFF;
-  border-radius: 16px;
-  padding: 28px;
-  margin-bottom: 36px;
-  box-shadow: 0 8px 18px rgba(15, 37, 55, 0.14);
-}
-
-.rentas-card h2 {
-  color: #FFFFFF;
-  font-size: 20px;
-  font-weight: 700;
-  margin: 12px 0 20px;
-}
-
-.rentas-dates {
-  display: flex;
-  gap: 32px;
-}
-
-.rentas-date-label {
-  display: block;
-  font-size: 11px;
-  color: #9B9BA3;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 4px;
-}
-
-.rentas-date-value {
-  display: block;
-  font-size: 15px;
-  font-weight: 600;
-  color: #FFFFFF;
-}
-
-/* Insignias de estado */
-.status-badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-}
-
-.status-pending {
-  background-color: #FFF3EC;
-  color: #E5541F;
-}
-
-.status-active {
-  background-color: #FF6A3D;
-  color: #FFFFFF;
-}
-
-.status-completed {
-  background-color: #E7F9EE;
-  color: #1E9E5A;
-}
-
-.status-cancelled {
-  background-color: #F0F0EC;
-  color: #6B6B6B;
-}
-
-.rentas-subtitle {
-  color: #1A1A1A;
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.rentas-empty {
-  color: #6B6B6B;
-  font-size: 14px;
-}
-
-.rentas-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.rentas-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  background-color: #FFFFFF;
-  border: 1px solid #E5E5E2;
-  border-radius: 12px;
-  padding: 18px 20px;
-}
-
-.rentas-row-main {
-  flex: 1;
-}
-
-.rentas-row-moto {
-  font-size: 14px;
-  font-weight: 600;
-  color: #1A1A1A;
-  margin-bottom: 3px;
-}
-
-.rentas-row-fechas {
-  font-size: 12px;
-  color: #6B6B6B;
-}
-
-.rentas-row-total {
-  font-size: 14px;
-  font-weight: 700;
-  color: #1A1A1A;
-  white-space: nowrap;
-}
-
-/* Evaluación obligatoria y reseñas en Rentas (Fase 6) */
-.rentas-pending-eval {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  background-color: #FFFBEB;
-  border: 1px solid #FDE68A;
-  border-left: 4px solid #D97706;
-  color: #92400E;
-  padding: 13px 16px;
-  border-radius: 11px;
-  margin-bottom: 18px;
-  font-size: 13.5px;
-}
-
-.rentas-pending-eval strong {
-  display: block;
-  margin-bottom: 3px;
-}
-
-.rentas-pending-eval p {
+  font-family: var(--font-display);
+  color: var(--text-main);
+  font-size: clamp(1.625rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   margin: 0;
-  line-height: 1.45;
 }
 
-.rentas-owner-link {
-  color: #FF8159;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
+.rentas-lead {
+  margin: 6px 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 64ch;
 }
 
-.rentas-owner-link:hover,
-.rentas-inline-link:hover {
-  text-decoration: underline;
-}
-
-.rentas-inline-link {
-  color: var(--accent, #FF6A3D);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.rentas-item-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.rentas-eval-btn {
-  border: none;
-  background-color: #0F2537;
-  color: #FFFFFF;
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 8px 13px;
-  border-radius: 8px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.rentas-rated-pill {
+.rentas-cta-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #166534;
-  background-color: #DCFCE7;
-  padding: 5px 10px;
-  border-radius: 999px;
-}
-
-.rentas-rated-notice {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
-  color: var(--text-muted, #64748B);
-  padding: 0 6px;
-}
-
-.rentas-eval-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.rentas-eval-card h4 {
-  margin: 0;
-  font-size: 15px;
-  color: var(--text-main, #0F2537);
-}
-
-.rentas-eval-hint {
-  margin: 0;
-  font-size: 12.8px;
-  color: var(--text-muted, #64748B);
-}
-
-.rentas-eval-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-}
-
-.rentas-eval-label {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.rentas-stars-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.rentas-stars-btns {
-  display: inline-flex;
-  gap: 3px;
-}
-
-.rentas-star-btn {
-  border: none;
-  background: none;
-  padding: 2px;
-  cursor: pointer;
-  color: #CBD5E1;
-}
-
-.rentas-star-btn.active {
-  color: #D97706;
-}
-
-.rentas-star-label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text-muted, #64748B);
-}
-
-.rentas-eval-comment-label {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.rentas-eval-comment-label textarea {
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid #CBD5E1;
-  font-family: inherit;
-  font-size: 13.5px;
-  resize: vertical;
-}
-
-.rentas-eval-error {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: #B91C1C;
-}
-
-.rentas-eval-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.rentas-eval-submit {
-  border: none;
-  background-color: var(--accent, #FF6A3D);
-  color: #FFFFFF;
-  font-size: 13.5px;
+  color: var(--text-main);
+  font-size: var(--text-sm);
   font-weight: 700;
-  padding: 10px 18px;
-  border-radius: 9px;
-  cursor: pointer;
+  text-decoration: none;
+  padding: 9px 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
-@media (max-width: 700px) {
-  .rentas-navbar {
-    flex-wrap: wrap;
-    padding: 16px 24px;
-  }
-
-  .rentas-nav-links {
-    display: none;
-  }
-
-  .rentas-content {
-    padding: 32px 24px 60px;
-  }
-
-  .rentas-dates {
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-
-  .rentas-row {
-    flex-wrap: wrap;
-  }
-
-  .rentas-row-total {
-    width: 100%;
-    text-align: right;
+@media (hover: hover) {
+  .rentas-cta-link:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-subtle);
   }
 }
 
-
-/* ============================================================================
-   FASE 9: CICLO COMPLETO DE RENTA EN VIVO (STEPPER, ACTAS, CONTRATO, INCIDENTE)
-   ============================================================================ */
+/* ========================================================================== */
+/* BANNERS DE ESTADO Y AVISOS                                                 */
+/* ========================================================================== */
 
 .rentas-banner-ok {
   display: flex;
@@ -433,13 +101,102 @@
   gap: 10px;
   padding: 12px 16px;
   margin-bottom: 18px;
-  border-radius: 12px;
-  background-color: #ecfdf5;
-  border: 1px solid #86efac;
-  color: #166534;
-  font-size: 13.5px;
+  border-radius: var(--radius-md);
+  background-color: var(--status-success-bg);
+  border: 1px solid color-mix(in srgb, var(--status-success-fg) 28%, transparent);
+  color: var(--status-success-fg);
+  font-size: var(--text-sm);
   font-weight: 600;
 }
+
+.rentas-banner-ok svg {
+  flex-shrink: 0;
+}
+
+.rentas-pending-eval {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: var(--status-warning-bg);
+  border: 1px solid color-mix(in srgb, var(--status-warning-fg) 28%, transparent);
+  border-left: 3px solid var(--status-warning-fg);
+  color: var(--status-warning-fg);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  font-size: var(--text-sm);
+}
+
+.rentas-pending-eval svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.rentas-pending-eval strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text-main);
+}
+
+.rentas-pending-eval p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+/* ========================================================================== */
+/* RESUMEN FINANCIERO ESCROW (ADMIN / PROPIETARIO)                            */
+/* ========================================================================== */
+
+.escrow-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.escrow-kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-xs);
+}
+
+.escrow-kpi-card--highlight {
+  background-color: var(--status-success-bg);
+  border-color: color-mix(in srgb, var(--status-success-fg) 32%, transparent);
+}
+
+.escrow-kpi-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.escrow-kpi-card strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.escrow-kpi-card--highlight .escrow-kpi-label,
+.escrow-kpi-card--highlight strong {
+  color: var(--status-success-fg);
+}
+
+/* ========================================================================== */
+/* FILTROS POR ESTADO                                                         */
+/* ========================================================================== */
 
 .rentas-tabs {
   display: flex;
@@ -450,39 +207,58 @@
 
 .rentas-tab-btn {
   padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid #cbd5e1;
-  background-color: #ffffff;
-  color: #334155;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-body);
   font-size: 13px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .rentas-tab-btn:hover:not(.active) {
+    border-color: var(--border-strong);
+    background-color: var(--bg-subtle);
+    color: var(--text-main);
+  }
 }
 
 .rentas-tab-btn.active {
-  background-color: #0f2537;
-  border-color: #0f2537;
-  color: #ffffff;
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--bg-surface);
 }
+
+/* ========================================================================== */
+/* ESTADOS DE CARGA / ERROR                                                   */
+/* ========================================================================== */
 
 .rentas-state-card {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 20px;
-  border-radius: 14px;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  color: #475569;
-  font-size: 14px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-body);
+  font-size: var(--text-sm);
 }
 
 .rentas-state-error {
-  border-color: #fca5a5;
-  background-color: #fef2f2;
-  color: #991b1b;
+  border-color: color-mix(in srgb, var(--status-danger-fg) 35%, transparent);
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-fg);
 }
+
+/* ========================================================================== */
+/* LISTA Y TARJETA DE RENTA EN VIVO                                           */
+/* ========================================================================== */
 
 .rentas-list-live {
   display: flex;
@@ -491,11 +267,11 @@
 }
 
 .renta-live-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: 0 4px 14px rgba(15, 37, 55, 0.05);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
 }
 
 .renta-live-top {
@@ -504,13 +280,16 @@
   align-items: flex-start;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .renta-live-top h2 {
-  margin: 8px 0 0;
-  font-size: 19px;
-  color: #0f2537;
+  font-family: var(--font-display);
+  margin: 10px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
 }
 
 .renta-live-badges {
@@ -520,60 +299,118 @@
   align-items: center;
 }
 
-.renta-role-pill,
-.renta-plate-pill {
+/* Insignias de estado de renta */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
   font-size: 11px;
   font-weight: 700;
   padding: 4px 10px;
-  border-radius: 999px;
-  background-color: #f1f5f9;
-  color: #334155;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.status-pending {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning-fg);
 }
 
 .status-paid {
-  background-color: #dbeafe;
-  color: #1d4ed8;
+  background-color: var(--status-info-bg);
+  color: var(--status-info-fg);
+}
+
+.status-active {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.status-completed {
+  background-color: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+
+.status-cancelled {
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
 }
 
 .status-incident {
-  background-color: #fee2e2;
-  color: #b91c1c;
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-fg);
+}
+
+.renta-role-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-body);
+}
+
+.renta-plate-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
 }
 
 .renta-live-price {
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .renta-live-price strong {
   display: block;
-  font-size: 18px;
-  color: #0f2537;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .renta-live-price span {
-  font-size: 12px;
-  color: #64748b;
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
+
+/* ========================================================================== */
+/* STEPPER DE 6 PASOS                                                         */
+/* ========================================================================== */
 
 .renta-stepper {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-  padding: 12px 10px;
-  margin: 0 0 16px;
-  border-radius: 12px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 12px;
+  margin: 0 0 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .renta-step {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   text-align: center;
-  opacity: 0.55;
+  opacity: 0.6;
 }
 
 .renta-step.done {
@@ -581,105 +418,244 @@
 }
 
 .renta-step-dot {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  background-color: #cbd5e1;
-  color: #334155;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
 }
 
 .renta-step.done .renta-step-dot {
-  background-color: #ff6a3d;
+  background-color: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
 
 .renta-step-label {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: #334155;
+  color: var(--text-muted);
+  line-height: 1.25;
 }
+
+.renta-step.done .renta-step-label {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* ========================================================================== */
+/* METADATOS CLAVE DE LA RENTA                                                */
+/* ========================================================================== */
 
 .renta-live-meta {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid #f1f5f9;
-  border-bottom: 1px solid #f1f5f9;
-  margin-bottom: 14px;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 16px;
+}
+
+.renta-live-meta > div {
+  min-width: 0;
 }
 
 .renta-meta-label {
   display: block;
   font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: #64748b;
-  margin-bottom: 3px;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
 }
 
 .renta-meta-val {
+  display: block;
   font-size: 13.5px;
   font-weight: 600;
-  color: #0f2537;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Número de contrato y referencia de pago en fuente monoespaciada */
+.renta-live-meta > div:nth-child(3) .renta-meta-val,
+.renta-live-meta > div:nth-child(4) .renta-meta-val {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .renta-meta-link {
+  display: inline-block;
   font-size: 13.5px;
   font-weight: 700;
-  color: #ff6a3d;
+  color: var(--accent-ink);
   text-decoration: none;
 }
 
-.renta-meta-link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .renta-meta-link:hover {
+    text-decoration: underline;
+  }
 }
+
+/* Insignias de estado Escrow */
+.escrow-pill {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.escrow-none {
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.escrow-held {
+  background-color: var(--status-info-bg);
+  color: var(--status-info-fg);
+}
+
+.escrow-ready {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+}
+
+.escrow-released {
+  background-color: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+
+.escrow-refunded {
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.escrow-frozen {
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-fg);
+}
+
+/* ========================================================================== */
+/* ACTAS PICKUP / RETURN, INCIDENTE Y CAJA DE APROBACIÓN                      */
+/* ========================================================================== */
 
 .renta-handovers-box {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .renta-handover-item {
   display: flex;
-  gap: 9px;
+  gap: 10px;
   align-items: flex-start;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   font-size: 13px;
-  color: #334155;
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.renta-handover-item svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--status-success-fg);
+}
+
+.renta-handover-item strong {
+  color: var(--text-main);
 }
 
 .renta-handover-item p {
   margin: 4px 0 0;
-  color: #64748b;
+  color: var(--text-muted);
+  line-height: 1.45;
 }
 
 .renta-incident-banner {
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  border-radius: 10px;
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-danger-bg);
+  border: 1px solid color-mix(in srgb, var(--status-danger-fg) 30%, transparent);
+  border-left: 3px solid var(--status-danger-fg);
+  color: var(--status-danger-fg);
   font-size: 13px;
+}
+
+.renta-incident-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .renta-incident-banner p {
   margin: 4px 0 0;
+  color: var(--text-body);
 }
+
+.renta-approval-box {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--status-warning-fg) 26%, transparent);
+  border-left: 3px solid var(--status-warning-fg);
+  background-color: var(--status-warning-bg);
+}
+
+.renta-approval-box.ok {
+  border-color: color-mix(in srgb, var(--status-success-fg) 28%, transparent);
+  border-left-color: var(--status-success-fg);
+  background-color: var(--status-success-bg);
+}
+
+.renta-approval-box strong {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.renta-approval-box p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+.renta-approval-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================================================== */
+/* BARRA DE ACCIONES CONTEXTUALES Y BOTONES                                   */
+/* ========================================================================== */
 
 .renta-actions-bar {
   display: flex;
@@ -691,45 +667,83 @@
 .renta-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  padding: 9px 15px;
-  border-radius: 10px;
-  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
   font-weight: 700;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.2s ease;
+  text-decoration: none;
+  line-height: 1.25;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
 .renta-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .renta-btn-primary {
-  background-color: #ff6a3d;
+  background-color: var(--accent);
   color: #ffffff;
 }
 
-.renta-btn-primary:hover:not(:disabled) {
-  background-color: #e8582d;
-}
-
-.renta-btn-danger {
-  background-color: #fef2f2;
-  border-color: #fecaca;
-  color: #b91c1c;
-}
-
-.renta-btn-danger-solid {
-  background-color: #dc2626;
-  color: #ffffff;
+@media (hover: hover) {
+  .renta-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
 }
 
 .renta-btn-ghost {
-  background-color: transparent;
-  border-color: #cbd5e1;
-  color: #334155;
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+@media (hover: hover) {
+  .renta-btn-ghost:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
+}
+
+.renta-btn-danger {
+  background-color: var(--status-danger-bg);
+  border-color: color-mix(in srgb, var(--status-danger-fg) 28%, transparent);
+  color: var(--status-danger-fg);
+}
+
+@media (hover: hover) {
+  .renta-btn-danger:hover:not(:disabled) {
+    border-color: var(--status-danger-fg);
+  }
+}
+
+.renta-btn-danger-solid {
+  background-color: var(--crimson-700);
+  color: #ffffff;
+}
+
+@media (hover: hover) {
+  .renta-btn-danger-solid:hover:not(:disabled) {
+    background-color: #991b1b;
+  }
+}
+
+.renta-btn-whatsapp {
+  background-color: #15803d;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+@media (hover: hover) {
+  .renta-btn-whatsapp:hover:not(:disabled) {
+    background-color: #166534;
+  }
 }
 
 .renta-done-note {
@@ -738,71 +752,341 @@
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: #15803d;
+  color: var(--status-success-fg);
 }
 
+/* ========================================================================== */
+/* PANELES INLINE DE ACCIÓN (CONTRATO, PAGO, ACTAS, INCIDENTE, EVALUACIÓN)    */
+/* ========================================================================== */
+
 .renta-action-panel {
-  margin-top: 16px;
-  padding: 16px;
-  border-radius: 12px;
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .renta-action-panel--danger {
-  background-color: #fff5f5;
-  border-color: #fca5a5;
+  background-color: var(--status-danger-bg);
+  border-color: color-mix(in srgb, var(--status-danger-fg) 35%, transparent);
 }
 
 .renta-action-panel h3 {
+  font-family: var(--font-display);
   margin: 0;
-  font-size: 15.5px;
-  color: #0f2537;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-main);
 }
 
 .renta-panel-help {
   margin: 0;
-  font-size: 13px;
-  color: #475569;
+  font-size: 13.5px;
+  color: var(--text-body);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 
+.renta-panel-help strong {
+  color: var(--text-main);
+}
+
+.contract-panel,
+.checkout-panel {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.panel-head {
+  margin-bottom: 2px;
+}
+
+.panel-step {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.panel-head h3 {
+  font-family: var(--font-display);
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  color: var(--text-main);
+}
+
+.panel-head p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Partes del contrato */
+.contract-parties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.contract-parties dt {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 0 0 3px;
+}
+
+.contract-parties dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lista scrollable de cláusulas */
 .renta-clausulas-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-height: 210px;
+  max-height: 270px;
   overflow-y: auto;
-  padding: 10px;
-  border-radius: 10px;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  overscroll-behavior: contain;
+  padding: 6px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.renta-clausula-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.renta-clausula-item:last-child {
+  border-bottom: none;
 }
 
 .renta-clausula-item strong {
-  display: block;
-  font-size: 13px;
-  color: #0f2537;
-  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
 }
 
 .renta-clausula-item p {
   margin: 0;
-  font-size: 12.5px;
-  color: #475569;
-  line-height: 1.45;
+  font-size: 13px;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.clausula-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .renta-check-row {
   display: flex;
-  gap: 9px;
+  gap: 10px;
   align-items: flex-start;
-  font-size: 13px;
-  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-main);
   cursor: pointer;
 }
+
+.renta-check-row input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ========================================================================== */
+/* CHECKOUT WOMPI — TARJETA DE RESUMEN LIMPIA Y MÉTODOS DE PAGO               */
+/* ========================================================================== */
+
+.checkout-summary {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.checkout-total span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.checkout-total strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.checkout-split {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.wompi-field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-body);
+  margin-bottom: -6px;
+}
+
+.checkout-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.checkout-method {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .checkout-method:hover:not(:disabled):not(.active) {
+    border-color: var(--border-strong);
+    background-color: var(--bg-elevated);
+  }
+}
+
+.checkout-method.active {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.checkout-method:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.checkout-tech {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.checkout-tech summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.wompi-integrity-box {
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+.wompi-integrity-box > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wompi-integrity-box span {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.wompi-integrity-box strong {
+  color: var(--text-main);
+}
+
+.wompi-integrity-box code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background-color: var(--bg-subtle);
+  padding: 3px 7px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
+/* ========================================================================== */
+/* FORMULARIOS, INPUTS Y SELECTOR DE ESTRELLAS                                */
+/* ========================================================================== */
 
 .renta-form-grid {
   display: grid;
@@ -815,28 +1099,43 @@
 .renta-eval-group {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: var(--text-body);
+}
+
+.renta-file-field input[type="file"] {
+  font-size: 13px;
+  color: var(--text-body);
 }
 
 .renta-input {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 9px;
-  border: 1px solid #cbd5e1;
-  background-color: #ffffff;
-  color: #0f2537;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
   font-size: 13.5px;
   font-family: inherit;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.renta-input::placeholder {
+  color: var(--text-muted);
+}
+
+.renta-input:focus {
+  outline: none;
+  border-color: var(--accent);
 }
 
 .renta-error-inline {
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #dc2626;
+  color: var(--status-danger-fg);
 }
 
 .renta-panel-btns {
@@ -845,240 +1144,82 @@
   gap: 10px;
 }
 
-/* MODO OSCURO (FASE 5.5 + FASE 9) */
-[data-theme="dark"] .rentas-page {
-  color-scheme: dark;
-  color: var(--text-primary);
+/* Estrellas de evaluación */
+.rentas-stars-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-[data-theme="dark"] .rentas-content h1,
-[data-theme="dark"] .renta-live-top h2,
-[data-theme="dark"] .renta-live-price strong,
-[data-theme="dark"] .renta-meta-val,
-[data-theme="dark"] .renta-action-panel h3,
-[data-theme="dark"] .renta-clausula-item strong {
-  color: var(--text-primary);
+.rentas-stars-btns {
+  display: inline-flex;
+  gap: 4px;
 }
 
-[data-theme="dark"] .renta-live-card,
-[data-theme="dark"] .rentas-state-card,
-[data-theme="dark"] .rentas-tab-btn,
-[data-theme="dark"] .rentas-cta-link {
-  background-color: var(--bg-surface);
-  border-color: var(--border-subtle);
-  color: var(--text-primary);
+.rentas-star-btn {
+  border: none;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--border-strong);
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-[data-theme="dark"] .rentas-tab-btn.active {
-  background-color: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #ffffff;
+.rentas-star-btn.active {
+  color: var(--status-warning-fg);
 }
 
-[data-theme="dark"] .renta-stepper,
-[data-theme="dark"] .renta-handover-item,
-[data-theme="dark"] .renta-action-panel,
-[data-theme="dark"] .renta-clausulas-list {
-  background-color: var(--bg-surface-elevated);
-  border-color: var(--border-subtle);
-  color: var(--text-primary);
+.rentas-star-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
-[data-theme="dark"] .renta-input {
-  background-color: var(--bg-surface);
-  border-color: var(--border-subtle);
-  color: var(--text-primary);
-}
-
-[data-theme="dark"] .renta-role-pill,
-[data-theme="dark"] .renta-plate-pill {
-  background-color: var(--bg-surface-elevated);
-  color: var(--text-secondary);
-}
-
-[data-theme="dark"] .renta-step-label,
-[data-theme="dark"] .renta-check-row,
-[data-theme="dark"] .renta-panel-help,
-[data-theme="dark"] .renta-clausula-item p,
-[data-theme="dark"] .renta-form-grid label,
-[data-theme="dark"] .renta-file-field,
-[data-theme="dark"] .renta-eval-group,
-[data-theme="dark"] .renta-btn-ghost {
-  color: var(--text-secondary);
-}
+/* ========================================================================== */
+/* RESPONSIVIDAD MÓVIL (<= 720px y <= 560px)                                  */
+/* ========================================================================== */
 
 @media (max-width: 720px) {
   .rentas-content {
-    padding: 24px 16px 60px;
+    padding: 24px 16px 64px;
   }
+
+  .renta-live-card {
+    padding: 18px;
+  }
+
   .renta-stepper {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 6px;
   }
-  .renta-live-meta,
+
+  .renta-live-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .renta-form-grid {
     grid-template-columns: 1fr;
   }
+
   .renta-live-price {
     text-align: left;
   }
 }
 
-/* ============================================================================
-   PASARELA WOMPI COLOMBIA (PCI-DSS SAQ-A) + CUSTODIA ESCROW (15% / 85%)
-   ============================================================================ */
-
-.escrow-kpi-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.escrow-kpi-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 15px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  box-shadow: 0 2px 6px rgba(15, 37, 55, 0.04);
-}
-
-.escrow-kpi-card--highlight {
-  background-color: #f0fdf4;
-  border-color: #86efac;
-}
-
-.escrow-kpi-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.escrow-kpi-card strong {
-  font-size: 19px;
-  font-weight: 800;
-  color: #0f2537;
-}
-
-.escrow-kpi-card--highlight strong {
-  color: #15803d;
-}
-
-.escrow-pill {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.escrow-held {
-  background-color: #dbeafe;
-  color: #1e40af;
-}
-
-.escrow-ready {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.escrow-released {
-  background-color: #dcfce7;
-  color: #166534;
-}
-
-.escrow-refunded {
-  background-color: #f1f5f9;
-  color: #475569;
-}
-
-.escrow-frozen {
-  background-color: #fee2e2;
-  color: #991b1b;
-}
-
-.wompi-security-badge {
-  display: inline-block;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background-color: #dcfce7;
-  color: #166534;
-  margin-bottom: 6px;
-}
-
-.wompi-field-label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #334155;
-  margin-bottom: 10px;
-}
-
-.wompi-integrity-box {
-  background-color: #ffffff;
-  border: 1px dashed #cbd5e1;
-  border-radius: 11px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12.5px;
-}
-
-.wompi-integrity-box > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.wompi-integrity-box span {
-  color: #64748b;
-  font-weight: 600;
-}
-
-.wompi-integrity-box code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  background-color: #f8fafc;
-  padding: 2px 6px;
-  border-radius: 6px;
-  border: 1px solid #e2e8f0;
-  color: #0f2537;
-}
-
-[data-theme="dark"] .escrow-kpi-card,
-[data-theme="dark"] .wompi-integrity-box {
-  background-color: var(--bg-surface);
-  border-color: var(--border-subtle);
-}
-
-[data-theme="dark"] .escrow-kpi-card strong,
-[data-theme="dark"] .wompi-integrity-box code,
-[data-theme="dark"] .wompi-field-label {
-  color: var(--text-primary);
-}
-
-[data-theme="dark"] .wompi-integrity-box code {
-  background-color: var(--bg-surface-elevated);
-  border-color: var(--border-subtle);
-}
-
 @media (max-width: 560px) {
-  .escrow-kpi-strip {
+  .escrow-kpi-strip,
+  .renta-live-meta,
+  .contract-parties,
+  .checkout-methods {
     grid-template-columns: 1fr;
+  }
+
+  .renta-action-panel {
+    padding: 16px;
+  }
+
+  .checkout-total strong {
+    font-size: 1.25rem;
   }
 
   .renta-actions-bar,
@@ -1091,234 +1232,11 @@
   .renta-panel-btns .renta-btn {
     width: 100%;
     min-height: 44px;
-    justify-content: center;
-    text-align: center;
   }
 
   .wompi-integrity-box > div {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-  }
-}
-
-
-/* ====================================================================== */
-/* APROBACIÓN DEL DUEÑO, CONTRATO Y CHECKOUT REDISEÑADOS                  */
-/* ====================================================================== */
-.renta-approval-box {
-  margin: 0 0 14px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid #fed7aa;
-  background: #fff7ed;
-}
-.renta-approval-box.ok {
-  border-color: #bbf7d0;
-  background: #f0fdf4;
-}
-.renta-approval-box strong {
-  display: block;
-  font-size: 14px;
-  color: #0f2537;
-  margin-bottom: 4px;
-}
-.renta-approval-box p {
-  margin: 0 0 10px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #475569;
-}
-.renta-approval-box p:last-child {
-  margin-bottom: 0;
-}
-.renta-btn-whatsapp {
-  background: #25d366;
-  color: #fff;
-  border: none;
-  text-decoration: none;
-  display: inline-flex;
-  justify-content: center;
-  text-align: center;
-}
-.renta-btn-whatsapp:hover {
-  background: #1ebe5b;
-}
-
-.contract-panel,
-.checkout-panel {
-  max-width: 100%;
-  box-sizing: border-box;
-  overflow-wrap: anywhere;
-}
-.panel-head {
-  margin-bottom: 14px;
-}
-.panel-step {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #fff1eb;
-  color: #ff6a3d;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-bottom: 8px;
-}
-.panel-head h3 {
-  margin: 0 0 4px;
-  font-size: 18px;
-  color: #0f2537;
-}
-.panel-head p {
-  margin: 0;
-  font-size: 13px;
-  color: #64748b;
-  line-height: 1.45;
-}
-
-.contract-parties {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0 0 14px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-}
-.contract-parties dt {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #94a3b8;
-  margin: 0 0 2px;
-}
-.contract-parties dd {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: #0f2537;
-}
-.contract-panel .renta-clausulas-list {
-  max-height: 280px;
-  overflow-y: auto;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #fff;
-  padding: 6px 14px;
-  margin-bottom: 14px;
-}
-.contract-panel .renta-clausula-item {
-  padding: 10px 0;
-  border-bottom: 1px solid #f1f5f9;
-}
-.contract-panel .renta-clausula-item:last-child {
-  border-bottom: none;
-}
-.clausula-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: #0f2537;
-  color: #fff;
-  font-size: 11px;
-}
-
-.checkout-summary {
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #0f2537, #1e3a52);
-  color: #fff;
-  margin-bottom: 16px;
-}
-.checkout-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.checkout-total span {
-  font-size: 13px;
-  opacity: 0.8;
-}
-.checkout-total strong {
-  font-size: 22px;
-}
-.checkout-split {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-  font-size: 12px;
-  opacity: 0.8;
-}
-.checkout-methods {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 8px 0 14px;
-}
-.checkout-method {
-  padding: 12px;
-  border-radius: 12px;
-  border: 2px solid #e2e8f0;
-  background: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  color: #0f2537;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-.checkout-method.active {
-  border-color: #ff6a3d;
-  background: #fff7ed;
-}
-.checkout-method:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-.checkout-tech {
-  margin-top: 14px;
-  font-size: 12px;
-  color: #64748b;
-}
-.checkout-tech summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-.checkout-tech .wompi-integrity-box {
-  margin-top: 8px;
-  word-break: break-all;
-}
-
-@media (max-width: 560px) {
-  .renta-stepper {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .contract-parties,
-  .checkout-methods {
-    grid-template-columns: 1fr;
-  }
-  .checkout-total strong {
-    font-size: 19px;
-  }
-  .renta-panel-btns {
-    flex-direction: column;
-  }
-  .renta-panel-btns .renta-btn {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-  .renta-actions-bar .renta-btn {
-    flex: 1 1 100%;
-    justify-content: center;
   }
 }

@@ -1,72 +1,116 @@
+/* frontend/src/pages/Contrato/Contrato.css */
+/* ========================================================================== */
+/* CONTRATO — VISOR Y FORMALIZACIÓN DE CONTRATO DE RENTA                      */
+/* Tokens semánticos globales (Light + Dark) · Superficies con bordes de 1px  */
+/* ========================================================================== */
+
 .contrato-page {
-  min-height: calc(100vh - 70px);
+  min-height: calc(100dvh - 68px);
   background-color: var(--bg-main);
-  padding: 30px 20px 60px;
+  color: var(--text-main);
+  padding: clamp(24px, 3.5vw, 40px) var(--container-pad) 72px;
 }
+
 .contrato-container {
-  max-width: 950px;
+  max-width: 960px;
   margin: 0 auto;
 }
+
 /* Barra superior */
 .contrato-top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-bottom: 20px;
 }
+
 .btn-back {
-  background: none;
-  border: none;
-  color: var(--primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  color: var(--text-main);
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--text-sm);
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: color 0.2s;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
-.btn-back:hover {
-  color: var(--accent);
+
+@media (hover: hover) {
+  .btn-back:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-subtle);
+  }
 }
+
 .badge-status {
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
   font-weight: 700;
-  background-color: #FEF08A;
-  color: #854D0E;
+  background-color: var(--status-warning-bg);
+  border: 1px solid color-mix(in srgb, var(--status-warning-fg) 28%, transparent);
+  color: var(--status-warning-fg);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.05em;
 }
-/* Tarjeta resumen de las dos partes */
+
+/* Tarjeta resumen de las partes y vehículo */
 .contrato-summary-bar {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 18px 24px;
+  padding: 18px 22px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-  box-shadow: var(--shadow-card);
-  margin-bottom: 24px;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 22px;
 }
+
+.summary-col {
+  min-width: 0;
+}
+
 .summary-col h5 {
+  font-family: var(--font-sans);
   font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
   color: var(--text-muted);
-  letter-spacing: 0.5px;
-  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+  margin: 0 0 5px;
 }
+
 .summary-col p {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--primary);
+  color: var(--text-main);
   margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
-/* ======================================================= */
-/* CONTENEDOR PRINCIPAL: ESPACIO PARA INSERTAR EL CONTRATO */
-/* ======================================================= */
+
+/* Referencia del contrato en fuente monoespaciada */
+.summary-col:last-child p {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+}
+
+/* ========================================================================== */
+/* CONTENEDOR PRINCIPAL: VISOR DEL CONTRATO                                   */
+/* ========================================================================== */
+
 .contrato-viewer-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
@@ -74,122 +118,205 @@
   box-shadow: var(--shadow-card);
   overflow: hidden;
 }
+
 .contrato-viewer-header {
   padding: 16px 24px;
-  background-color: #ffffff;
-  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
+
 .contrato-viewer-header h3 {
-  font-size: 16px;
-  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  color: var(--text-main);
   font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 0;
 }
-/* Ranura / Espacio donde se insertará el documento */
+
+/* Ranura donde se inserta el documento */
 .contrato-document-slot {
-  min-height: 520px;
-  padding: 24px;
-  background-color: #f8fafc;
+  min-height: 460px;
+  padding: 28px 24px;
+  background-color: var(--bg-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
 /* Placeholder visual mientras se inserta el contrato */
 .contrato-placeholder {
-  border: 2px dashed #cbd5e1;
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius-md);
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
   width: 100%;
-  max-width: 650px;
-  padding: 60px 30px;
+  max-width: 640px;
+  padding: 52px 28px;
   text-align: center;
 }
+
 .placeholder-icon {
-  font-size: 42px;
-  margin-bottom: 12px;
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: 14px;
 }
+
 .contrato-placeholder h4 {
-  font-size: 18px;
-  color: var(--primary);
-  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 8px;
 }
+
 .contrato-placeholder p {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--text-muted);
-  max-width: 440px;
-  margin: 0 auto 16px;
-  line-height: 1.5;
+  max-width: 44ch;
+  margin: 0 auto 18px;
+  line-height: 1.55;
 }
+
 .contrato-placeholder code {
-  background-color: #f1f5f9;
-  color: var(--accent);
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 13px;
+  display: inline-block;
+  font-family: var(--font-mono);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-ink);
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  font-size: 12.5px;
   font-weight: 600;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
+
 /* Barra inferior de acciones y envío a ambas partes */
 .contrato-footer-actions {
-  padding: 20px 24px;
-  background-color: #ffffff;
-  border-top: 1px solid var(--border-color);
+  padding: 18px 24px;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: gap;
+  flex-wrap: wrap;
   gap: 16px;
 }
+
 .delivery-notice {
   font-size: 13px;
   color: var(--text-muted);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  flex: 1 1 280px;
 }
+
 .delivery-notice span {
   font-size: 16px;
+  flex-shrink: 0;
 }
+
+.delivery-notice p {
+  margin: 0;
+  line-height: 1.45;
+}
+
 .actions-buttons {
   display: flex;
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
+
 .btn-action-secondary {
-  background: #ffffff;
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
-  color: var(--primary);
+  color: var(--text-main);
   padding: 10px 18px;
   border-radius: var(--radius-sm);
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--text-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
-.btn-action-secondary:hover {
-  background-color: #f1f5f9;
+
+@media (hover: hover) {
+  .btn-action-secondary:hover {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
 }
+
 .btn-action-primary {
   background-color: var(--accent);
   color: #ffffff;
-  border: none;
+  border: 1px solid transparent;
   padding: 10px 22px;
   border-radius: var(--radius-sm);
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--text-sm);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
-.btn-action-primary:hover {
-  background-color: var(--accent-hover);
+
+@media (hover: hover) {
+  .btn-action-primary:hover {
+    background-color: var(--accent-hover);
+  }
 }
-@media (max-width: 768px) {
+
+/* ========================================================================== */
+/* RESPONSIVIDAD MÓVIL (<= 720px y <= 560px)                                  */
+/* ========================================================================== */
+
+@media (max-width: 720px) {
+  .contrato-summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .contrato-footer-actions {
     flex-direction: column;
     align-items: stretch;
   }
+
   .actions-buttons {
     flex-direction: column;
+  }
+
+  .actions-buttons .btn-action-secondary,
+  .actions-buttons .btn-action-primary {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .contrato-page {
+    padding: 20px 16px 60px;
+  }
+
+  .contrato-summary-bar {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .contrato-viewer-header,
+  .contrato-footer-actions {
+    padding: 16px;
+  }
+
+  .contrato-document-slot {
+    min-height: 360px;
+    padding: 18px 14px;
+  }
+
+  .contrato-placeholder {
+    padding: 36px 18px;
   }
 }

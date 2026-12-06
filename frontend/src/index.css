@@ -1,83 +1,208 @@
 /* frontend/src/index.css */
 /* ========================================================================== */
-/* TOKENS SEMÁNTICOS DE COLOR (CLARO Y OSCURO — MATERIAL DESIGN 3)            */
+/* MOTORENT DESIGN SYSTEM — TOKENS GLOBALES (taste-skill + jakubkrehel)       */
+/* Superficies con contraste tonal, bordes finos de 1px y tipografía editorial */
 /* ========================================================================== */
+
 :root {
-  /* Marca Principal */
-  --primary: #0F2537;          /* Azul petróleo corporativo */
-  --primary-hover: #163752;
-  --accent: #FF6A3D;           /* Naranja de acción (CTA) */
-  --accent-hover: #E5541F;
+  /* 1. PRIMITIVAS DE COLOR (No usar directo en componentes; usar tokens semánticos) */
+  --ink-950: #09131C;
+  --ink-900: #0F202F;
+  --ink-800: #1A3044;
+  --ink-700: #2C4156;
+  --ink-600: #465B70;
+  --ink-500: #627588;
+  --ink-400: #8797A8;
+  --ink-300: #C2CCD8;
+  --ink-200: #DCE2EA;
+  --ink-150: #E6EBF1;
+  --ink-100: #F1F4F7;
+  --ink-50: #F7F8FA;
+  --ink-0: #FFFFFF;
 
-  /* Categorías de motos */
-  --tag-travel: #2E7D32;
-  --tag-daily: #0288D1;
-  --tag-work: #455A64;
+  --coral-700: #C84015;
+  --coral-600: #E04F22;
+  --coral-500: #FF6A3D;
+  --coral-400: #FF825C;
+  --coral-100: #FFE9E1;
+  --coral-50: #FFF5F1;
 
-  /* Superficies y Fondos (Tema Claro) */
-  --bg-main: #F4F7F6;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #F8FAFC;
-  --border-color: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --emerald-700: #156C44;
+  --emerald-100: #E3F6EC;
+  --amber-700: #9C5A08;
+  --amber-100: #FEF3DF;
+  --crimson-700: #B91C1C;
+  --crimson-100: #FEE8E8;
+  --sky-700: #0C5F8A;
+  --sky-100: #E5F4FC;
 
-  /* Textos (Contraste WCAG AA >= 4.5:1) */
-  --text-main: #0F2537;
-  --text-body: #334155;
-  --text-muted: #64748B;
+  /* 2. TOKENS SEMÁNTICOS DE MARCA Y ACCIÓN */
+  --primary: var(--ink-900);
+  --primary-hover: var(--ink-800);
+  --accent: var(--coral-500);
+  --accent-hover: var(--coral-600);
+  --accent-soft: var(--coral-50);
+  --accent-border: var(--coral-100);
+  --accent-ink: var(--coral-700);
 
-  /* Sombras y radios */
-  --radius-sm: 6px;
+  /* Categorías de motos (manteniendo distinción >= 15° de matiz) */
+  --tag-travel: var(--emerald-700);
+  --tag-daily: var(--sky-700);
+  --tag-work: var(--ink-700);
+
+  /* Estados semánticos */
+  --status-success-fg: var(--emerald-700);
+  --status-success-bg: var(--emerald-100);
+  --status-warning-fg: var(--amber-700);
+  --status-warning-bg: var(--amber-100);
+  --status-danger-fg: var(--crimson-700);
+  --status-danger-bg: var(--crimson-100);
+  --status-info-fg: var(--sky-700);
+  --status-info-bg: var(--sky-100);
+
+  /* 3. SUPERFICIES Y BORDES DE 1PX (Contraste por capas, sin sombras pesadas) */
+  --bg-main: var(--ink-50);
+  --bg-surface: var(--ink-0);
+  --bg-card: var(--ink-0);
+  --bg-subtle: var(--ink-100);
+  --bg-elevated: var(--ink-0);
+
+  --border-subtle: var(--ink-150);
+  --border-color: var(--ink-200);
+  --border-strong: var(--ink-300);
+  --img-outline: rgba(0, 0, 0, 0.1);
+
+  /* 4. TEXTOS (Contraste WCAG AA >= 4.5:1) */
+  --text-main: var(--ink-900);
+  --text-body: var(--ink-700);
+  --text-muted: var(--ink-500);
+
+  /* 5. TIPOGRAFÍA EDITORIAL + UI + MONO */
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 0.9375rem;  /* 15px */
+  --text-md: 1rem;         /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: 2.25rem;     /* 36px */
+
+  /* 6. RADIOS CONCÉNTRICOS, ESPACIADO Y ELEVACIÓN SUTIL */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
-  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --container-max: 1240px;
+  --container-pad: clamp(16px, 3.5vw, 40px);
+
+  --shadow-xs: 0 1px 2px rgba(9, 19, 28, 0.04);
+  --shadow-card: 0 1px 2px rgba(9, 19, 28, 0.04), 0 4px 12px rgba(9, 19, 28, 0.04);
+  --shadow-hover: 0 2px 6px rgba(9, 19, 28, 0.06), 0 12px 24px -6px rgba(9, 19, 28, 0.09);
+
+  /* Movimiento discreto */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
 }
 
-/* Tema Oscuro basado en Material Design 3:
- * - Se evita negro puro (#000000) para conservar jerarquía visual y descanso ocular.
- * - Las superficies elevadas usan tonos ligeramente más claros (#111E2B -> #18293A).
- * - El color de acento se desatura suavemente (#FF8159) para no vibrar sobre fondo oscuro.
- */
+/* ========================================================================== */
+/* TEMA OSCURO — SUPERFICIES ARQUITECTÓNICAS SIN NEGRO PURO                   */
+/* ========================================================================== */
 :root[data-theme="dark"] {
-  --primary: #E2E8F0;
+  --primary: #EEF3F8;
   --primary-hover: #FFFFFF;
-  --accent: #FF8159;
-  --accent-hover: #FF6A3D;
+  --accent: var(--coral-400);
+  --accent-hover: var(--coral-500);
+  --accent-soft: rgba(255, 130, 92, 0.14);
+  --accent-border: rgba(255, 130, 92, 0.3);
+  --accent-ink: #FFA588;
 
-  --bg-main: #0B141D;
-  --bg-surface: #111E2B;
-  --bg-elevated: #18293A;
-  --border-color: #243648;
-  --border-strong: #334A61;
+  --status-success-fg: #6EE7B7;
+  --status-success-bg: rgba(16, 185, 129, 0.14);
+  --status-warning-fg: #FCD34D;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-danger-fg: #FCA5A5;
+  --status-danger-bg: rgba(239, 68, 68, 0.16);
+  --status-info-fg: #7DD3FC;
+  --status-info-bg: rgba(14, 165, 233, 0.16);
+
+  --bg-main: #0A1118;
+  --bg-surface: #101A24;
+  --bg-card: #101A24;
+  --bg-subtle: #14212E;
+  --bg-elevated: #172635;
+
+  --border-subtle: #1C2B3B;
+  --border-color: #243649;
+  --border-strong: #324961;
+  --img-outline: rgba(255, 255, 255, 0.1);
 
   --text-main: #F1F5F9;
   --text-body: #CBD5E1;
-  --text-muted: #9FB3C8;
+  --text-muted: #93A7BC;
 
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.35);
-  --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.48);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 4px 10px rgba(0, 0, 0, 0.36), 0 14px 28px -6px rgba(0, 0, 0, 0.42);
 }
 
+/* ========================================================================== */
+/* BASE GLOBAL Y TIPOGRAFÍA                                                   */
+/* ========================================================================== */
 html {
-  /* WCAG 2.2 SC 2.4.11 (Focus Not Obscured): evita que la Navbar sticky tape foco */
-  scroll-padding-top: 84px;
+  scroll-padding-block-start: 84px;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
   background-color: var(--bg-main);
   color: var(--text-main);
   overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 img,
@@ -87,7 +212,20 @@ canvas {
   max-width: 100%;
 }
 
-/* Evita el auto-zoom forzado de iOS Safari al enfocar campos de formulario en celulares */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Contenedor de página principal bajo la Navbar fija */
+#contenido-principal {
+  min-height: calc(100dvh - 68px);
+}
+
+/* Evita el auto-zoom forzado de iOS Safari al enfocar campos en celulares */
 @media (max-width: 768px) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
@@ -98,26 +236,27 @@ canvas {
 
 /* WCAG 2.2 SC 2.4.7: anillo de foco visible de alto contraste solo para teclado */
 :focus-visible {
-  outline: 2.5px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
 }
 
 /* Enlace de salto al contenido principal (solo visible al navegar con Tab) */
 .skip-link {
   position: fixed;
   top: -100px;
-  left: 16px;
+  inset-inline-start: 16px;
   z-index: 3000;
-  background-color: #0F2537;
-  color: #FFFFFF;
+  background-color: var(--ink-900);
+  color: var(--ink-0);
   padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 13.5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: var(--text-sm);
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 6px 16px rgba(15, 37, 55, 0.25);
-  transition: top 0.15s ease;
+  box-shadow: var(--shadow-card);
+  transition: top var(--dur-fast) var(--ease-out);
 }
 
 .skip-link:focus {

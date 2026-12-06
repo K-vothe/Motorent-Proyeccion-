@@ -1,21 +1,32 @@
+/* frontend/src/pages/PerfilPublico/PerfilPublico.css */
+
+/* ====================================================================== */
+/* TARJETAS ARQUITECTÓNICAS DE PERFIL PÚBLICO                             */
+/* ====================================================================== */
 .perfil-publico-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 16px;
-  padding: 24px 26px;
-  margin-bottom: 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
 }
 
 .pp-loading {
   text-align: center;
-  padding: 48px 0;
-  color: var(--text-muted, #64748B);
+  padding: 56px 24px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
+/* ====================================================================== */
+/* CABECERA DE REPUTACIÓN                                                 */
+/* ====================================================================== */
 .pp-header {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
   flex-wrap: wrap;
 }
 
@@ -25,16 +36,20 @@
 }
 
 .pp-header-info h1 {
-  margin: 6px 0 4px;
-  font-size: 24px;
+  font-family: var(--font-display);
+  margin: 8px 0 4px;
+  font-size: clamp(1.375rem, 2.5vw, 1.625rem);
   font-weight: 800;
-  color: var(--text-main, #0F2537);
+  color: var(--text-main);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
 .pp-member-since {
   margin: 0;
-  font-size: 13.5px;
-  color: var(--text-muted, #64748B);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .pp-badges {
@@ -47,20 +62,30 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11.5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
   font-weight: 700;
-  background-color: #EFF4F8;
-  color: #0F2537;
+  background-color: var(--status-info-bg);
+  color: var(--status-info-fg);
+  border: 1px solid color-mix(in srgb, var(--status-info-fg) 20%, transparent);
 }
 
 .pp-verified-pill--renter {
-  background-color: #ECFDF5;
-  color: #065F46;
+  background-color: var(--status-success-bg);
+  color: var(--status-success-fg);
+  border-color: color-mix(in srgb, var(--status-success-fg) 20%, transparent);
 }
 
 .pp-score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   text-align: right;
 }
 
@@ -68,59 +93,110 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #D97706;
-  font-size: 24px;
+  color: var(--status-warning-fg);
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .pp-score-num strong {
-  color: var(--text-main, #0F2537);
+  font-family: var(--font-display);
+  color: var(--text-main);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .pp-score-box span {
   display: block;
-  font-size: 12px;
-  color: var(--text-muted, #64748B);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
+/* ====================================================================== */
+/* NOTA DE POLÍTICA DE PRIVACIDAD Y DOBLE CIEGO                           */
+/* ====================================================================== */
 .pp-policy-note {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  background-color: var(--bg-surface, #FFFFFF);
-  border: 1px solid var(--border-color, #E2E8F0);
-  border-left: 4px solid #0F2537;
-  font-size: 13px;
-  color: var(--text-body, #334155);
-  margin-bottom: 20px;
-  line-height: 1.45;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent);
+  font-size: var(--text-sm);
+  color: var(--text-body);
+  margin-bottom: 18px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-xs);
 }
 
+.pp-policy-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent-ink);
+}
+
+.pp-policy-note strong {
+  color: var(--text-main);
+}
+
+/* ====================================================================== */
+/* MÉTRICAS DE REPUTACIÓN                                                 */
+/* ====================================================================== */
 .pp-stats-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
+  margin-bottom: 18px;
+}
+
+.pp-stat {
+  margin-bottom: 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .pp-stat span {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted, #64748B);
-  margin-bottom: 4px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
 }
 
 .pp-stat strong {
-  font-size: 20px;
-  color: var(--text-main, #0F2537);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
+/* ====================================================================== */
+/* PESTAÑAS Y LISTADO DE RESEÑAS VERIFICADAS                              */
+/* ====================================================================== */
 .pp-tabs {
-  display: flex;
-  gap: 10px;
+  display: inline-flex;
+  gap: 6px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  padding: 5px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  max-width: 100%;
+}
+
+.pp-tabs .tab-btn {
+  font-variant-numeric: tabular-nums;
 }
 
 .pp-reviews-list {
@@ -130,93 +206,169 @@
 }
 
 .resena-item-card {
-  background-color: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
-  padding: 15px 18px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .resena-item-card:hover {
+    border-color: var(--border-color);
+  }
 }
 
 .pp-review-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .pp-review-author {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--text-main, #0F2537);
+  color: var(--text-main);
   text-decoration: none;
   margin-right: 10px;
 }
 
-.pp-review-author:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .pp-review-author:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .pp-review-date {
-  font-size: 12px;
-  color: var(--text-muted, #64748B);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .pp-stars {
   display: inline-flex;
+  align-items: center;
   gap: 2px;
-  color: #D97706;
+  color: var(--status-warning-fg);
 }
 
 .pp-review-comment {
   margin: 0;
-  font-size: 13.8px;
-  color: var(--text-body, #334155);
-  line-height: 1.5;
+  font-size: var(--text-sm);
+  color: var(--text-body);
+  line-height: 1.55;
 }
 
 .pp-empty {
   margin: 0;
-  font-size: 14px;
-  color: var(--text-muted, #64748B);
+  padding: 24px 16px;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
 }
 
+/* ====================================================================== */
+/* MOTOCICLETAS PUBLICADAS POR EL PROPIETARIO                             */
+/* ====================================================================== */
 .pp-motos-section h2 {
+  font-family: var(--font-display);
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 17px;
-  margin: 0 0 14px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
 }
 
 .pp-motos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 12px;
 }
 
 .pp-moto-chip {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color, #E2E8F0);
-  background-color: var(--bg-elevated, #F8FAFC);
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
   text-decoration: none;
-  color: var(--text-main, #0F2537);
+  color: var(--text-main);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .pp-moto-chip:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-xs);
+    transform: translateY(-1px);
+  }
+}
+
+.pp-moto-chip strong {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-main);
 }
 
 .pp-moto-chip span {
-  font-size: 12.5px;
-  color: var(--text-muted, #64748B);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 720px) {
+/* ====================================================================== */
+/* RESPONSIVE                                                             */
+/* ====================================================================== */
+@media (max-width: 768px) {
+  .perfil-publico-card {
+    padding: 20px;
+  }
+
   .pp-stats-row {
     grid-template-columns: 1fr;
   }
 
   .pp-score-box {
+    align-items: flex-start;
     text-align: left;
+    width: 100%;
+  }
+
+  .pp-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .pp-tabs .tab-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .pp-header {
+    gap: 16px;
+  }
+
+  .pp-motos-grid {
+    grid-template-columns: 1fr;
   }
 }

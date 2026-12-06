@@ -1,6 +1,6 @@
-/* ============================================================================
-   FASE 11: TOASTS ACCESIBLES, SKELETON SHIMMER Y ESTADOS VACÍOS ACCIONABLES
-   ============================================================================ */
+/* ========================================================================== */
+/* UI FEEDBACK — TOASTS ARQUITECTÓNICOS, SKELETONS Y ESTADOS VACÍOS           */
+/* ========================================================================== */
 
 @keyframes mrShimmer {
   0% {
@@ -11,28 +11,40 @@
   }
 }
 
+@keyframes mrToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SKELETONS ESTRUCTURALES */
 .mr-skel {
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: linear-gradient(
     90deg,
-    var(--border-color) 25%,
-    var(--bg-elevated) 50%,
-    var(--border-color) 75%
+    var(--bg-subtle) 25%,
+    var(--border-subtle) 50%,
+    var(--bg-subtle) 75%
   );
   background-size: 200% 100%;
-  animation: mrShimmer 1.4s ease-in-out infinite;
+  animation: mrShimmer 1.5s ease-in-out infinite;
 }
 
 .mr-skeleton-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-xs);
 }
 
 .mr-skel-media {
-  height: 175px;
+  height: 176px;
   border-radius: 0;
 }
 
@@ -50,7 +62,7 @@
 
 .mr-skel-sub {
   height: 14px;
-  width: 40%;
+  width: 42%;
 }
 
 .mr-skel-row {
@@ -62,7 +74,7 @@
 .mr-skel-pill {
   height: 22px;
   width: 78px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .mr-skel-footer {
@@ -71,7 +83,7 @@
   align-items: center;
   margin-top: 6px;
   padding-top: 12px;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .mr-skel-price {
@@ -82,23 +94,24 @@
 .mr-skel-btn {
   height: 36px;
   width: 108px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
 }
 
 .mr-skeleton-renta {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: 22px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  box-shadow: var(--shadow-xs);
 }
 
 .mr-skel-bar {
   height: 44px;
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .mr-skel-meta {
@@ -106,26 +119,27 @@
   flex: 1 1 140px;
 }
 
-/* ESTADOS VACÍOS ACCIONABLES (NN/G: CERO CALLEJONES SIN SALIDA) */
+/* ESTADOS VACÍOS ACCIONABLES */
 .mr-empty-state {
   text-align: center;
-  padding: 44px 24px;
-  border-radius: 16px;
+  padding: 48px 28px;
+  border-radius: var(--radius-lg);
   background-color: var(--bg-surface);
   border: 1px dashed var(--border-strong);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  max-width: 560px;
-  margin: 16px auto;
+  max-width: 540px;
+  margin: 20px auto;
 }
 
 .mr-empty-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background-color: rgba(255, 106, 61, 0.12);
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   color: var(--accent);
   display: inline-flex;
   align-items: center;
@@ -135,16 +149,19 @@
 
 .mr-empty-state h3 {
   margin: 0;
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
   color: var(--text-main);
+  letter-spacing: -0.015em;
 }
 
 .mr-empty-state p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--text-muted);
-  max-width: 430px;
-  line-height: 1.5;
+  max-width: 420px;
+  line-height: 1.55;
 }
 
 .mr-empty-cta {
@@ -153,20 +170,23 @@
   align-items: center;
   justify-content: center;
   min-height: 42px;
-  padding: 10px 18px;
-  border-radius: 10px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
   background-color: var(--accent);
-  color: #ffffff;
-  font-size: 14px;
+  color: var(--ink-0);
+  font-size: var(--text-sm);
   font-weight: 700;
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  box-shadow: var(--shadow-xs);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
-.mr-empty-cta:hover {
-  background-color: var(--accent-hover);
+@media (hover: hover) {
+  .mr-empty-cta:hover {
+    background-color: var(--accent-hover);
+  }
 }
 
 /* TOASTS TRANSITORIOS (ARIA-LIVE POLITE) */
@@ -187,47 +207,60 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background-color: #0f2537;
-  color: #ffffff;
-  border-left: 4px solid #ff6a3d;
-  box-shadow: 0 10px 24px rgba(15, 37, 55, 0.28);
-  font-size: 13.5px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--ink-900);
+  color: var(--ink-0);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-hover);
+  font-size: var(--text-sm);
   line-height: 1.4;
+  animation: mrToastIn var(--dur-base) var(--ease-out);
 }
 
-[data-theme="dark"] .mr-toast {
-  background-color: #18293a;
-  border: 1px solid #334a61;
-  border-left: 4px solid #ff8159;
+:root[data-theme="dark"] .mr-toast {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
 }
 
 .mr-toast svg {
   flex-shrink: 0;
-  color: #4ade80;
+  color: #6EE7B7;
 }
 
 .mr-toast-close {
   margin-left: auto;
   background: transparent;
   border: none;
-  color: #cbd5e1;
+  color: var(--ink-300);
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
-.mr-toast-close:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+@media (hover: hover) {
+  .mr-toast-close:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--ink-0);
+  }
 }
 
 @media (max-width: 600px) {
+  .mr-empty-state {
+    padding: 36px 20px;
+  }
+
   .mr-toast-stack {
     left: 14px;
     right: 14px;
