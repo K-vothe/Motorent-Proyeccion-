@@ -1,14 +1,15 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { lazy, Suspense, useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import heroRutaColombia from "../../assets/imagenes/hero-ruta-colombia.jpg";
 import catViaje from "../../assets/imagenes/cat-viaje.jpg";
 import catCiudad from "../../assets/imagenes/cat-ciudad.jpg";
 import catTrabajo from "../../assets/imagenes/cat-trabajo.jpg";
-import MotosMapaCercanas from "../../components/MotosMapaCercanas";
 import { IconCheckCircle } from "../../components/Icons";
 import { obtenerCatalogoMotos } from "../../services/motos.service";
 import { formatearMiles, type MotoCatalogo } from "../../utils/moto.utils";
 import "./Home.css";
+
+const MotosMapaCercanas = lazy(() => import("../../components/MotosMapaCercanas"));
 
 interface FaqItem {
   pregunta: string;
@@ -175,8 +176,18 @@ function Home() {
           </div>
         </section>
 
-        {/* 2. MAPA INTERACTIVO DE MOTOCICLETAS CERCANAS + BANNER DE UBICACIÓN */}
-        <MotosMapaCercanas motos={motosDisponibles} cargando={cargandoMotos} />
+        {/* 2. MAPA INTERACTIVO DE MOTOCICLETAS CERCANAS (CARGA DIFERIDA) */}
+        <Suspense
+          fallback={
+            <section id="mapa-cercanas" className="section-map" aria-busy="true">
+              <div style={{ minHeight: 500, display: "grid", placeItems: "center", color: "var(--text-muted)" }}>
+                Cargando mapa interactivo...
+              </div>
+            </section>
+          }
+        >
+          <MotosMapaCercanas motos={motosDisponibles} cargando={cargandoMotos} />
+        </Suspense>
 
         {/* 3. CATEGORÍAS — MOSAICO FOTOGRÁFICO EDITORIAL (SIN RECUADROS BLANCOS) */}
         <section className="section-categories">

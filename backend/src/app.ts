@@ -35,7 +35,23 @@ app.disable('x-powered-by');
 // Cabeceras defensivas OWASP y lista blanca CORS
 app.use(cabecerasSeguridadHttp);
 app.use(cors(construirOpcionesCors()));
-app.use(express.json({ limit: '35mb' }));
+
+// Límite amplio (35 MB) restringido exclusivamente a endpoints que reciben imágenes/PDFs Base64
+const jsonGrande = express.json({ limit: '35mb' });
+const rutasConArchivos = [
+  '/api/renter/verificar',
+  '/api/owner/verificar',
+  '/api/clientes/me/documentos',
+  '/api/motos/:motoId/documentos/:tipo',
+  '/api/motos/:motoId/imagenes',
+  '/api/motos/:id/galeria',
+  '/api/rentas/:id/entrega',
+  '/api/rentas/:id/devolucion',
+  '/api/rentas/:id/contrato/firmar',
+];
+app.use(rutasConArchivos, jsonGrande);
+// Límite estricto por defecto (1 MB) para el resto de la API (protección DoS OWASP API4)
+app.use(express.json({ limit: '1mb' }));
 
 // Limitadores de tasa anti fuerza bruta (OWASP API4)
 const limitadorAuth = crearRateLimiter({

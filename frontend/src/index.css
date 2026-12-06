@@ -106,9 +106,11 @@
   --shadow-card: 0 1px 2px rgba(9, 19, 28, 0.04), 0 4px 12px rgba(9, 19, 28, 0.04);
   --shadow-hover: 0 2px 6px rgba(9, 19, 28, 0.06), 0 12px 24px -6px rgba(9, 19, 28, 0.09);
 
-  /* Movimiento discreto */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 140ms;
+  /* Movimiento discreto (curvas de ingeniería de diseño Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 150ms;
   --dur-base: 220ms;
 }
 
@@ -218,6 +220,11 @@ select,
 textarea {
   font-family: inherit;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Respuesta táctil sutil al pulsar botones (Emil Kowalski design engineering) */
+button:not(:disabled):active {
+  transform: scale(0.97);
 }
 
 /* Contenedor de página principal bajo la Navbar fija */

@@ -242,17 +242,18 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
     marcadoresRef.current.forEach((m) => m.remove());
     marcadoresRef.current = [];
 
-    // Pin central de ubicación
+    // Pin central de ubicación (DOM seguro sin innerHTML)
     const userEl = document.createElement("div");
     userEl.className = "mr-user-pin";
     userEl.title = centro.etiqueta;
-    userEl.innerHTML = "<span></span>";
+    userEl.appendChild(document.createElement("span"));
     const userMarker = new maplibregl.Marker({ element: userEl })
       .setLngLat([centro.lng, centro.lat])
       .addTo(map);
     marcadoresRef.current.push(userMarker);
 
-    // Pines de motocicletas estilo Uber/Airbnb
+    // Pines de motocicletas estilo Uber/Airbnb (DOM seguro sin innerHTML)
+    const SVG_NS = "http://www.w3.org/2000/svg";
     for (const item of motosEnMapa) {
       const idStr = String(item.moto.id);
       const seleccionada = Boolean(motoActiva && String(motoActiva.moto.id) === idStr);
@@ -265,16 +266,33 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
         "aria-label",
         `${item.moto.brand} ${item.moto.model}, ${tarifaK} mil pesos por día`
       );
-      pinBtn.innerHTML = `
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="5.5" cy="17.5" r="3.5"></circle>
-          <circle cx="18.5" cy="17.5" r="3.5"></circle>
-          <path d="M15 6h2l2.5 7.5"></path>
-          <path d="M5.5 17.5 10 11h5l2 6.5"></path>
-          <path d="M10 11 8 7H6"></path>
-        </svg>
-        <span>$${tarifaK}k</span>
-      `;
+
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("width", "14");
+      svg.setAttribute("height", "14");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+      for (const [cx, cy] of [["5.5", "17.5"], ["18.5", "17.5"]]) {
+        const c = document.createElementNS(SVG_NS, "circle");
+        c.setAttribute("cx", cx);
+        c.setAttribute("cy", cy);
+        c.setAttribute("r", "3.5");
+        svg.appendChild(c);
+      }
+      for (const d of ["M15 6h2l2.5 7.5", "M5.5 17.5 10 11h5l2 6.5", "M10 11 8 7H6"]) {
+        const p = document.createElementNS(SVG_NS, "path");
+        p.setAttribute("d", d);
+        svg.appendChild(p);
+      }
+      const priceSpan = document.createElement("span");
+      priceSpan.textContent = `$${tarifaK}k`;
+      pinBtn.append(svg, priceSpan);
+
       pinBtn.addEventListener("click", () => {
         setMotoSeleccionadaId(idStr);
       });
