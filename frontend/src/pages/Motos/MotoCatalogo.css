@@ -78,14 +78,18 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background-color: rgba(9, 19, 28, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background-color: rgba(6, 78, 59, 0.84);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
   font-size: 11px;
   font-weight: 700;
   backdrop-filter: blur(6px);
+}
+
+.mc-verified-pill svg {
+  color: #34d399;
 }
 
 .mc-body {
@@ -154,6 +158,61 @@
 .mc-specs li svg {
   color: var(--text-muted);
   flex-shrink: 0;
+}
+
+/* Escala de color por cilindrada: Baja (verde), Media (azul), Alta (naranja/coral) */
+.mc-specs li.mc-spec-cc--baja {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #047857;
+}
+.mc-specs li.mc-spec-cc--baja svg {
+  color: #059669;
+}
+
+.mc-specs li.mc-spec-cc--media {
+  background-color: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.32);
+  color: #1d4ed8;
+}
+.mc-specs li.mc-spec-cc--media svg {
+  color: #2563eb;
+}
+
+.mc-specs li.mc-spec-cc--alta {
+  background-color: rgba(255, 106, 61, 0.14);
+  border-color: rgba(255, 106, 61, 0.34);
+  color: #c2410c;
+}
+.mc-specs li.mc-spec-cc--alta svg {
+  color: #ea580c;
+}
+
+:root[data-theme="dark"] .mc-specs li.mc-spec-cc--baja {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.34);
+  color: #6ee7b7;
+}
+:root[data-theme="dark"] .mc-specs li.mc-spec-cc--baja svg {
+  color: #34d399;
+}
+
+:root[data-theme="dark"] .mc-specs li.mc-spec-cc--media {
+  background-color: rgba(59, 130, 246, 0.15);
+  border-color: rgba(96, 165, 250, 0.36);
+  color: #93c5fd;
+}
+:root[data-theme="dark"] .mc-specs li.mc-spec-cc--media svg {
+  color: #60a5fa;
+}
+
+:root[data-theme="dark"] .mc-specs li.mc-spec-cc--alta {
+  background-color: rgba(255, 106, 61, 0.16);
+  border-color: rgba(255, 130, 92, 0.38);
+  color: #ff9a7a;
+}
+:root[data-theme="dark"] .mc-specs li.mc-spec-cc--alta svg {
+  color: #ff825c;
 }
 
 .mc-footer {

@@ -16,12 +16,27 @@ interface CrearMotoData {
 export const obtenerTodasLasMotos = async () => {
   const motos = await motoRepository.obtenerTodasLasMotos();
 
-  // Agregamos la foto de portada (si el propietario subió fotos) para las tarjetas del catálogo
+  // Agregamos la foto de portada (priorizando MotoImage en BD para persistencia en la nube, luego disco)
   return await Promise.all(
-    motos.map(async (moto) => ({
-      ...moto,
-      fotoPortada: await obtenerPortadaMoto(moto.id),
-    }))
+    motos.map(async (moto) => {
+      const { images, ...motoSinBytes } = moto as typeof moto & {
+        images?: Array<{ id: string; mime: string; data: Uint8Array }>;
+      };
+      const primera = images?.[0];
+      let fotoPortada: string | null = null;
+
+      if (primera && primera.mime === "text/uri-list") {
+        fotoPortada = Buffer.from(primera.data).toString("utf8").trim() || null;
+      }
+      if (!fotoPortada) {
+        fotoPortada = await obtenerPortadaMoto(moto.id);
+      }
+
+      return {
+        ...motoSinBytes,
+        fotoPortada,
+      };
+    })
   );
 };
 

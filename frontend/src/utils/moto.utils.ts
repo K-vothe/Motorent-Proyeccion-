@@ -131,8 +131,15 @@ export function describirRecorrido(km: number | undefined | null): string {
 }
 
 /** Categoría sugerida cuando la base de datos no la trae. */
-export function inferirCategoria(moto: Pick<MotoCatalogo, "category" | "displacement">): string {
+const PATRON_TRABAJO =
+  /\b(boxer|gn\s*125|cb\s*125f|ybr|xr\s*150|xtz|pulsar|apache|cb\s*190|super\s*cub|dr-?z|nkd|discover|eco\s*deluxe|hunk|dr\s*150)\b/i;
+
+export function inferirCategoria(
+  moto: Pick<MotoCatalogo, "category" | "displacement"> & Partial<Pick<MotoCatalogo, "brand" | "model">>
+): string {
   if (moto.category) return moto.category;
+  const nombre = `${moto.brand ?? ""} ${moto.model ?? ""}`.trim();
+  if (nombre && PATRON_TRABAJO.test(nombre)) return "Trabajo";
   return numeroCilindraje(moto.displacement) >= 250 ? "Viaje" : "Uso diario";
 }
 

@@ -6,6 +6,21 @@ export const obtenerTodasLasMotos = async () => {
   return await prisma.moto.findMany({
     where: { status: "AVAILABLE" },
     orderBy: { createdAt: "desc" },
+    include: {
+      images: {
+        orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }],
+        take: 1,
+        select: { id: true, mime: true, data: true },
+      },
+    },
+  });
+};
+
+export const obtenerImagenesExternasMoto = async (motoId: string) => {
+  return await prisma.motoImage.findMany({
+    where: { motoId, mime: "text/uri-list" },
+    orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }],
+    select: { id: true, data: true, createdAt: true },
   });
 };
 

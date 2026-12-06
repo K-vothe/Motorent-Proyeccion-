@@ -1,0 +1,1039 @@
+[
+  {
+    "brand": "Suzuki",
+    "model": "GN 125",
+    "cc": 125,
+    "rate": 52000,
+    "cat": "Trabajo",
+    "colors": [
+      "Negro",
+      "Rojo Vino",
+      "Azul Oscuro"
+    ],
+    "query": "Suzuki GN125 motorcycle",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/A_picture_from_China_every_day_063.jpg/960px-A_picture_from_China_every_day_063.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Motocycle_in_black.jpg/960px-Motocycle_in_black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "CB 125F",
+    "cc": 125,
+    "rate": 54000,
+    "cat": "Trabajo",
+    "colors": [
+      "Rojo",
+      "Negro",
+      "Blanco"
+    ],
+    "query": "Honda CB125F motorcycle",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/CB_125_F_in_Pakistan.jpg/960px-CB_125_F_in_Pakistan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Movilidad_que%2C_utilizo_para_ir_a_la_universidad.jpg/960px-Movilidad_que%2C_utilizo_para_ir_a_la_universidad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "YBR 125",
+    "cc": 125,
+    "rate": 55000,
+    "cat": "Trabajo",
+    "colors": [
+      "Azul",
+      "Negro",
+      "Rojo"
+    ],
+    "query": "Yamaha YBR125",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/YBR125.JPG/960px-YBR125.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/YBR125_Diversion.JPG/960px-YBR125_Diversion.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/YBR125_Diversion_Seitlich.JPG/960px-YBR125_Diversion_Seitlich.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Yamaha_YBR125_%28Fuel_Injection_-_EU_Spec%29.JPG/960px-Yamaha_YBR125_%28Fuel_Injection_-_EU_Spec%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/56/8520_1227695893740_1269351737_679889_5971261_n_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Yamaha_YBR125.jpg/960px-Yamaha_YBR125.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Yamaha_YBR125_food_delivery_motorcycle_in_Costa_Rica.jpg/960px-Yamaha_YBR125_food_delivery_motorcycle_in_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Bajaj",
+    "model": "Pulsar NS200",
+    "cc": 199,
+    "rate": 78000,
+    "cat": "Trabajo",
+    "colors": [
+      "Negro Grafito",
+      "Azul Blanco",
+      "Rojo"
+    ],
+    "query": "Bajaj Pulsar 200NS",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Black_Bajaj_Pulsar_200.jpg/960px-Black_Bajaj_Pulsar_200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Pulsar_220F_fairing.jpg/960px-Pulsar_220F_fairing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/My_Darling_As_on_March_2014.jpg/960px-My_Darling_As_on_March_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Bajaj_Pulsar_200_NS.jpg/960px-Bajaj_Pulsar_200_NS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Highway_road_Guwahati_to_Sonapur_assam_IND.jpg/960px-Highway_road_Guwahati_to_Sonapur_assam_IND.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Bj_Pulsar_NS_200.jpg/960px-Bj_Pulsar_NS_200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Moscow%2C_Bajaj_Pulsar_NS200_red%2C_Oct_2026_01.jpg/960px-Moscow%2C_Bajaj_Pulsar_NS200_red%2C_Oct_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Bajaj",
+    "model": "Boxer CT 100",
+    "cc": 102,
+    "rate": 45000,
+    "cat": "Trabajo",
+    "colors": [
+      "Negro",
+      "Azul",
+      "Rojo"
+    ],
+    "query": "Bajaj Boxer motorcycle",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Bajaj_Boxer_S.JPG/960px-Bajaj_Boxer_S.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Modified_bajaj_boxer.jpg/960px-Modified_bajaj_boxer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Bajaj_Boxer_BM_150.jpg/960px-Bajaj_Boxer_BM_150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "Super Cub C125",
+    "cc": 125,
+    "rate": 62000,
+    "cat": "Trabajo",
+    "colors": [
+      "Azul Perla",
+      "Rojo",
+      "Gris"
+    ],
+    "query": "Honda Super Cub C125",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Honda_Super_Cub_C125_-_Gaikindo_Indonesia_International_Auto_Show_2018_-_August_9_2018.jpg/960px-Honda_Super_Cub_C125_-_Gaikindo_Indonesia_International_Auto_Show_2018_-_August_9_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Honda_Super_Cub_C125_%282BJ-JA48%29_rear.jpg/960px-Honda_Super_Cub_C125_%282BJ-JA48%29_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Honda_Super_Cub_C125_%282BJ-JA48%29_front.jpg/960px-Honda_Super_Cub_C125_%282BJ-JA48%29_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bagaimanapun_juga_HONDA_lebih_unggul_-_C125_Klasik.jpg/960px-Bagaimanapun_juga_HONDA_lebih_unggul_-_C125_Klasik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Osaka_Auto_Messe_2019_%2893%29_-_Honda_Super_Cub_C125_%282BJ-JA48%29.jpg/960px-Osaka_Auto_Messe_2019_%2893%29_-_Honda_Super_Cub_C125_%282BJ-JA48%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Honnda_Super_Cub_C125_in_Palembang.jpg/960px-Honnda_Super_Cub_C125_in_Palembang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Honda_Super_Cub_C125_%28parked%29_in_Kopi_7_-_Palembang%2C_SS_%281_Jan_2023%29.jpg/960px-Honda_Super_Cub_C125_%28parked%29_in_Kopi_7_-_Palembang%2C_SS_%281_Jan_2023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "XTZ 125",
+    "cc": 125,
+    "rate": 64000,
+    "cat": "Trabajo",
+    "colors": [
+      "Azul Racing",
+      "Blanco",
+      "Negro"
+    ],
+    "query": "Yamaha XTZ 125",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Yamaha_XTZ_125_Brazil.jpg/960px-Yamaha_XTZ_125_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "TVS",
+    "model": "Apache RTR 200",
+    "cc": 198,
+    "rate": 76000,
+    "cat": "Trabajo",
+    "colors": [
+      "Negro Mate",
+      "Blanco",
+      "Gris"
+    ],
+    "query": "TVS Apache RTR",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/TVS_Apache_RTR_180_1st_gen_%282008-2012%29.jpg/960px-TVS_Apache_RTR_180_1st_gen_%282008-2012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/TVS_Apache_RTR_180_ABS_2011_model_parked_.jpg/960px-TVS_Apache_RTR_180_ABS_2011_model_parked_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/TVS_Apache_RTR_200_4v.png/960px-TVS_Apache_RTR_200_4v.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/TVS_Apache_RTR_160_4V.jpg/960px-TVS_Apache_RTR_160_4V.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/TVS_Apache_RTR_200_4V_Front-Right_Profile.jpg/960px-TVS_Apache_RTR_200_4V_Front-Right_Profile.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/TVS_Apache_RTR_160_4V_%2853416%29.jpg/960px-TVS_Apache_RTR_160_4V_%2853416%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/TVS_Apache_RTR_125_LC_2027.jpg/960px-TVS_Apache_RTR_125_LC_2027.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "CB 190R",
+    "cc": 184,
+    "rate": 75000,
+    "cat": "Trabajo",
+    "colors": [
+      "Rojo Repsol",
+      "Negro",
+      "Gris"
+    ],
+    "query": "Honda CB190R",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Honda_CB_190R_Repsol.jpg/960px-Honda_CB_190R_Repsol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Suzuki",
+    "model": "DR-Z400S",
+    "cc": 398,
+    "rate": 118000,
+    "cat": "Trabajo",
+    "colors": [
+      "Amarillo",
+      "Negro",
+      "Blanco"
+    ],
+    "query": "Suzuki DR-Z400",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Suzuki_DR-Z_yellow.jpg/960px-Suzuki_DR-Z_yellow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Drz400smk7.JPG/960px-Drz400smk7.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Suzuki_DR-Z400.jpg/960px-Suzuki_DR-Z400.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/NSW_Police_Suzuki_DR-Z400E.jpg/960px-NSW_Police_Suzuki_DR-Z400E.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Suzuki_DR-Z_400_SM_%28Model_2006%29.jpg/960px-Suzuki_DR-Z_400_SM_%28Model_2006%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/DRZ400SM_Supermoto_custom_onealb96.jpg/960px-DRZ400SM_Supermoto_custom_onealb96.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "NMAX 155 Connected",
+    "cc": 155,
+    "rate": 78000,
+    "cat": "Uso diario",
+    "colors": [
+      "Gris Mate",
+      "Azul Oscuro",
+      "Negro"
+    ],
+    "query": "Yamaha NMAX 155",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Yamaha_NMAX_Turbo_155_front_side_view_in_Indonesia.jpg/960px-Yamaha_NMAX_Turbo_155_front_side_view_in_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "PCX 160",
+    "cc": 157,
+    "rate": 80000,
+    "cat": "Uso diario",
+    "colors": [
+      "Blanco Perla",
+      "Gris Mate",
+      "Negro"
+    ],
+    "query": "Honda PCX scooter",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Honda_PCX125_2011_Front.JPG/960px-Honda_PCX125_2011_Front.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "FZ-25",
+    "cc": 249,
+    "rate": 84000,
+    "cat": "Uso diario",
+    "colors": [
+      "Azul Mate",
+      "Negro",
+      "Gris"
+    ],
+    "query": "Yamaha FZ25",
+    "fotos": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/ca/Yamaha_FZ16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/%22Yamaha_fz_bike%22.JPG/960px-%22Yamaha_fz_bike%22.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Yamaha_FZ_16_Midship_%2812422843463%29.jpg/960px-Yamaha_FZ_16_Midship_%2812422843463%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Sunshine_on_fz.jpg/960px-Sunshine_on_fz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Yamaha-byson-buche.jpg/960px-Yamaha-byson-buche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Yamaha_byson.jpg/960px-Yamaha_byson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "XMAX 300",
+    "cc": 292,
+    "rate": 115000,
+    "cat": "Uso diario",
+    "colors": [
+      "Gris Titanio",
+      "Azul",
+      "Negro"
+    ],
+    "query": "Yamaha XMAX 300",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Yamaha_XMAX_300_LAK-7239_right_side_on_Lane_176%2C_Section_2%2C_Xiulang_Road_20180530.jpg/960px-Yamaha_XMAX_300_LAK-7239_right_side_on_Lane_176%2C_Section_2%2C_Xiulang_Road_20180530.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Yamaha_XMAX_300_on_Jingtong_Expressway_20231215081504.jpg/960px-Yamaha_XMAX_300_on_Jingtong_Expressway_20231215081504.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "ADV 150",
+    "cc": 149,
+    "rate": 82000,
+    "cat": "Uso diario",
+    "colors": [
+      "Rojo Mate",
+      "Negro",
+      "Blanco"
+    ],
+    "query": "Honda ADV 150",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Honda_ADV150_in_KISSA_Commonplace_-_Jambi_City%2C_JA.jpg/960px-Honda_ADV150_in_KISSA_Commonplace_-_Jambi_City%2C_JA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "MSX125 Grom",
+    "cc": 125,
+    "rate": 65000,
+    "cat": "Uso diario",
+    "colors": [
+      "Amarillo",
+      "Rojo",
+      "Negro"
+    ],
+    "query": "Honda MSX125 Grom",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Honda_grom_spl_paint_tokyo_motorcycle_show_2014.JPG/960px-Honda_grom_spl_paint_tokyo_motorcycle_show_2014.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Honda_MSX125_Grom.jpg/960px-Honda_MSX125_Grom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Suzuki",
+    "model": "Burgman 200",
+    "cc": 200,
+    "rate": 86000,
+    "cat": "Uso diario",
+    "colors": [
+      "Gris Plata",
+      "Blanco",
+      "Negro"
+    ],
+    "query": "Suzuki Burgman scooter",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Suzuki_Burgman_Fuel_Cell_cutaway_model_2011_Tokyo_Motor_Show.jpg/960px-Suzuki_Burgman_Fuel_Cell_cutaway_model_2011_Tokyo_Motor_Show.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Paris_-_Salon_de_la_moto_2011_-_Suzuki_-_Burgman_650_-_008.jpg/960px-Paris_-_Salon_de_la_moto_2011_-_Suzuki_-_Burgman_650_-_008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Suzuki_Burgman_400i.jpg/960px-Suzuki_Burgman_400i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Suzuki_Burgman_Street_125.jpg/960px-Suzuki_Burgman_Street_125.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Kawasaki",
+    "model": "Z125 Pro",
+    "cc": 125,
+    "rate": 69000,
+    "cat": "Uso diario",
+    "colors": [
+      "Verde Lima",
+      "Negro",
+      "Gris"
+    ],
+    "query": "Kawasaki Z125",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kawasaki_z125_pro_at_tokyo2.JPG/960px-Kawasaki_z125_pro_at_tokyo2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Kawasaki_z125_pro_at_tokyo.JPG/960px-Kawasaki_z125_pro_at_tokyo.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Kawasaki_Z125_PRO_at_the_Tokyo_Motor_Show_2015-1.jpg/960px-Kawasaki_Z125_PRO_at_the_Tokyo_Motor_Show_2015-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Kawasaki_Z_125.png/960px-Kawasaki_Z_125.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "Aerox 155",
+    "cc": 155,
+    "rate": 74000,
+    "cat": "Uso diario",
+    "colors": [
+      "Azul Racing",
+      "Negro",
+      "Gris"
+    ],
+    "query": "Yamaha Aerox 155",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Toyota_Harrier_%28XU60%29_and_Yamaha_Aerox_155_VVA_in_Eunos_Flyover_exit_-_Singapore.jpg/960px-Toyota_Harrier_%28XU60%29_and_Yamaha_Aerox_155_VVA_in_Eunos_Flyover_exit_-_Singapore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/2025_Yamaha_Aerox_155_ABS.jpg/960px-2025_Yamaha_Aerox_155_ABS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "KTM",
+    "model": "200 Duke",
+    "cc": 200,
+    "rate": 88000,
+    "cat": "Uso diario",
+    "colors": [
+      "Naranja Blanco",
+      "Negro",
+      "Gris"
+    ],
+    "query": "KTM 200 Duke",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/KTM_DUKE_200_front.JPG/960px-KTM_DUKE_200_front.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/KTM_200_Duke_%2816014684589%29.jpg/960px-KTM_200_Duke_%2816014684589%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/KTM_DUKE_200.jpg/960px-KTM_DUKE_200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/ce/KTM_DUKE_DUKE_200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Ktm_DUKE_DUKE_200.jpg/960px-Ktm_DUKE_DUKE_200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/KTM_200_Duke_motorcycles_from_the_Ruiz_de_Montoya_Police_Station_%28Misiones_Police%29_%2880051%29.jpg/960px-KTM_200_Duke_motorcycles_from_the_Ruiz_de_Montoya_Police_Station_%28Misiones_Police%29_%2880051%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/KTM_200_Duke_motorcycles_from_the_Ruiz_de_Montoya_Police_Station_%28Misiones_Police%29_%2854694%29.jpg/960px-KTM_200_Duke_motorcycles_from_the_Ruiz_de_Montoya_Police_Station_%28Misiones_Police%29_%2854694%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "G 310 R",
+    "cc": 313,
+    "rate": 118000,
+    "cat": "Uso diario",
+    "colors": [
+      "Blanco Motorsport",
+      "Negro",
+      "Azul"
+    ],
+    "query": "BMW G 310 R",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Secma_circuit_de_Haute_Saintonge_07-11-2014_-_GTRO_%2815733926115%29.jpg/960px-Secma_circuit_de_Haute_Saintonge_07-11-2014_-_GTRO_%2815733926115%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Secma_circuit_de_Haute_Saintonge_07-11-2014_-_GTRO_%2815733872295%29.jpg/960px-Secma_circuit_de_Haute_Saintonge_07-11-2014_-_GTRO_%2815733872295%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Secma_circuit_de_Haute_Saintonge_07-11-2014_-_GTRO_%2815734990732%29.jpg/960px-Secma_circuit_de_Haute_Saintonge_07-11-2014_-_GTRO_%2815734990732%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/BMW_G_310_R.jpg/960px-BMW_G_310_R.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/BMW_G-310_inside_Chatrapati_Shivaji_Maharaj_International_Airport%2C_Mumbai.jpg/960px-BMW_G-310_inside_Chatrapati_Shivaji_Maharaj_International_Airport%2C_Mumbai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "MT-03",
+    "cc": 321,
+    "rate": 112000,
+    "cat": "Viaje",
+    "colors": [
+      "Gris Tormenta",
+      "Azul Yamaha",
+      "Negro"
+    ],
+    "query": "Yamaha MT-03",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Yamaha_MT-03.JPG/960px-Yamaha_MT-03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/2003_Yamaha_MT-03_Concept%281%29.JPG/960px-2003_Yamaha_MT-03_Concept%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/2003_Yamaha_MT-03_Concept%282%29.JPG/960px-2003_Yamaha_MT-03_Concept%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/YAMAHA_MT-03_at_the_Tokyo_Motor_Show_2015.jpg/960px-YAMAHA_MT-03_at_the_Tokyo_Motor_Show_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/YAMAHA_MT-09_Tracer%2C_photographed_in_Takurazaki%2C_October_2024_-_7956.jpg/960px-YAMAHA_MT-09_Tracer%2C_photographed_in_Takurazaki%2C_October_2024_-_7956.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "KTM",
+    "model": "390 Duke",
+    "cc": 373,
+    "rate": 135000,
+    "cat": "Viaje",
+    "colors": [
+      "Naranja Racing",
+      "Blanco",
+      "Negro"
+    ],
+    "query": "KTM 390 Duke",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Ktm_duke_390.jpg/960px-Ktm_duke_390.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KTM_390_Duke_2017.jpg/960px-KTM_390_Duke_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Moscow%2C_KTM_Duke_390_motorcycle_September_2024_05.jpg/960px-Moscow%2C_KTM_Duke_390_motorcycle_September_2024_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Moscow%2C_KTM_Duke_390_motorcycle_September_2024_04.jpg/960px-Moscow%2C_KTM_Duke_390_motorcycle_September_2024_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_05.jpg/960px-Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_02.jpg/960px-Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_07.jpg/960px-Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "G 310 GS",
+    "cc": 313,
+    "rate": 128000,
+    "cat": "Viaje",
+    "colors": [
+      "Rallye Azul",
+      "Negro Triple",
+      "Blanco"
+    ],
+    "query": "BMW G 310 GS",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Bmw_g310gs_blau.jpg/960px-Bmw_g310gs_blau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ee/Slw_Bmw_310GS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/BMW_G310_GS_2023-04.jpg/960px-BMW_G310_GS_2023-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/BMW_G310_GS_front_2023-04.jpg/960px-BMW_G310_GS_front_2023-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/BMW_G_motorcycle_in_Athens_on_June_25%2C_2023.jpg/960px-BMW_G_motorcycle_in_Athens_on_June_25%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/BMW_G310_GS_2023-08.jpg/960px-BMW_G310_GS_2023-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/BMW_G310_GS_2023-08_rear.jpg/960px-BMW_G310_GS_2023-08_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Royal Enfield",
+    "model": "Himalayan 411",
+    "cc": 411,
+    "rate": 124000,
+    "cat": "Viaje",
+    "colors": [
+      "Gris Granito",
+      "Negro Mate",
+      "Verde Pino"
+    ],
+    "query": "Royal Enfield Himalayan",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Royal_Enfield_Himalayan_%281%29.jpg/960px-Royal_Enfield_Himalayan_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Royal_Enfield_Himalayan_%282%29.jpg/960px-Royal_Enfield_Himalayan_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2020_Royal_Enfield_Himalayan_%282%29.jpg/960px-2020_Royal_Enfield_Himalayan_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Royal-Enfield-Himalayan-450.jpg/960px-Royal-Enfield-Himalayan-450.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Royal_Enfield_Himalayan_DB2K5442.jpg/960px-Royal_Enfield_Himalayan_DB2K5442.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Royal_Enfield_Himalayan_750.jpg/960px-Royal_Enfield_Himalayan_750.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Kawasaki",
+    "model": "Ninja 400",
+    "cc": 399,
+    "rate": 138000,
+    "cat": "Viaje",
+    "colors": [
+      "Verde KRT",
+      "Negro",
+      "Gris"
+    ],
+    "query": "Kawasaki Ninja 400",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Kawasaki_Ninja_400.jpg/960px-Kawasaki_Ninja_400.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Kawasaki_Ninja_400_KRT_SlantView.jpg/960px-Kawasaki_Ninja_400_KRT_SlantView.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Kawasaki_Ninja_400_June_2022_001.jpg/960px-Kawasaki_Ninja_400_June_2022_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kawasaki_Ninja_400_June_2022.jpg/960px-Kawasaki_Ninja_400_June_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Kawasaki_Ninja_ZX-10RR.jpg/960px-Kawasaki_Ninja_ZX-10RR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/2026_Kawasaki_Ninja_ZX-6R.jpg/960px-2026_Kawasaki_Ninja_ZX-6R.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/2026_Kawasaki_Ninja_ZX-4R.jpg/960px-2026_Kawasaki_Ninja_ZX-4R.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Kawasaki",
+    "model": "Z400",
+    "cc": 399,
+    "rate": 126000,
+    "cat": "Viaje",
+    "colors": [
+      "Verde Negro",
+      "Gris Grafito",
+      "Rojo"
+    ],
+    "query": "Kawasaki Z400",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Kawasaki_Z400_mod_1983.jpg/960px-Kawasaki_Z400_mod_1983.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Kawasaki_KZ400.jpg/960px-Kawasaki_KZ400.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Kawasaki_Z_400_%281978%29.jpg/960px-Kawasaki_Z_400_%281978%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kawasaki_Z400_LTD.jpg/960px-Kawasaki_Z400_LTD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/The_frontview_of_Kawasaki_Z400_mid-year_2019.jpg/960px-The_frontview_of_Kawasaki_Z400_mid-year_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/The_rearview_of_Kawasaki_Z400_mid-year_2019.jpg/960px-The_rearview_of_Kawasaki_Z400_mid-year_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Z400_2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Z400_2020.jpg/960px-Z400_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "YZF-R3",
+    "cc": 321,
+    "rate": 122000,
+    "cat": "Viaje",
+    "colors": [
+      "Azul Racing",
+      "Negro Mate",
+      "Blanco"
+    ],
+    "query": "Yamaha YZF-R3",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/2015_Yamaha_YZF-R3_right.JPG/960px-2015_Yamaha_YZF-R3_right.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/2021-07-25_Motorsport%2C_IDM%2C_86._Internationales_Schleizer_Dreieckrennen_1DX_8518_by_Stepro.jpg/960px-2021-07-25_Motorsport%2C_IDM%2C_86._Internationales_Schleizer_Dreieckrennen_1DX_8518_by_Stepro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/YZF-R3_2015.jpg/960px-YZF-R3_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Yamaha_YZF-R3_2022_v1.jpg/960px-Yamaha_YZF-R3_2022_v1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/5-YZF_R3_2021.jpg/960px-5-YZF_R3_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/2025_Yamaha_YZF-R3.jpg/960px-2025_Yamaha_YZF-R3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "KTM",
+    "model": "390 Adventure",
+    "cc": 373,
+    "rate": 142000,
+    "cat": "Viaje",
+    "colors": [
+      "Naranja",
+      "Blanco Negro",
+      "Azul"
+    ],
+    "query": "KTM 390 Adventure",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/KTM_390_Duke.jpg/960px-KTM_390_Duke.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Ktm_duke_390.jpg/960px-Ktm_duke_390.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_05.jpg/960px-Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_02.jpg/960px-Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_07.jpg/960px-Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "CRF300L",
+    "cc": 286,
+    "rate": 115000,
+    "cat": "Viaje",
+    "colors": [
+      "Rojo Extreme",
+      "Gris",
+      "Negro"
+    ],
+    "query": "Honda CRF250L motorcycle",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Honda_CRF250L.jpg/960px-Honda_CRF250L.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Honda_CRF250L_Mekong_Thailand.jpg/960px-Honda_CRF250L_Mekong_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Motodays_2018_51.jpg/960px-Motodays_2018_51.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Crf250m.jpg/960px-Crf250m.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/CRF250L_%E2%80%98Rhonda_the_Honda%E2%80%99.jpg/960px-CRF250L_%E2%80%98Rhonda_the_Honda%E2%80%99.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Royal Enfield",
+    "model": "Meteor 350",
+    "cc": 349,
+    "rate": 108000,
+    "cat": "Viaje",
+    "colors": [
+      "Amarillo Fireball",
+      "Azul Stellar",
+      "Negro"
+    ],
+    "query": "Royal Enfield Meteor 350",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/The_All_New_Royal_Enfield_Meteor_350.jpg/960px-The_All_New_Royal_Enfield_Meteor_350.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d3/Royal_Enfield_Meteor_350_in_Pune.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Royal_Enfield_Meteor_2021-3.jpg/960px-Royal_Enfield_Meteor_2021-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "CB500X",
+    "cc": 471,
+    "rate": 158000,
+    "cat": "Viaje",
+    "colors": [
+      "Verde Mate",
+      "Negro",
+      "Rojo"
+    ],
+    "query": "Honda CB500X",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Salon_de_la_Moto_et_du_Scooter_de_Paris_2013_-_Honda_-_CB500F_-_006.jpg/960px-Salon_de_la_Moto_et_du_Scooter_de_Paris_2013_-_Honda_-_CB500F_-_006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/2016-Honda-CB500X-right.jpg/960px-2016-Honda-CB500X-right.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Honda_CB500X_close-up.jpg/960px-Honda_CB500X_close-up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Honda_CB500X_2024-05-23.jpg/960px-Honda_CB500X_2024-05-23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Honda_CB500X.jpg/960px-Honda_CB500X.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a9/Honda_CB500X_Tel_Aviv.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "CBR500R",
+    "cc": 471,
+    "rate": 154000,
+    "cat": "Viaje",
+    "colors": [
+      "Rojo Grand Prix",
+      "Negro",
+      "Gris"
+    ],
+    "query": "Honda CBR500R",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Honda_CBR500R.jpg/960px-Honda_CBR500R.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Salon_de_la_Moto_et_du_Scooter_de_Paris_2013_-_Honda_-_CB500F_-_006.jpg/960px-Salon_de_la_Moto_et_du_Scooter_de_Paris_2013_-_Honda_-_CB500F_-_006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Honda_CBR500R_-_Jakarta_Fair_2016_-_June_21_2016.jpg/960px-Honda_CBR500R_-_Jakarta_Fair_2016_-_June_21_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Honda_CBR500R_2019.jpg/960px-Honda_CBR500R_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Honda_CBR500R_e-clutch.jpg/960px-Honda_CBR500R_e-clutch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/2026_Honda_CBR500R_E-Clutch.jpg/960px-2026_Honda_CBR500R_E-Clutch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Kawasaki",
+    "model": "Versys 650",
+    "cc": 649,
+    "rate": 178000,
+    "cat": "Viaje",
+    "colors": [
+      "Verde Lima",
+      "Gris Grafito",
+      "Negro"
+    ],
+    "query": "Kawasaki Versys 650",
+    "fotos": [
+      "https://upload.wikimedia.org/wikipedia/commons/1/1a/Kawasaki_Versys_2007_WP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fb/Kawasaki_Versys_red.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ]
+  },
+  {
+    "brand": "Suzuki",
+    "model": "V-Strom 650 XT",
+    "cc": 645,
+    "rate": 185000,
+    "cat": "Viaje",
+    "colors": [
+      "Amarillo Champion",
+      "Blanco",
+      "Gris"
+    ],
+    "query": "Suzuki V-Strom 650",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Suzuki_vstrom_dl650_motorcycle.jpg/960px-Suzuki_vstrom_dl650_motorcycle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Paramedic_Suzuki_V-Strom_650_in_Serbia.jpg/960px-Paramedic_Suzuki_V-Strom_650_in_Serbia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Suzuki_V-Strom_DL650%2C_Blue_Ridge.jpg/960px-Suzuki_V-Strom_DL650%2C_Blue_Ridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Wdog_Suzuki_V_Strom_650.jpg/960px-Wdog_Suzuki_V_Strom_650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/2015_Suzuki_V-Strom_650XT_ABS.JPG/960px-2015_Suzuki_V-Strom_650XT_ABS.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Suzuki_V-Strom_650_XT_MY2018.jpg/960px-Suzuki_V-Strom_650_XT_MY2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/V-Strom_650.jpg/960px-V-Strom_650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Red_2005_Suzuki_V-Strom_650.jpg/960px-Red_2005_Suzuki_V-Strom_650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Royal Enfield",
+    "model": "Interceptor 650",
+    "cc": 648,
+    "rate": 162000,
+    "cat": "Viaje",
+    "colors": [
+      "Naranja Canyon",
+      "Cromo",
+      "Negro"
+    ],
+    "query": "Royal Enfield Interceptor 650",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Royal_Enfield_650_02.jpeg/960px-Royal_Enfield_650_02.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Royal_Enfield_650_Interceptor.jpg/960px-Royal_Enfield_650_Interceptor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Royal_Enfield_INT_650_motorcycle.jpg/960px-Royal_Enfield_INT_650_motorcycle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Royal_Enfield_Interceptor_650_Jinonice_A.jpg/960px-Royal_Enfield_Interceptor_650_Jinonice_A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Royal_Enfield_Interceptor_650_Jinonice_B.jpg/960px-Royal_Enfield_Interceptor_650_Jinonice_B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Royal_Enfield_650_Interceptor_A-Seite_noBG.jpg/960px-Royal_Enfield_650_Interceptor_A-Seite_noBG.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Royal_Enfield_650_Interceptor_B-Seite_noBG.jpg/960px-Royal_Enfield_650_Interceptor_B-Seite_noBG.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "MT-07",
+    "cc": 689,
+    "rate": 188000,
+    "cat": "Viaje",
+    "colors": [
+      "Gris Cyan",
+      "Azul Yamaha",
+      "Negro"
+    ],
+    "query": "Yamaha MT-07",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Yamaha_MT-07.jpg/960px-Yamaha_MT-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/YAMAHA_MT-07.JPG/960px-YAMAHA_MT-07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/YAMAHA_MT-07_%281%29.JPG/960px-YAMAHA_MT-07_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/2021_Black_Yamaha_MT-07.jpg/960px-2021_Black_Yamaha_MT-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Yamaha_MT-07_2027.jpg/960px-Yamaha_MT-07_2027.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "Ténéré 700",
+    "cc": 689,
+    "rate": 215000,
+    "cat": "Viaje",
+    "colors": [
+      "Azul Icon",
+      "Negro Tech",
+      "Blanco Rojo"
+    ],
+    "query": "Yamaha Tenere 700",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Tenere_700.jpg/960px-Tenere_700.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2024-05-Greece_tenere-700_rear.jpg/960px-2024-05-Greece_tenere-700_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/06-2024_Yamaha_Rally_Tenere_700.jpg/960px-06-2024_Yamaha_Rally_Tenere_700.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/06-2024_Yamaha_Rally_Tenere_700_rear.jpg/960px-06-2024_Yamaha_Rally_Tenere_700_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/06-2024_Yamaha_Rally_Tenere_700_side.jpg/960px-06-2024_Yamaha_Rally_Tenere_700_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Tenere_700_World_Raid_GYTR_%282%29.jpg/960px-Tenere_700_World_Raid_GYTR_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Kawasaki",
+    "model": "Z650",
+    "cc": 649,
+    "rate": 172000,
+    "cat": "Viaje",
+    "colors": [
+      "Verde Negro",
+      "Gris",
+      "Blanco"
+    ],
+    "query": "Kawasaki Z650",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Flickr_-_ronsaunders47_-_KAWASAKI_Z650.UK_1976-1983..jpg/960px-Flickr_-_ronsaunders47_-_KAWASAKI_Z650.UK_1976-1983..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kawasaki_Z_650_MY_2017.jpg/960px-Kawasaki_Z_650_MY_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kawasaki_Z650.jpg/960px-Kawasaki_Z650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kawasaki_Z650_%2840539440931%29.jpg/960px-Kawasaki_Z650_%2840539440931%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Kawasaki_Z650_schwarz_2020.jpg/960px-Kawasaki_Z650_schwarz_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Kawasaki_Z650_%281%29.jpg/960px-Kawasaki_Z650_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Kawasaki_Z650_FOUR_-_Yamaha_TX750_%2823110313245%29.jpg/960px-Kawasaki_Z650_FOUR_-_Yamaha_TX750_%2823110313245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Kawasaki_Z650_S_2026.jpg/960px-Kawasaki_Z650_S_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Suzuki",
+    "model": "SV650",
+    "cc": 645,
+    "rate": 168000,
+    "cat": "Viaje",
+    "colors": [
+      "Azul Blanco",
+      "Negro",
+      "Gris"
+    ],
+    "query": "Suzuki SV650",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Suzuki_SV650_1.JPG/960px-Suzuki_SV650_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Suzuki_SV650_3.JPG/960px-Suzuki_SV650_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/77/Suzuki_SV650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Young_man_on_Suzuki_SV650.jpeg/960px-Young_man_on_Suzuki_SV650.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/72/Suzuki_SV650_%282001%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Suzuki_SV650_2001%2C_candy_grand_blue_yc2.jpg/960px-Suzuki_SV650_2001%2C_candy_grand_blue_yc2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Suzuki_SV650_%28K2_2002%29.jpg/960px-Suzuki_SV650_%28K2_2002%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "KTM",
+    "model": "790 Adventure",
+    "cc": 799,
+    "rate": 225000,
+    "cat": "Viaje",
+    "colors": [
+      "Naranja Blanco",
+      "Negro",
+      "Gris"
+    ],
+    "query": "KTM 790 Adventure",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/KTM_790_Adventure.jpg/960px-KTM_790_Adventure.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/KTM_790_Adventure_%C4%B0stanbul_Municipal_Police.jpg/960px-KTM_790_Adventure_%C4%B0stanbul_Municipal_Police.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/KTM_790_Adventure%2C_topcase.jpg/960px-KTM_790_Adventure%2C_topcase.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "F 850 GS",
+    "cc": 853,
+    "rate": 245000,
+    "cat": "Viaje",
+    "colors": [
+      "Azul Rallye",
+      "Negro Triple",
+      "Rojo"
+    ],
+    "query": "BMW F 850 GS",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/BMW_F_850_GS%2C_Baujahr_2018_%282019-04-14%29.jpg/960px-BMW_F_850_GS%2C_Baujahr_2018_%282019-04-14%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/BMW_F850GS_right_side.jpg/960px-BMW_F850GS_right_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/BMW_F850GS_left_side.jpg/960px-BMW_F850GS_left_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/BMW_G_850_GS_der_Bundeswehr.jpg/960px-BMW_G_850_GS_der_Bundeswehr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/BMW_F850GS_Adventure_Rallye_2020.jpg/960px-BMW_F850GS_Adventure_Rallye_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Yamaha",
+    "model": "MT-09",
+    "cc": 890,
+    "rate": 235000,
+    "cat": "Viaje",
+    "colors": [
+      "Gris Storm",
+      "Azul Yamaha",
+      "Negro"
+    ],
+    "query": "Yamaha MT-09",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Yamaha_MT-09_2014.jpg/960px-Yamaha_MT-09_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/YAMAHA_MT-09.JPG/960px-YAMAHA_MT-09.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2024_Yamaha_MT-09_Y-AMT.jpg/960px-2024_Yamaha_MT-09_Y-AMT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/YAMAHA_MT-09_Tracer%2C_photographed_in_Takurazaki%2C_October_2024_-_7956.jpg/960px-YAMAHA_MT-09_Tracer%2C_photographed_in_Takurazaki%2C_October_2024_-_7956.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Kawasaki",
+    "model": "Z900",
+    "cc": 948,
+    "rate": 242000,
+    "cat": "Viaje",
+    "colors": [
+      "Verde KRT",
+      "Negro Rojo",
+      "Gris"
+    ],
+    "query": "Kawasaki Z900",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Z900_2019_color_model.jpg/960px-Z900_2019_color_model.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/KawasakiZ900.jpg/960px-KawasakiZ900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Kawasaki_Z900_FrontView.jpg/960px-Kawasaki_Z900_FrontView.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Kawasaki_Z900%2C_green.jpg/960px-Kawasaki_Z900%2C_green.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Kawasaki_Z900_FrontView-resized.jpg/960px-Kawasaki_Z900_FrontView-resized.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Kawasaki_Z900_RS_2025_Eicma_2024.jpg/960px-Kawasaki_Z900_RS_2025_Eicma_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/2026_Kawasaki_Z900.jpg/960px-2026_Kawasaki_Z900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Triumph",
+    "model": "Tiger 900 Rally",
+    "cc": 888,
+    "rate": 258000,
+    "cat": "Viaje",
+    "colors": [
+      "Verde Khaki",
+      "Blanco",
+      "Negro"
+    ],
+    "query": "Triumph Tiger 900",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Triumph_900_Tiger.JPG/960px-Triumph_900_Tiger.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9e/Tiger_900_%28T400%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Yvtgr_1b_%2825822829450%29.jpg/960px-Yvtgr_1b_%2825822829450%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Triumph_Tiger_900.jpg/960px-Triumph_Tiger_900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Triumph_Tiger_900_GT_Pro_2027.jpg/960px-Triumph_Tiger_900_GT_Pro_2027.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Triumph",
+    "model": "Bonneville T120",
+    "cc": 1200,
+    "rate": 265000,
+    "cat": "Viaje",
+    "colors": [
+      "Negro Jet",
+      "Rojo Plata",
+      "Azul"
+    ],
+    "query": "Triumph Bonneville T120",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Triumph_Bonneville_T120_%281967%29.jpg/960px-Triumph_Bonneville_T120_%281967%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Triumph_Bonneville_T120_%281967%29_-_14314240307.jpg/960px-Triumph_Bonneville_T120_%281967%29_-_14314240307.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Triumph_Bonneville_T120_%281967%29_-_14520805093.jpg/960px-Triumph_Bonneville_T120_%281967%29_-_14520805093.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Triumph_Bonneville_T120_%281970%29_-_8962027645.jpg/960px-Triumph_Bonneville_T120_%281970%29_-_8962027645.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Triumph_Bonneville_T120_-_7742388010.jpg/960px-Triumph_Bonneville_T120_-_7742388010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/2017_Bonneville_T120_CSNDCC1.jpg/960px-2017_Bonneville_T120_CSNDCC1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Ducati",
+    "model": "Scrambler Icon",
+    "cc": 803,
+    "rate": 238000,
+    "cat": "Viaje",
+    "colors": [
+      "Amarillo 62",
+      "Rojo Ducati",
+      "Negro"
+    ],
+    "query": "Ducati Scrambler motorcycle",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Ducati_Scrambler_Classic_2014.jpg/960px-Ducati_Scrambler_Classic_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/2015_Ducati_Scrambler_Icon_right.JPG/960px-2015_Ducati_Scrambler_Icon_right.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ducati_Scrambler_Desert_Sled_2019.jpg/960px-Ducati_Scrambler_Desert_Sled_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ducati_Scrambler_250.jpg/960px-Ducati_Scrambler_250.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ducati_Scrambler_%281%29.jpg/960px-Ducati_Scrambler_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Ducati_Scrambler_800_-_EICMA_2024.jpg/960px-Ducati_Scrambler_800_-_EICMA_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Ducati_Scrambler_2026.jpg/960px-Ducati_Scrambler_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Ducati_Scrambler_800_Icon.jpg/960px-Ducati_Scrambler_800_Icon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Ducati",
+    "model": "Monster 821",
+    "cc": 821,
+    "rate": 252000,
+    "cat": "Viaje",
+    "colors": [
+      "Rojo Ducati",
+      "Negro Mate",
+      "Gris"
+    ],
+    "query": "Ducati Monster motorcycle",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Monster_696.JPG/960px-Monster_696.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Ducati_Monster_1100_Evo_sideview_in_D%C3%BCsseldorf_Media_Harbour.jpg/960px-Ducati_Monster_1100_Evo_sideview_in_D%C3%BCsseldorf_Media_Harbour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Ducati_Monster_-_black.jpg/960px-Ducati_Monster_-_black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Ducati_Monster_696_2013.jpg/960px-Ducati_Monster_696_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/2007_Ducati_Monster_S2R1000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Ducati_Monster_821_%281%29.jpg/960px-Ducati_Monster_821_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "Africa Twin CRF1100L",
+    "cc": 1084,
+    "rate": 295000,
+    "cat": "Viaje",
+    "colors": [
+      "Tricolor HRC",
+      "Negro Mate",
+      "Rojo"
+    ],
+    "query": "Honda Africa Twin",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Honda_crf1000_africa_twin_tokyo.JPG/960px-Honda_crf1000_africa_twin_tokyo.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c9/Honda-1000-Africa-Twin-2016-700px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Honda_Africa_Twin_by_Lake_Tahoe.jpg/960px-Honda_Africa_Twin_by_Lake_Tahoe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "R 1250 GS",
+    "cc": 1254,
+    "rate": 335000,
+    "cat": "Viaje",
+    "colors": [
+      "Azul Rallye",
+      "Negro Triple",
+      "Blanco"
+    ],
+    "query": "BMW R 1250 GS",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW_R1250GS_HP_2018-10-12.jpg/960px-BMW_R1250GS_HP_2018-10-12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/BMW_R1250.jpg/960px-BMW_R1250.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/BMW_R_1250_GS_%281%29.jpg/960px-BMW_R_1250_GS_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/BMW_R_1250_GS_HP_%281%29.jpg/960px-BMW_R_1250_GS_HP_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/BMW_R_1250_GS_%282024-04-29_Sp%29.JPG/960px-BMW_R_1250_GS_%282024-04-29_Sp%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Ducati",
+    "model": "Multistrada V4",
+    "cc": 1158,
+    "rate": 348000,
+    "cat": "Viaje",
+    "colors": [
+      "Rojo Ducati",
+      "Gris Aviator",
+      "Negro"
+    ],
+    "query": "Ducati Multistrada",
+    "fotos": [
+      "https://upload.wikimedia.org/wikipedia/commons/1/14/Ducati_Multistrada_1000s_DS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/9/91/Ducati_Multistrada_620_Dark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Paris_-_Salon_de_la_moto_2011_-_Ducati_-_Multistrada_1200_-_001.jpg/960px-Paris_-_Salon_de_la_moto_2011_-_Ducati_-_Multistrada_1200_-_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ducati_Multistrada_Piked_Peak_2025.jpg/960px-Ducati_Multistrada_Piked_Peak_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Ducati_Multistrada_V4_RS.jpg/960px-Ducati_Multistrada_V4_RS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  },
+  {
+    "brand": "Harley-Davidson",
+    "model": "Iron 883",
+    "cc": 883,
+    "rate": 260000,
+    "cat": "Viaje",
+    "colors": [
+      "Negro Denim",
+      "Gris",
+      "Verde Oliva"
+    ],
+    "query": "Harley-Davidson Iron 883",
+    "fotos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Harley-davidson-sportster-iron-883.jpg/960px-Harley-davidson-sportster-iron-883.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_XL_883N_Iron_883_-_001.jpg/960px-Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_XL_883N_Iron_883_-_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Harley-Davidson_XL_883_Iron%40Motodays_2016%40Nuova_Fiera_di_Roma_09.JPG/960px-Harley-Davidson_XL_883_Iron%40Motodays_2016%40Nuova_Fiera_di_Roma_09.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/883_Joyce.jpg/960px-883_Joyce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Sportster.jpg/960px-Sportster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Man_Returning_on_Harley-Davidson_Iron_883_-_Las_Vegas_Ride_for_Kids_2019.jpg/960px-Man_Returning_on_Harley-Davidson_Iron_883_-_Las_Vegas_Ride_for_Kids_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/A_Harley-Davidson_%28XL883N%3F%29_in_Athens_on_10-17-2023.jpg/960px-A_Harley-Davidson_%28XL883N%3F%29_in_Athens_on_10-17-2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Harley-Davidson_in_Stockholm_2024.jpg/960px-Harley-Davidson_in_Stockholm_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ]
+  }
+]

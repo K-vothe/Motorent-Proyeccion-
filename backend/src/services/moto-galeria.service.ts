@@ -57,7 +57,9 @@ export interface AlmacenamientoGaleria {
 }
 
 export interface DependenciasGaleria {
-  repo: Pick<typeof motoRepository, "buscarMotoPorId" | "obtenerEvidenciasDevolucion">;
+  repo: Pick<typeof motoRepository, "buscarMotoPorId" | "obtenerEvidenciasDevolucion"> & {
+    obtenerImagenesExternasMoto?: typeof motoRepository.obtenerImagenesExternasMoto;
+  };
   almacenamiento: AlmacenamientoGaleria;
   ahora: () => Date;
 }
@@ -169,18 +171,32 @@ export async function obtenerGaleriaMoto(
     throw new AppError("No se encontró la motocicleta indicada", 404);
   }
 
-  const [archivos, ficha, evidencias] = await Promise.all([
+  const [archivos, ficha, evidencias, imagenesBd] = await Promise.all([
     deps.almacenamiento.listarFotos(motoId),
     deps.almacenamiento.leerFicha(motoId),
     deps.repo.obtenerEvidenciasDevolucion(motoId),
+    deps.repo.obtenerImagenesExternasMoto
+      ? deps.repo.obtenerImagenesExternasMoto(motoId)
+      : Promise.resolve([]),
   ]);
 
-  const fotosPropietario: FotoGaleria[] = archivos.map((archivo) => ({
+  const fotosBd: FotoGaleria[] = imagenesBd
+    .map((img) => ({
+      url: Buffer.from(img.data).toString("utf8").trim(),
+      origen: "PROPIETARIO" as const,
+      descripcion: null,
+      fecha: img.createdAt.toISOString(),
+    }))
+    .filter((f) => Boolean(f.url));
+
+  const fotosDisco: FotoGaleria[] = archivos.map((archivo) => ({
     url: urlPublicaFoto(motoId, archivo.nombre),
     origen: "PROPIETARIO",
     descripcion: null,
     fecha: null,
   }));
+
+  const fotosPropietario: FotoGaleria[] = [...fotosBd, ...fotosDisco];
 
   const fotosInspeccion: FotoGaleria[] = evidencias.map((evidencia) => ({
     url: evidencia.fileUrl,

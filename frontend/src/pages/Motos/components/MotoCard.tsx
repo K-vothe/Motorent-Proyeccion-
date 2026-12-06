@@ -21,9 +21,15 @@ interface MotoCardProps {
  * completa y la galería se abren en la ficha de detalle.
  */
 function MotoCard({ moto, fotoPortada, fotoRespaldo, onVerDetalle }: MotoCardProps) {
-  const { licenciaRequerida } = clasificarCilindraje(moto.displacement);
+  const { segmento, licenciaRequerida } = clasificarCilindraje(moto.displacement);
   const categoria = inferirCategoria(moto);
   const titulo = `${moto.brand} ${moto.model}`;
+  const claseCilindraje =
+    segmento === "Urbana"
+      ? "mc-spec-cc--baja"
+      : segmento === "Media cilindrada"
+        ? "mc-spec-cc--media"
+        : "mc-spec-cc--alta";
 
   return (
     <article className="mc-card">
@@ -58,7 +64,7 @@ function MotoCard({ moto, fotoPortada, fotoRespaldo, onVerDetalle }: MotoCardPro
         {moto.color && <p className="mc-subtitle">{moto.color}</p>}
 
         <ul className="mc-specs" aria-label="Especificaciones principales">
-          <li>
+          <li className={`mc-spec-cc ${claseCilindraje}`} title={segmento}>
             <IconMoto size={15} />
             <span>{moto.displacement} cc</span>
           </li>
