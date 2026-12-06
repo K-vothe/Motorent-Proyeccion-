@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import heroRutaColombia from "../../assets/imagenes/hero-ruta-colombia.jpg";
 import MotosMapaCercanas from "../../components/MotosMapaCercanas";
 import {
   IconCalendar,
@@ -100,69 +101,81 @@ function Home() {
   return (
     <div className="home">
       <main>
-        {/* 1. HERO EDITORIAL LIMPIO (SIN FONDO DE FOTO) + BUSCADOR INTEGRADO */}
-        <section className="hero hero--clean" aria-label="Portada MotoRent Colombia">
-          <div className="hero-inner">
-            <div className="hero-content">
-              <span className="hero-badge">
-                <span className="hero-badge-dot" aria-hidden="true" />
-                MARKETPLACE VERIFICADO DE MOTOCICLETAS · COLOMBIA
-              </span>
+        {/* 1. HERO ENMARCADO ESTILO TURO / RIDERS SHARE + BUSCADOR INTEGRADO */}
+        <section className="hero-shell" aria-label="Portada MotoRent Colombia">
+          <div className="hero-frame">
+            <div className="hero-media" aria-hidden="true">
+              <img
+                src={heroRutaColombia}
+                alt=""
+                className="hero-bg-img"
+                fetchPriority="high"
+              />
+              <div className="hero-scrim" />
+            </div>
 
-              <h1>
-                Alquila la moto que quieres.
-                <br />
-                <span>Sin trámites eternos.</span>
-              </h1>
+            <div className="hero-inner">
+              <div className="hero-content">
+                <span className="hero-badge">
+                  <span className="hero-badge-dot" aria-hidden="true" />
+                  MARKETPLACE VERIFICADO DE MOTOCICLETAS · COLOMBIA
+                </span>
 
-              <p className="hero-description">
-                Conecta directo con propietarios verificados en Colombia. Reserva por días
-                o semanas con contrato digital SHA-256, actas fotográficas y pagos digitales
-                seguros.
-              </p>
+                <h1>
+                  Alquila la moto que quieres.
+                  <br />
+                  <span>Sal a rodar hoy.</span>
+                </h1>
 
-              {/* Buscador interactivo estilo Turo / Airbnb */}
-              <form className="hero-search-dock" onSubmit={handleBuscarHero}>
-                <div className="dock-field">
-                  <label htmlFor="hero-search-input">Marca o modelo</label>
-                  <input
-                    id="hero-search-input"
-                    type="text"
-                    placeholder="Ej. Yamaha MT-03, KTM, NMAX..."
-                    value={busqueda}
-                    onChange={(e) => setBusqueda(e.target.value)}
-                  />
+                <p className="hero-description">
+                  Conecta directo con propietarios verificados en Colombia. Reserva por días
+                  o semanas con contrato digital SHA-256, actas fotográficas y pagos digitales
+                  seguros.
+                </p>
+
+                {/* Buscador interactivo estilo Turo / Airbnb */}
+                <form className="hero-search-dock" onSubmit={handleBuscarHero}>
+                  <div className="dock-field">
+                    <label htmlFor="hero-search-input">Marca o modelo</label>
+                    <input
+                      id="hero-search-input"
+                      type="text"
+                      placeholder="Ej. Yamaha MT-03, KTM, BMW..."
+                      value={busqueda}
+                      onChange={(e) => setBusqueda(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="dock-divider" aria-hidden="true" />
+
+                  <div className="dock-field dock-field--select">
+                    <label htmlFor="hero-category-select">Tipo de uso</label>
+                    <select
+                      id="hero-category-select"
+                      value={categoriaHero}
+                      onChange={(e) => setCategoriaHero(e.target.value)}
+                    >
+                      <option value="">Todas las categorías</option>
+                      <option value="Viaje">Viaje y Turismo</option>
+                      <option value="Uso diario">Uso Diario / Ciudad</option>
+                      <option value="Trabajo">Trabajo y Productividad</option>
+                    </select>
+                  </div>
+
+                  <button type="submit" className="dock-submit">
+                    Buscar motos <span aria-hidden="true">→</span>
+                  </button>
+                </form>
+
+                <div className="hero-subactions">
+                  <a href="#mapa-cercanas" className="hero-inline-link">
+                    Ver motos cerca de ti en el mapa ↓
+                  </a>
+                  <span className="hero-subsep" aria-hidden="true">·</span>
+                  <a href="#propietarios" className="hero-inline-link">
+                    ¿Tienes moto? Calcula tus ingresos mensuales
+                  </a>
                 </div>
-
-                <div className="dock-divider" aria-hidden="true" />
-
-                <div className="dock-field dock-field--select">
-                  <label htmlFor="hero-category-select">Tipo de uso</label>
-                  <select
-                    id="hero-category-select"
-                    value={categoriaHero}
-                    onChange={(e) => setCategoriaHero(e.target.value)}
-                  >
-                    <option value="">Todas las categorías</option>
-                    <option value="Viaje">Viaje y Turismo</option>
-                    <option value="Uso diario">Uso Diario / Ciudad</option>
-                    <option value="Trabajo">Trabajo y Productividad</option>
-                  </select>
-                </div>
-
-                <button type="submit" className="dock-submit">
-                  Buscar motos <span aria-hidden="true">→</span>
-                </button>
-              </form>
-
-              <div className="hero-subactions">
-                <a href="#mapa-cercanas" className="hero-inline-link">
-                  Ver motos cerca de ti en el mapa ↓
-                </a>
-                <span className="hero-subsep" aria-hidden="true">·</span>
-                <a href="#propietarios" className="hero-inline-link">
-                  ¿Tienes moto? Calcula tus ingresos mensuales
-                </a>
               </div>
             </div>
           </div>

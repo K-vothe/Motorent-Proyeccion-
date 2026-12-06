@@ -41,15 +41,16 @@ function calcularDistanciaKm(lat1: number, lng1: number, lat2: number, lng2: num
   return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
-/** Genera desplazamientos determinísticos (0.4 km – 4.2 km) alrededor del centro para cada moto. */
+/** Genera desplazamientos distribuidos en espiral (0.7 km – 3.8 km) alrededor del centro sin solaparse. */
 function generarOffsetDeterministico(id: string | number, indice: number): { dLat: number; dLng: number } {
   const str = String(id);
   let hash = 0;
   for (let i = 0; i < str.length; i += 1) {
     hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
   }
-  const angulo = ((hash % 360) + indice * 53) * (Math.PI / 180);
-  const radioKm = 0.6 + ((hash % 34) / 10); // 0.6 a 4.0 km
+  // Ángulo áureo (~137.5°) garantiza que los pines queden bien separados y nunca apilados
+  const angulo = (indice * 137.5 + (hash % 25)) * (Math.PI / 180);
+  const radioKm = 0.85 + indice * 0.42 + ((hash % 6) * 0.08);
   return {
     dLat: (radioKm * Math.cos(angulo)) / 111,
     dLng: (radioKm * Math.sin(angulo)) / 111,
@@ -165,9 +166,9 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
       zoomControl: true,
     });
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
-      maxZoom: 18,
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
     }).addTo(map);
 
     capaMarcadoresRef.current = L.layerGroup().addTo(map);
