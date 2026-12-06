@@ -111,9 +111,9 @@
 
 .map-canvas {
   width: 100%;
-  height: 500px;
-  min-height: 460px;
-  border-radius: var(--radius-xl);
+  height: 410px;
+  min-height: 360px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   overflow: hidden;
   z-index: 1;
@@ -172,12 +172,12 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* Panel lateral */
+/* Panel lateral compacto */
 .map-side-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-xl);
-  padding: 24px;
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-xs);
@@ -438,14 +438,51 @@
 @media (max-width: 960px) {
   .map-stage {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .map-canvas {
-    min-height: 360px;
+    height: 310px;
+    min-height: 280px;
   }
 }
 
 @media (max-width: 680px) {
+  .section-map {
+    padding: 40px 16px 48px;
+  }
+
+  .map-canvas {
+    height: 270px;
+    min-height: 250px;
+  }
+
+  .map-side-panel {
+    padding: 16px;
+  }
+
+  .map-selected-card h3 {
+    font-size: 19px;
+  }
+
+  .map-selected-price strong {
+    font-size: 22px;
+  }
+
+  .map-reserve-btn {
+    padding: 11px 16px;
+    margin-bottom: 14px;
+  }
+
+  .map-city-pills {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .map-geo-btn {
+    width: 100%;
+  }
+
   .location-consent-banner {
     flex-direction: column;
     align-items: stretch;
