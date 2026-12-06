@@ -15,7 +15,7 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://motorent-proyeccion.onrender.com https://tiles.openfreemap.org https://upload.wikimedia.org https://images.unsplash.com; connect-src 'self' https://motorent-proyeccion.onrender.com https://tiles.openfreemap.org https://checkout.wompi.co; worker-src 'self' blob:; frame-src 'self' blob: https://checkout.wompi.co; object-src 'none'; base-uri 'self';"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://motorent-proyeccion.onrender.com https://tiles.openfreemap.org https://*.wikimedia.org https://images.unsplash.com; connect-src 'self' https://motorent-proyeccion.onrender.com https://tiles.openfreemap.org https://checkout.wompi.co; worker-src 'self' blob:; frame-src 'self' blob: https://checkout.wompi.co; object-src 'none'; base-uri 'self';"
         }
       ]
     },
