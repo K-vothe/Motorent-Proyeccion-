@@ -422,9 +422,16 @@
   white-space: nowrap;
 }
 
-/* Ajuste sutil en modo oscuro para que los tiles del mapa no deslumbren */
-:root[data-theme="dark"] .map-canvas .leaflet-tile-pane {
-  filter: brightness(0.86) contrast(1.06) saturate(0.85);
+/* Controles de MapLibre limpios */
+.map-canvas .maplibregl-ctrl-group {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.mr-moto-pin.active {
+  z-index: 4;
 }
 
 @media (max-width: 960px) {

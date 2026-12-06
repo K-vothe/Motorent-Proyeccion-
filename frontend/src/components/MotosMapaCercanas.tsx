@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
+import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 import { IconMoto, IconShieldCheck } from "./Icons";
 import { formatearMiles, type MotoCatalogo } from "../utils/moto.utils";
 import "./MotosMapaCercanas.css";
@@ -26,6 +26,12 @@ const CIUDADES_COLOMBIA: Record<string, Coordenada> = {
 };
 
 const CLAVE_CONSENTIMIENTO_UBI = "motorent_ubicacion_consentimiento";
+const ESTILO_CLARO = "https://tiles.openfreemap.org/styles/positron";
+const ESTILO_OSCURO = "https://tiles.openfreemap.org/styles/dark";
+
+function esTemaOscuroActual(): boolean {
+  return document.documentElement.getAttribute("data-theme") === "dark";
+}
 
 /** Distancia en kilómetros (fórmula de Haversine). */
 function calcularDistanciaKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -41,16 +47,15 @@ function calcularDistanciaKm(lat1: number, lng1: number, lat2: number, lng2: num
   return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
-/** Genera desplazamientos distribuidos en espiral (0.7 km – 3.8 km) alrededor del centro sin solaparse. */
+/** Desplazamiento en espiral áurea (0.8 km – 3.8 km) alrededor del centro sin solapamiento. */
 function generarOffsetDeterministico(id: string | number, indice: number): { dLat: number; dLng: number } {
   const str = String(id);
   let hash = 0;
   for (let i = 0; i < str.length; i += 1) {
     hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
   }
-  // Ángulo áureo (~137.5°) garantiza que los pines queden bien separados y nunca apilados
   const angulo = (indice * 137.5 + (hash % 25)) * (Math.PI / 180);
-  const radioKm = 0.85 + indice * 0.42 + ((hash % 6) * 0.08);
+  const radioKm = 0.85 + indice * 0.42 + (hash % 6) * 0.08;
   return {
     dLat: (radioKm * Math.cos(angulo)) / 111,
     dLng: (radioKm * Math.sin(angulo)) / 111,
@@ -66,13 +71,14 @@ interface MotoConUbicacion {
 
 export default function MotosMapaCercanas({ motos, cargando }: Props) {
   const mapaContenedorRef = useRef<HTMLDivElement | null>(null);
-  const mapaInstanciaRef = useRef<L.Map | null>(null);
-  const capaMarcadoresRef = useRef<L.LayerGroup | null>(null);
+  const mapaInstanciaRef = useRef<maplibregl.Map | null>(null);
+  const marcadoresRef = useRef<maplibregl.Marker[]>([]);
 
   const [centro, setCentro] = useState<Coordenada>(CIUDADES_COLOMBIA["Bogotá"]);
   const [ciudadActiva, setCiudadActiva] = useState<string>("Bogotá");
   const [estadoGeo, setEstadoGeo] = useState<"idle" | "buscando" | "exacta" | "denegada">("idle");
   const [motoSeleccionadaId, setMotoSeleccionadaId] = useState<string | null>(null);
+  const [temaOscuro, setTemaOscuro] = useState<boolean>(() => esTemaOscuroActual());
 
   // Banner tipo política de cookies para pedir ubicación al visitante
   const [mostrarBannerUbicacion, setMostrarBannerUbicacion] = useState<boolean>(() => {
@@ -83,7 +89,18 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
     }
   });
 
-  // Calcular coordenadas y ordenar por cercanía
+  // Escucha cambios de tema claro/oscuro para actualizar el estilo vectorial del mapa
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setTemaOscuro(esTemaOscuroActual());
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
   const motosEnMapa = useMemo<MotoConUbicacion[]>(() => {
     return motos
       .map((moto, idx) => {
@@ -154,81 +171,104 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
     setEstadoGeo("idle");
   }
 
-  // Inicializar mapa Leaflet una sola vez
+  // Inicializar mapa vectorial MapLibre GL + OpenFreeMap (estilo Uber Positron / Dark)
   useEffect(() => {
     const el = mapaContenedorRef.current;
     if (!el || mapaInstanciaRef.current) return;
 
-    const map = L.map(el, {
-      center: [centro.lat, centro.lng],
-      zoom: 13,
-      scrollWheelZoom: false,
-      zoomControl: true,
+    const map = new maplibregl.Map({
+      container: el,
+      style: esTemaOscuroActual() ? ESTILO_OSCURO : ESTILO_CLARO,
+      center: [centro.lng, centro.lat],
+      zoom: 12.6,
+      pitch: 18,
+      attributionControl: false,
     });
 
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19,
-    }).addTo(map);
+    map.scrollZoom.disable();
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
 
-    capaMarcadoresRef.current = L.layerGroup().addTo(map);
     mapaInstanciaRef.current = map;
 
     return () => {
+      marcadoresRef.current.forEach((m) => m.remove());
+      marcadoresRef.current = [];
       map.remove();
       mapaInstanciaRef.current = null;
-      capaMarcadoresRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Actualizar vista y marcadores al cambiar centro, motos o selección
+  // Sincronizar estilo claro/oscuro del mapa vectorial
   useEffect(() => {
     const map = mapaInstanciaRef.current;
-    const layer = capaMarcadoresRef.current;
-    if (!map || !layer) return;
+    if (!map) return;
+    map.setStyle(temaOscuro ? ESTILO_OSCURO : ESTILO_CLARO);
+  }, [temaOscuro]);
 
-    map.setView([centro.lat, centro.lng], centro.esExacta ? 14 : 13, { animate: true });
-    layer.clearLayers();
-
-    // Pin del usuario / zona central
-    const userIcon = L.divIcon({
-      className: "mr-user-pin-wrap",
-      html: `<div class="mr-user-pin" title="${centro.etiqueta}"><span></span></div>`,
-      iconSize: [22, 22],
-      iconAnchor: [11, 11],
+  // Volar suavemente al centro elegido
+  useEffect(() => {
+    const map = mapaInstanciaRef.current;
+    if (!map) return;
+    map.flyTo({
+      center: [centro.lng, centro.lat],
+      zoom: centro.esExacta ? 13.4 : 12.6,
+      speed: 1.4,
+      curve: 1.2,
+      essential: true,
     });
-    L.marker([centro.lat, centro.lng], { icon: userIcon, interactive: false }).addTo(layer);
+  }, [centro]);
 
-    // Pines de motocicletas con ícono + tarifa diaria
+  // Renderizar marcadores de usuario y motocicletas
+  useEffect(() => {
+    const map = mapaInstanciaRef.current;
+    if (!map) return;
+
+    marcadoresRef.current.forEach((m) => m.remove());
+    marcadoresRef.current = [];
+
+    // Pin central de ubicación
+    const userEl = document.createElement("div");
+    userEl.className = "mr-user-pin";
+    userEl.title = centro.etiqueta;
+    userEl.innerHTML = "<span></span>";
+    const userMarker = new maplibregl.Marker({ element: userEl })
+      .setLngLat([centro.lng, centro.lat])
+      .addTo(map);
+    marcadoresRef.current.push(userMarker);
+
+    // Pines de motocicletas estilo Uber/Airbnb
     for (const item of motosEnMapa) {
       const idStr = String(item.moto.id);
-      const seleccionada = motoActiva && String(motoActiva.moto.id) === idStr;
+      const seleccionada = Boolean(motoActiva && String(motoActiva.moto.id) === idStr);
       const tarifaK = Math.round((Number(item.moto.dailyRate) || 0) / 1000);
 
-      const pinIcon = L.divIcon({
-        className: "mr-moto-pin-wrap",
-        html: `
-          <div class="mr-moto-pin ${seleccionada ? "active" : ""}">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="5.5" cy="17.5" r="3.5"></circle>
-              <circle cx="18.5" cy="17.5" r="3.5"></circle>
-              <path d="M15 6h2l2.5 7.5"></path>
-              <path d="M5.5 17.5 10 11h5l2 6.5"></path>
-              <path d="M10 11 8 7H6"></path>
-            </svg>
-            <span>$${tarifaK}k</span>
-          </div>
-        `,
-        iconSize: [74, 34],
-        iconAnchor: [37, 17],
-      });
-
-      const marker = L.marker([item.lat, item.lng], { icon: pinIcon });
-      marker.on("click", () => {
+      const pinBtn = document.createElement("button");
+      pinBtn.type = "button";
+      pinBtn.className = `mr-moto-pin ${seleccionada ? "active" : ""}`;
+      pinBtn.setAttribute(
+        "aria-label",
+        `${item.moto.brand} ${item.moto.model}, ${tarifaK} mil pesos por día`
+      );
+      pinBtn.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="5.5" cy="17.5" r="3.5"></circle>
+          <circle cx="18.5" cy="17.5" r="3.5"></circle>
+          <path d="M15 6h2l2.5 7.5"></path>
+          <path d="M5.5 17.5 10 11h5l2 6.5"></path>
+          <path d="M10 11 8 7H6"></path>
+        </svg>
+        <span>$${tarifaK}k</span>
+      `;
+      pinBtn.addEventListener("click", () => {
         setMotoSeleccionadaId(idStr);
       });
-      marker.addTo(layer);
+
+      const marker = new maplibregl.Marker({ element: pinBtn })
+        .setLngLat([item.lng, item.lat])
+        .addTo(map);
+      marcadoresRef.current.push(marker);
     }
   }, [centro, motosEnMapa, motoActiva]);
 
@@ -243,7 +283,7 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
               Mostrando{" "}
               <strong className="tabular-nums">{motosEnMapa.length}</strong>{" "}
               motocicletas verificadas alrededor de{" "}
-              <strong>{centro.etiqueta}</strong>. Haz clic en cualquier ícono del mapa para
+              <strong>{centro.etiqueta}</strong>. Haz clic en cualquier pin del mapa para
               ver su tarifa y reservar.
             </p>
           </div>
@@ -288,7 +328,7 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
           <div
             ref={mapaContenedorRef}
             className="map-canvas"
-            aria-label="Mapa interactivo de motocicletas cercanas"
+            aria-label="Mapa vectorial interactivo de motocicletas cercanas"
           />
 
           <aside className="map-side-panel" aria-label="Detalle de moto seleccionada">
