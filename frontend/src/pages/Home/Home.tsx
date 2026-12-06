@@ -1,17 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import heroRutaColombia from "../../assets/imagenes/hero-ruta-colombia.jpg";
+import catViaje from "../../assets/imagenes/cat-viaje.jpg";
+import catCiudad from "../../assets/imagenes/cat-ciudad.jpg";
+import catTrabajo from "../../assets/imagenes/cat-trabajo.jpg";
 import MotosMapaCercanas from "../../components/MotosMapaCercanas";
-import {
-  IconCalendar,
-  IconCheckCircle,
-  IconClock,
-  IconDocument,
-  IconKey,
-  IconMoto,
-  IconShieldCheck,
-  IconWallet,
-} from "../../components/Icons";
+import { IconCheckCircle } from "../../components/Icons";
 import { obtenerCatalogoMotos } from "../../services/motos.service";
 import { formatearMiles, type MotoCatalogo } from "../../utils/moto.utils";
 import "./Home.css";
@@ -181,112 +175,53 @@ function Home() {
           </div>
         </section>
 
-        {/* 2. BANDA DE CONFIANZA ARQUITECTÓNICA */}
-        <section className="trust-strip" aria-label="Garantías de la plataforma">
-          <div className="trust-strip-inner">
-            <div className="trust-item">
-              <span className="trust-icon">
-                <IconShieldCheck size={18} />
-              </span>
-              <div>
-                <strong>KYC verificado</strong>
-                <span>Cédula y licencia A1/A2 validadas</span>
-              </div>
-            </div>
-
-            <div className="trust-item">
-              <span className="trust-icon">
-                <IconDocument size={18} />
-              </span>
-              <div>
-                <strong>Contrato SHA-256</strong>
-                <span>Cláusulas digitales inmutables</span>
-              </div>
-            </div>
-
-            <div className="trust-item">
-              <span className="trust-icon">
-                <IconCalendar size={18} />
-              </span>
-              <div>
-                <strong>Aprobación directa</strong>
-                <span>Coordina entrega por WhatsApp</span>
-              </div>
-            </div>
-
-            <div className="trust-item">
-              <span className="trust-icon">
-                <IconWallet size={18} />
-              </span>
-              <div>
-                <strong>Pagos Wompi</strong>
-                <span>PSE, Nequi, tarjeta y Bancolombia</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. MAPA INTERACTIVO DE MOTOCICLETAS CERCANAS + BANNER DE UBICACIÓN */}
+        {/* 2. MAPA INTERACTIVO DE MOTOCICLETAS CERCANAS + BANNER DE UBICACIÓN */}
         <MotosMapaCercanas motos={motosDisponibles} cargando={cargandoMotos} />
 
-        {/* 4. CATEGORÍAS POR ESTILO DE RUTA */}
+        {/* 3. CATEGORÍAS — MOSAICO FOTOGRÁFICO EDITORIAL (SIN RECUADROS BLANCOS) */}
         <section className="section-categories">
-          <div className="section-header">
-            <span className="section-eyebrow">ELIGE SEGÚN TU PLAN</span>
-            <h2>Una categoría para cada ruta</h2>
-            <p>Desde scooters ágiles para la ciudad hasta cilindrajes listos para carretera</p>
+          <div className="section-top-row">
+            <div>
+              <span className="section-eyebrow">ELIGE SEGÚN TU PLAN</span>
+              <h2>Una categoría para cada ruta</h2>
+            </div>
+            <Link to="/motos" className="btn-outline-link">
+              Ver todo el catálogo <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
-          <div className="categories-grid">
-            <Link to="/motos?categoria=Viaje" className="category-card travel">
-              <div className="category-card-top">
-                <span className="category-icon">
-                  <IconMoto size={22} />
-                </span>
-                <span className="category-tag">Aventura</span>
+          <div className="categories-bento">
+            <Link to="/motos?categoria=Viaje" className="cat-photo-card cat-photo-card--tall">
+              <img src={catViaje} alt="Motocicleta de viaje en carretera de montaña colombiana" loading="lazy" />
+              <div className="cat-photo-scrim" />
+              <div className="cat-photo-content">
+                <span className="cat-photo-kicker">Carretera y turismo</span>
+                <h3>Viaje y Turismo</h3>
+                <p>Medias y altas cilindradas listas para escapadas de fin de semana.</p>
+                <span className="cat-photo-cta">Explorar →</span>
               </div>
-              <h3>Viaje y Turismo</h3>
-              <p>
-                Medias y altas cilindradas con estabilidad y torque para escapadas de fin
-                de semana o recorridos largos.
-              </p>
-              <span className="card-link">
-                Explorar motos de viaje <span aria-hidden="true">→</span>
-              </span>
             </Link>
 
-            <Link to="/motos?categoria=Uso%20diario" className="category-card daily">
-              <div className="category-card-top">
-                <span className="category-icon">
-                  <IconKey size={22} />
-                </span>
-                <span className="category-tag">Ciudad</span>
+            <Link to="/motos?categoria=Uso%20diario" className="cat-photo-card">
+              <img src={catCiudad} alt="Scooter urbana para movilidad diaria en ciudad" loading="lazy" />
+              <div className="cat-photo-scrim" />
+              <div className="cat-photo-content">
+                <span className="cat-photo-kicker">Movilidad urbana</span>
+                <h3>Uso Diario</h3>
+                <p>Ágiles y económicas para esquivar el tráfico cada día.</p>
+                <span className="cat-photo-cta">Explorar →</span>
               </div>
-              <h3>Uso Diario</h3>
-              <p>
-                Scooters y urbanas económicas para moverte sin trancones, ahorrar gasolina
-                y llegar puntual a cualquier punto.
-              </p>
-              <span className="card-link">
-                Explorar motos urbanas <span aria-hidden="true">→</span>
-              </span>
             </Link>
 
-            <Link to="/motos?categoria=Trabajo" className="category-card work">
-              <div className="category-card-top">
-                <span className="category-icon">
-                  <IconClock size={22} />
-                </span>
-                <span className="category-tag">Productividad</span>
+            <Link to="/motos?categoria=Trabajo" className="cat-photo-card">
+              <img src={catTrabajo} alt="Motocicleta confiable para trabajo y productividad diaria" loading="lazy" />
+              <div className="cat-photo-scrim" />
+              <div className="cat-photo-content">
+                <span className="cat-photo-kicker">Jornada productiva</span>
+                <h3>Trabajo</h3>
+                <p>Confiables y rendidoras para mensajería o rutas exigentes.</p>
+                <span className="cat-photo-cta">Explorar →</span>
               </div>
-              <h3>Trabajo</h3>
-              <p>
-                Motocicletas confiables y de bajo mantenimiento pensadas para mensajería,
-                domicilios o jornadas laborales completas.
-              </p>
-              <span className="card-link">
-                Explorar motos de trabajo <span aria-hidden="true">→</span>
-              </span>
             </Link>
           </div>
         </section>
@@ -405,50 +340,66 @@ function Home() {
           </div>
         </section>
 
-        {/* 6. CÓMO FUNCIONA (4 PASOS REALES) */}
+        {/* 5. CÓMO FUNCIONA — LÍNEA EDITORIAL SIN CAJAS REPETITIVAS */}
         <section id="como-funciona" className="how-it-works">
-          <div className="section-header">
-            <span className="section-eyebrow">DE LA SOLICITUD A LA RUTA</span>
-            <h2>Cómo funciona MotoRent</h2>
-            <p>Un proceso transparente, pensado para cuidar tanto al conductor como al propietario</p>
-          </div>
-
-          <div className="steps-grid">
-            <div className="step">
-              <div className="step-number mono">01</div>
-              <h4>Solicita tu moto</h4>
+          <div className="how-split">
+            <div className="how-intro">
+              <span className="section-eyebrow">DE LA SOLICITUD A LA RUTA</span>
+              <h2>Cómo funciona MotoRent</h2>
               <p>
-                Filtra el catálogo por categoría, cilindraje o tarifa y envía tu solicitud
-                con las fechas exactas.
+                Cuatro pasos claros diseñados para proteger tanto al propietario como al
+                conductor, sin trámites presenciales innecesarios.
               </p>
+              <Link to="/motos" className="btn-outline-link">
+                Empezar a explorar →
+              </Link>
             </div>
 
-            <div className="step">
-              <div className="step-number mono">02</div>
-              <h4>Aprobación y contacto</h4>
-              <p>
-                El propietario revisa y aprueba tu solicitud; enseguida se habilita el
-                WhatsApp directo para coordinar.
-              </p>
-            </div>
+            <ol className="how-timeline">
+              <li className="how-row">
+                <span className="how-index mono">01</span>
+                <div>
+                  <h4>Solicita tu moto</h4>
+                  <p>
+                    Elige desde el mapa o el catálogo según categoría, cilindraje o tarifa
+                    y envía tus fechas.
+                  </p>
+                </div>
+              </li>
 
-            <div className="step">
-              <div className="step-number mono">03</div>
-              <h4>Contrato y pago digital</h4>
-              <p>
-                Firmas el contrato con sello SHA-256 y realizas el pago digital por Wompi
-                con PSE, Nequi o tarjeta.
-              </p>
-            </div>
+              <li className="how-row">
+                <span className="how-index mono">02</span>
+                <div>
+                  <h4>Aprobación y contacto directo</h4>
+                  <p>
+                    El propietario revisa tu perfil verificado y aprueba; al instante se
+                    habilita el WhatsApp para coordinar la entrega.
+                  </p>
+                </div>
+              </li>
 
-            <div className="step">
-              <div className="step-number mono">04</div>
-              <h4>Entrega, viaje y reseña</h4>
-              <p>
-                Se registra el acta fotográfica al recibir y devolver, y ambos dejan su
-                calificación doble ciego.
-              </p>
-            </div>
+              <li className="how-row">
+                <span className="how-index mono">03</span>
+                <div>
+                  <h4>Contrato SHA-256 y pago digital</h4>
+                  <p>
+                    Firmas el contrato con respaldo criptográfico y realizas el pago por
+                    Wompi con PSE, Nequi o tarjeta.
+                  </p>
+                </div>
+              </li>
+
+              <li className="how-row">
+                <span className="how-index mono">04</span>
+                <div>
+                  <h4>Entrega con acta y calificación</h4>
+                  <p>
+                    Registran fotos y kilometraje al entregar y devolver, y ambos cierran
+                    con calificación doble ciego.
+                  </p>
+                </div>
+              </li>
+            </ol>
           </div>
         </section>
 
