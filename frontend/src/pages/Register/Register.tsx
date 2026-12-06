@@ -2,10 +2,12 @@ import "./Register.css";
 import logo from "../../assets/logo/logo.png";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAppTransition } from "../../components/SessionTransitionOverlay";
 import { API_URL } from "../../services/motos.service";
 
 function Register() {
   const navigate = useNavigate();
+  const { dispararAuthMotion } = useAppTransition();
 
   // Campos
   const [NombreCompleto, setNombreCompleto] = useState("");
@@ -130,10 +132,12 @@ function Register() {
         if (user) {
           localStorage.setItem("user", JSON.stringify(user));
         }
+        dispararAuthMotion("signup");
         navigate("/dashboard", { replace: true });
         return;
       }
 
+      dispararAuthMotion("signup");
       navigate("/login", {
         replace: true,
         state: {

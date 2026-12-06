@@ -54,7 +54,7 @@ function renderIconoMenu(ruta: string) {
 function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { ejecutarTransicion } = useAppTransition();
+  const { ejecutarTransicion, headerLogoRef } = useAppTransition();
 
   // Contador ligero para refrescar la Navbar al cambiar de sesión o rol
   const [, setVersionRol] = useState(0);
@@ -276,7 +276,11 @@ function Navbar() {
   return (
     <header className="global-navbar">
       {/* IZQUIERDA: LOGO */}
-      <Link to={haySesion ? "/dashboard" : "/"} className="navbar-logo">
+      <Link
+        ref={headerLogoRef}
+        to={haySesion ? "/dashboard" : "/"}
+        className="navbar-logo"
+      >
         <span>MOTO</span>RENT
       </Link>
 

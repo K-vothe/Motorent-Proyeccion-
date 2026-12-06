@@ -5,8 +5,10 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { IconKey, IconLogout, IconMoto, IconShieldCheck } from "./Icons";
+import { MotoRentAuthMotion, type MotoRentAuthEvent } from "./MotoRentAuthMotion";
 import {
   construirContenidoTransicion,
   extraerPrimerNombre,
@@ -35,11 +37,17 @@ interface TransitionContextValue {
     opciones: OpcionesTransicion,
     alCambiarPuntoMedio: () => void
   ) => void;
+  dispararAuthMotion: (kind: MotoRentAuthEvent["kind"]) => void;
+  headerLogoRef: RefObject<HTMLAnchorElement | null>;
   enTransicion: boolean;
 }
 
+const defaultLogoRef: RefObject<HTMLAnchorElement | null> = { current: null };
+
 const TransitionContext = createContext<TransitionContextValue>({
   ejecutarTransicion: (_opciones, alCambiar) => alCambiar(),
+  dispararAuthMotion: () => {},
+  headerLogoRef: defaultLogoRef,
   enTransicion: false,
 });
 
@@ -58,6 +66,9 @@ function prefiereMovimientoReducido(): boolean {
 
 export function TransitionProvider({ children }: { children: ReactNode }) {
   const [overlay, setOverlay] = useState<EstadoOverlay | null>(null);
+  const [authEvent, setAuthEvent] = useState<MotoRentAuthEvent | null>(null);
+  const headerLogoRef = useRef<HTMLAnchorElement | null>(null);
+  const authSeqRef = useRef(0);
   const timersRef = useRef<number[]>([]);
 
   const limpiarTimers = () => {
@@ -65,9 +76,22 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     timersRef.current = [];
   };
 
+  const dispararAuthMotion = useCallback((kind: MotoRentAuthEvent["kind"]) => {
+    authSeqRef.current += 1;
+    setAuthEvent({ kind, id: `${kind}-${authSeqRef.current}-${Date.now()}` });
+  }, []);
+
   const ejecutarTransicion = useCallback(
     (opciones: OpcionesTransicion, alCambiarPuntoMedio: () => void) => {
       limpiarTimers();
+
+      // Login y logout usan las nuevas animaciones aprobadas (MotoRentAuthMotion)
+      if (opciones.tipo === "login" || opciones.tipo === "logout") {
+        alCambiarPuntoMedio();
+        dispararAuthMotion(opciones.tipo);
+        return;
+      }
+
       const reducido = prefiereMovimientoReducido();
       const contenido = construirContenidoTransicion(
         opciones.tipo,
@@ -93,14 +117,21 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
 
       timersRef.current = [tMedio, tSalida, tFin];
     },
-    []
+    [dispararAuthMotion]
   );
 
   return (
     <TransitionContext.Provider
-      value={{ ejecutarTransicion, enTransicion: overlay !== null }}
+      value={{
+        ejecutarTransicion,
+        dispararAuthMotion,
+        headerLogoRef,
+        enTransicion: overlay !== null,
+      }}
     >
       {children}
+
+      <MotoRentAuthMotion event={authEvent} targetRef={headerLogoRef} />
 
       {overlay && (
         <div

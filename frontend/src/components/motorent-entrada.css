@@ -1,0 +1,52 @@
+/* Capa de intro diaria (1 vez por día en hora de Bogotá) */
+.mr-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #080808;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mr-stage {
+  width: min(84vw, 620px, 220vh);
+  aspect-ratio: 620 / 180;
+  pointer-events: none;
+}
+
+.mr-flying {
+  position: fixed;
+  z-index: 2601;
+  pointer-events: none;
+  visibility: hidden;
+  transform-origin: 0 0;
+}
+
+.mr-flying svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.mr-flying .mr-logo-outline {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.mr-logo-outline path {
+  fill: none;
+  stroke: #f6f4ef;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mr-logo-outline > path {
+  stroke: #ff794c;
+  stroke-width: 4.8;
+}

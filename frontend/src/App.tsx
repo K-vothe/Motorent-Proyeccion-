@@ -2,7 +2,8 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
-import { TransitionProvider } from "./components/SessionTransitionOverlay";
+import { MotoRentEntradaOverlay } from "./components/MotoRentEntradaOverlay";
+import { TransitionProvider, useAppTransition } from "./components/SessionTransitionOverlay";
 import { ToastProvider } from "./components/UiFeedback";
 import ProtectedRoute from "./components/ProtectedRoute";
 import RoleRoute from "./components/RoleRoute";
@@ -43,6 +44,11 @@ function RouteFallback() {
   );
 }
 
+function EntradaDiariaBridge() {
+  const { headerLogoRef } = useAppTransition();
+  return <MotoRentEntradaOverlay targetRef={headerLogoRef} />;
+}
+
 function App() {
   return (
     <ToastProvider>
@@ -53,6 +59,7 @@ function App() {
           </a>
 
           <Navbar />
+          <EntradaDiariaBridge />
 
           <div id="contenido-principal" tabIndex={-1}>
             <Suspense fallback={<RouteFallback />}>
