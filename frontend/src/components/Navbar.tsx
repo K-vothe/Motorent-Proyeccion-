@@ -305,8 +305,28 @@ function Navbar() {
         ))}
       </nav>
 
-      {/* DERECHA: ROL ACTIVO, NOTIFICACIONES Y PERFIL (O ACCESO INVITADO) */}
+      {/* DERECHA: TEMA DIURNO/NOCTURNO, ROL ACTIVO, NOTIFICACIONES Y PERFIL */}
       <div className="navbar-right">
+        <button
+          type="button"
+          className="icon-button theme-toggle-btn"
+          onClick={alternarTemaRapido}
+          aria-label={
+            temaEfectivo === "oscuro"
+              ? "Cambiar a modo diurno"
+              : "Cambiar a modo nocturno"
+          }
+          title={
+            temaEfectivo === "oscuro" ? "Modo diurno" : "Modo nocturno"
+          }
+        >
+          {temaEfectivo === "oscuro" ? (
+            <IconSun size={17} />
+          ) : (
+            <IconMoon size={17} />
+          )}
+        </button>
+
         {haySesion ? (
           <>
             {/* Insignia sutil del rol con el que está operando el usuario */}

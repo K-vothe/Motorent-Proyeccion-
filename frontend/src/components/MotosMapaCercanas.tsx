@@ -6,6 +6,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // Servimos el Web Worker como archivo estático desde /public para evitar fallos de empaquetado en Vite/Vercel
 maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
 import { IconMoto, IconShieldCheck } from "./Icons";
+import { ScrollRevealText } from "./ScrollRevealText";
 import { formatearMiles, type MotoCatalogo } from "../utils/moto.utils";
 import "./MotosMapaCercanas.css";
 
@@ -310,7 +311,7 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
         <div className="map-section-head">
           <div>
             <span className="section-eyebrow">RADAR DE DISPONIBILIDAD EN VIVO</span>
-            <h2>Motocicletas cerca de ti</h2>
+            <ScrollRevealText as="h2" mode="chars" text="Motocicletas cerca de ti" />
             <p>
               Mostrando{" "}
               <strong className="tabular-nums">{motosEnMapa.length}</strong>{" "}

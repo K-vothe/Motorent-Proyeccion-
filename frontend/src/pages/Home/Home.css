@@ -1447,3 +1447,76 @@
 .footer-logo-svg g {
   fill: #ffffff;
 }
+
+
+/* ========================================================================== */
+/* 13. SIMULADOR CON DELINEADO DINÁMICO (AZUL EN DIURNO / NARANJA EN NOCTURNO)*/
+/* ========================================================================== */
+.section-owner-banner .owner-calculator {
+  background: radial-gradient(circle at 0% 0%, rgba(59, 111, 212, 0.28) 0%, #060910 52%, #030508 100%);
+  border: 1.5px solid rgba(102, 149, 242, 0.65);
+  box-shadow: 0 0 0 1px rgba(102, 149, 242, 0.14), 0 22px 44px -18px rgba(10, 26, 58, 0.45);
+  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.section-owner-banner .owner-calculator .calc-eyebrow {
+  color: #6e98eb;
+}
+
+.section-owner-banner .owner-calculator .calc-big-number span {
+  color: #82a8f5;
+}
+
+.section-owner-banner .owner-calculator .calc-control input[type="range"] {
+  accent-color: #6695f2;
+}
+
+.section-owner-banner .owner-calculator .calc-breakdown {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.section-owner-banner .owner-calculator .calc-breakdown-net strong {
+  color: #8bb0f8;
+}
+
+.section-owner-banner .owner-calculator .btn-owner-cta {
+  background-color: #5b8af0;
+  color: #ffffff;
+}
+
+@media (hover: hover) {
+  .section-owner-banner .owner-calculator .btn-owner-cta:hover {
+    background-color: #4676e0;
+  }
+}
+
+/* Variante Modo Nocturno: resplandor y delineado cálido naranja */
+:root[data-theme="dark"] .section-owner-banner .owner-calculator {
+  background: radial-gradient(circle at 0% 0%, rgba(255, 116, 68, 0.28) 0%, #0b0706 52%, #050505 100%);
+  border-color: rgba(255, 134, 92, 0.65);
+  box-shadow: 0 0 0 1px rgba(255, 134, 92, 0.16), 0 22px 44px -18px rgba(255, 90, 31, 0.22);
+}
+
+:root[data-theme="dark"] .section-owner-banner .owner-calculator .calc-eyebrow {
+  color: #ff8e66;
+}
+
+:root[data-theme="dark"] .section-owner-banner .owner-calculator .calc-big-number span,
+:root[data-theme="dark"] .section-owner-banner .owner-calculator .calc-breakdown-net strong {
+  color: #ff9c78;
+}
+
+:root[data-theme="dark"] .section-owner-banner .owner-calculator .calc-control input[type="range"] {
+  accent-color: #ff8c66;
+}
+
+:root[data-theme="dark"] .section-owner-banner .owner-calculator .btn-owner-cta {
+  background-color: #ff6a3d;
+}
+
+@media (hover: hover) {
+  :root[data-theme="dark"] .section-owner-banner .owner-calculator .btn-owner-cta:hover {
+    background-color: #e8582c;
+  }
+}

@@ -6,6 +6,7 @@ import catCiudad from "../../assets/imagenes/cat-ciudad.jpg";
 import catTrabajo from "../../assets/imagenes/cat-trabajo.jpg";
 import { IconCheckCircle } from "../../components/Icons";
 import { MotoRentLogo } from "../../components/MotoRentLogo";
+import { ScrollRevealText } from "../../components/ScrollRevealText";
 import { obtenerCatalogoMotos } from "../../services/motos.service";
 import { formatearMiles, type MotoCatalogo } from "../../utils/moto.utils";
 import "./Home.css";
@@ -195,7 +196,7 @@ function Home() {
           <div className="section-top-row">
             <div>
               <span className="section-eyebrow">ELIGE SEGÚN TU PLAN</span>
-              <h2>Una categoría para cada ruta</h2>
+              <ScrollRevealText as="h2" mode="chars" text="Una categoría para cada ruta" />
             </div>
             <Link to="/motos" className="btn-outline-link">
               Ver todo el catálogo <span aria-hidden="true">→</span>
@@ -244,12 +245,17 @@ function Home() {
             <div className="owner-layout">
               <div className="owner-intro">
                 <span className="badge-highlight">PARA PROPIETARIOS · 85 % NETO</span>
-                <h2>Tu moto estacionada puede pagarse sola</h2>
-                <p>
-                  Publica tu motocicleta gratis, define tu tarifa diaria y aprueba solo a
-                  los conductores con los que te sientas cómodo. Cada renta queda
-                  documentada con verificación KYC, contrato SHA-256 y actas fotográficas.
-                </p>
+                <ScrollRevealText
+                  as="h2"
+                  mode="chars"
+                  text="Tu moto estacionada puede pagarse sola"
+                />
+                <ScrollRevealText
+                  as="p"
+                  mode="words"
+                  className="owner-intro-desc"
+                  text="Publica tu motocicleta gratis, define tu tarifa diaria y aprueba solo a los conductores con los que te sientas cómodo. Cada renta queda documentada con verificación KYC, contrato SHA-256 y actas fotográficas."
+                />
 
                 <div className="owner-perks-compact">
                   <div className="perk-line">
@@ -357,11 +363,12 @@ function Home() {
           <div className="how-split">
             <div className="how-intro">
               <span className="section-eyebrow">DE LA SOLICITUD A LA RUTA</span>
-              <h2>Cómo funciona MotoRent</h2>
-              <p>
-                Cuatro pasos claros diseñados para proteger tanto al propietario como al
-                conductor, sin trámites presenciales innecesarios.
-              </p>
+              <ScrollRevealText as="h2" mode="chars" text="Cómo funciona MotoRent" />
+              <ScrollRevealText
+                as="p"
+                mode="words"
+                text="Cuatro pasos claros diseñados para proteger tanto al propietario como al conductor, sin trámites presenciales innecesarios."
+              />
               <Link to="/motos" className="btn-outline-link">
                 Empezar a explorar →
               </Link>
@@ -419,8 +426,12 @@ function Home() {
         <section id="faq" className="section-faq">
           <div className="section-header">
             <span className="section-eyebrow">RESPUESTAS CLARAS</span>
-            <h2>Preguntas frecuentes</h2>
-            <p>Todo lo que necesitas saber antes de reservar o publicar tu motocicleta</p>
+            <ScrollRevealText as="h2" mode="chars" text="Preguntas frecuentes" />
+            <ScrollRevealText
+              as="p"
+              mode="words"
+              text="Todo lo que necesitas saber antes de reservar o publicar tu motocicleta"
+            />
           </div>
 
           <div className="faq-list">
@@ -451,11 +462,16 @@ function Home() {
           <div className="final-cta-card">
             <div>
               <span className="section-eyebrow">EMPIEZA HOY EN MINUTOS</span>
-              <h2>¿Listo para rodar o monetizar tu moto?</h2>
-              <p>
-                Únete a la comunidad verificada de motociclistas en Colombia. Registro
-                gratuito y sin costos ocultos.
-              </p>
+              <ScrollRevealText
+                as="h2"
+                mode="chars"
+                text="¿Listo para rodar o monetizar tu moto?"
+              />
+              <ScrollRevealText
+                as="p"
+                mode="words"
+                text="Únete a la comunidad verificada de motociclistas en Colombia. Registro gratuito y sin costos ocultos."
+              />
             </div>
             <div className="final-cta-actions">
               <Link to="/motos" className="btn-primary-cta">
