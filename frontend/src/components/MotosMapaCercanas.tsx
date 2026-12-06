@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+
+// Servimos el Web Worker como archivo estático desde /public para evitar fallos de empaquetado en Vite/Vercel
+maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
 import { IconMoto, IconShieldCheck } from "./Icons";
 import { formatearMiles, type MotoCatalogo } from "../utils/moto.utils";
 import "./MotosMapaCercanas.css";
@@ -73,6 +76,7 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
   const mapaContenedorRef = useRef<HTMLDivElement | null>(null);
   const mapaInstanciaRef = useRef<maplibregl.Map | null>(null);
   const marcadoresRef = useRef<maplibregl.Marker[]>([]);
+  const estiloCargadoRef = useRef<string | null>(null);
 
   const [centro, setCentro] = useState<Coordenada>(CIUDADES_COLOMBIA["Bogotá"]);
   const [ciudadActiva, setCiudadActiva] = useState<string>("Bogotá");
@@ -176,9 +180,12 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
     const el = mapaContenedorRef.current;
     if (!el || mapaInstanciaRef.current) return;
 
+    const estiloInicial = esTemaOscuroActual() ? ESTILO_OSCURO : ESTILO_CLARO;
+    estiloCargadoRef.current = estiloInicial;
+
     const map = new maplibregl.Map({
       container: el,
-      style: esTemaOscuroActual() ? ESTILO_OSCURO : ESTILO_CLARO,
+      style: estiloInicial,
       center: [centro.lng, centro.lat],
       zoom: 12.6,
       pitch: 18,
@@ -189,22 +196,29 @@ export default function MotosMapaCercanas({ motos, cargando }: Props) {
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
 
+    map.on("load", () => {
+      map.resize();
+    });
+
     mapaInstanciaRef.current = map;
 
     return () => {
       marcadoresRef.current.forEach((m) => m.remove());
       marcadoresRef.current = [];
+      estiloCargadoRef.current = null;
       map.remove();
       mapaInstanciaRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sincronizar estilo claro/oscuro del mapa vectorial
+  // Sincronizar estilo claro/oscuro del mapa vectorial SOLO cuando realmente cambia el tema
   useEffect(() => {
     const map = mapaInstanciaRef.current;
-    if (!map) return;
-    map.setStyle(temaOscuro ? ESTILO_OSCURO : ESTILO_CLARO);
+    const nuevoEstilo = temaOscuro ? ESTILO_OSCURO : ESTILO_CLARO;
+    if (!map || estiloCargadoRef.current === nuevoEstilo) return;
+    estiloCargadoRef.current = nuevoEstilo;
+    map.setStyle(nuevoEstilo);
   }, [temaOscuro]);
 
   // Volar suavemente al centro elegido
