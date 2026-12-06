@@ -289,3 +289,8 @@
     animation: none !important;
   }
 }
+
+
+:root[data-theme="dark"] .mr-transition-brand svg g {
+  fill: #f1f5f9;
+}

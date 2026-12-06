@@ -1435,3 +1435,15 @@
     padding: 20px;
   }
 }
+
+
+.footer-logo-svg {
+  display: block;
+  width: 150px;
+  height: auto;
+  overflow: visible;
+}
+
+.footer-logo-svg g {
+  fill: #ffffff;
+}

@@ -346,3 +346,15 @@
     margin-bottom: 22px;
   }
 }
+
+
+.auth-brand-svg {
+  display: block;
+  width: 158px;
+  height: auto;
+  overflow: visible;
+}
+
+:root[data-theme="dark"] .auth-brand-svg g {
+  fill: #f1f5f9;
+}

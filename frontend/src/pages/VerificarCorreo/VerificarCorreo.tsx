@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
-import logo from "../../assets/logo/logo.png";
+import { MotoRentLogo } from "../../components/MotoRentLogo";
 import { API_URL } from "../../services/motos.service";
 import "../Login/Login.css";
 
@@ -41,10 +41,7 @@ function VerificarCorreo() {
 
       <div className="auth-card" style={{ textAlign: "center" }}>
         <div className="auth-brand">
-          <img src={logo} alt="MotoRent" className="auth-logo" />
-          <span className="auth-brand-name">
-            <span>MOTO</span>RENT
-          </span>
+          <MotoRentLogo className="auth-brand-svg" />
         </div>
 
         {/* 1. ESTADO: CARGANDO */}

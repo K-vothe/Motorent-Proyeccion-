@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import logo from "../../assets/logo/logo.png";
+import { MotoRentLogo } from "../../components/MotoRentLogo";
 import { API_URL } from "../../services/motos.service";
 import "../Login/Login.css";
 
@@ -58,10 +58,7 @@ function ForgotPassword() {
 
       <div className="auth-card">
         <div className="auth-brand">
-          <img src={logo} alt="MotoRent" className="auth-logo" />
-          <span className="auth-brand-name">
-            <span>MOTO</span>RENT
-          </span>
+          <MotoRentLogo className="auth-brand-svg" />
         </div>
 
         <h1>Recuperar contraseña</h1>

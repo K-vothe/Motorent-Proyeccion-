@@ -5,6 +5,7 @@ import catViaje from "../../assets/imagenes/cat-viaje.jpg";
 import catCiudad from "../../assets/imagenes/cat-ciudad.jpg";
 import catTrabajo from "../../assets/imagenes/cat-trabajo.jpg";
 import { IconCheckCircle } from "../../components/Icons";
+import { MotoRentLogo } from "../../components/MotoRentLogo";
 import { obtenerCatalogoMotos } from "../../services/motos.service";
 import { formatearMiles, type MotoCatalogo } from "../../utils/moto.utils";
 import "./Home.css";
@@ -473,7 +474,7 @@ function Home() {
         <div className="footer-content">
           <div className="footer-brand">
             <div className="footer-logo">
-              <span>MOTO</span>RENT
+              <MotoRentLogo className="footer-logo-svg" />
             </div>
             <p className="footer-text">
               Plataforma de alquiler de motocicletas verificadas en Colombia con contrato

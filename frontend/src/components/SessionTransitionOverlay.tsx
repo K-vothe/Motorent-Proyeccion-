@@ -9,6 +9,7 @@ import {
 } from "react";
 import { IconKey, IconLogout, IconMoto, IconShieldCheck } from "./Icons";
 import { MotoRentAuthMotion, type MotoRentAuthEvent } from "./MotoRentAuthMotion";
+import { MotoRentLogo } from "./MotoRentLogo";
 import {
   construirContenidoTransicion,
   extraerPrimerNombre,
@@ -142,7 +143,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         >
           <div className="mr-transition-card">
             <div className="mr-transition-brand">
-              <span>MOTO</span>RENT
+              <MotoRentLogo style={{ width: 148, height: "auto", display: "block" }} />
             </div>
 
             {/* EMBLEMA ANIMADO ADAPTADO AL TIPO DE TRANSICIÓN */}

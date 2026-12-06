@@ -1,5 +1,5 @@
 import "./Register.css";
-import logo from "../../assets/logo/logo.png";
+import { MotoRentLogo } from "../../components/MotoRentLogo";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAppTransition } from "../../components/SessionTransitionOverlay";
@@ -160,10 +160,7 @@ function Register() {
 
       <form className="auth-card register-card" onSubmit={handleSubmit}>
         <div className="auth-brand">
-          <img src={logo} alt="MotoRent" className="auth-logo" />
-          <span className="auth-brand-name">
-            <span>MOTO</span>RENT
-          </span>
+          <MotoRentLogo className="auth-brand-svg" />
         </div>
 
         <h1>Crea tu cuenta</h1>

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import logo from "../../assets/logo/logo.png";
+import { MotoRentLogo } from "../../components/MotoRentLogo";
 import { IconEye, IconEyeOff } from "../../components/Icons";
 import { useAppTransition } from "../../components/SessionTransitionOverlay";
 import { limpiarEstadoRolTemporal } from "../../utils/rolActivo.storage";
@@ -114,10 +114,7 @@ function Login() {
 
       <form className="auth-card" onSubmit={handleSubmit}>
         <div className="auth-brand">
-          <img src={logo} alt="MotoRent" className="auth-logo" />
-          <span className="auth-brand-name">
-            <span>MOTO</span>RENT
-          </span>
+          <MotoRentLogo className="auth-brand-svg" />
         </div>
 
         <h1>Iniciar sesión</h1>
