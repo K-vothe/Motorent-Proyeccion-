@@ -104,14 +104,14 @@
 /* Escenario Mapa + Tarjeta lateral */
 .map-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(255px, 330px);
+  gap: 16px;
   align-items: stretch;
 }
 
 .map-canvas {
   width: 100%;
-  height: 410px;
+  height: 100%;
   min-height: 360px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
@@ -177,7 +177,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 18px 20px;
+  padding: 15px 16px;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-xs);
@@ -203,52 +203,52 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .map-selected-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
   background: var(--status-success-bg);
   color: var(--status-success-fg);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .map-distance-pill {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--text-muted);
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
 }
 
 .map-selected-card h3 {
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 800;
   color: var(--text-main);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .map-selected-specs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 18px;
+  gap: 5px;
+  margin-bottom: 12px;
 }
 
 .map-selected-specs span {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--text-body);
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  padding: 4px 9px;
+  padding: 3px 8px;
   border-radius: var(--radius-xs);
 }
 
@@ -256,18 +256,18 @@
   display: flex;
   align-items: baseline;
   gap: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .map-selected-price strong {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--text-main);
 }
 
 .map-selected-price span {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
@@ -276,14 +276,14 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 13px 18px;
+  padding: 10px 14px;
   border-radius: var(--radius-md);
   background: var(--accent);
   color: #ffffff;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   transition: background-color var(--dur-fast) var(--ease-out);
 }
 
@@ -295,25 +295,25 @@
 
 .map-nearby-list {
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-subtle);
 }
 
 .map-nearby-title {
   display: block;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .map-nearby-list ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .map-nearby-row {
@@ -322,12 +322,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 11px;
+  padding: 7px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: var(--bg-subtle);
   color: var(--text-main);
-  font-size: 13px;
+  font-size: 12.5px;
   cursor: pointer;
   text-align: left;
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
@@ -437,13 +437,24 @@
 
 @media (max-width: 960px) {
   .map-stage {
+    grid-template-columns: minmax(0, 1.3fr) minmax(235px, 285px);
+    gap: 14px;
+  }
+
+  .map-canvas {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 720px) {
+  .map-stage {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
   .map-canvas {
-    height: 310px;
-    min-height: 280px;
+    height: 290px;
+    min-height: 260px;
   }
 }
 

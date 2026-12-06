@@ -696,8 +696,8 @@
 
 .owner-layout {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 52px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 420px);
+  gap: clamp(24px, 4vw, 48px);
   align-items: center;
 }
 
@@ -1140,11 +1140,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .owner-layout {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
   .final-cta-card {
     flex-direction: column;
     align-items: flex-start;
@@ -1453,11 +1448,11 @@
 /* 13. SIMULADOR COMPACTO SIN LUZ DE ESQUINA (AZUL DIURNO / NARANJA NOCTURNO) */
 /* ========================================================================== */
 .section-owner-banner .owner-calculator {
-  max-width: 470px;
+  max-width: 420px;
   width: 100%;
   justify-self: end;
-  padding: 22px 24px;
-  gap: 15px;
+  padding: 20px 22px;
+  gap: 13px;
   background: #080b12;
   border: 1px solid rgba(102, 149, 242, 0.28);
   box-shadow: none;
@@ -1590,10 +1585,15 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 760px) {
+  .owner-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
   .section-owner-banner .owner-calculator {
-    max-width: 100%;
-    justify-self: stretch;
+    max-width: 460px;
+    justify-self: center;
   }
 }
 
@@ -1603,6 +1603,7 @@
   }
 
   .section-owner-banner .owner-calculator {
+    max-width: 100%;
     padding: 18px 16px;
     gap: 12px;
     border-radius: var(--radius-lg);
