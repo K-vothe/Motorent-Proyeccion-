@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import heroMotoPro from "../../assets/imagenes/hero-motorent-pro.jpg";
-import motoFallback from "../../assets/imagenes/moto1.jpeg";
+import MotosMapaCercanas from "../../components/MotosMapaCercanas";
 import {
   IconCalendar,
   IconCheckCircle,
@@ -12,7 +11,7 @@ import {
   IconShieldCheck,
   IconWallet,
 } from "../../components/Icons";
-import { API_URL, obtenerCatalogoMotos } from "../../services/motos.service";
+import { obtenerCatalogoMotos } from "../../services/motos.service";
 import { formatearMiles, type MotoCatalogo } from "../../utils/moto.utils";
 import "./Home.css";
 
@@ -49,14 +48,6 @@ const FAQS: FaqItem[] = [
   },
 ];
 
-function resolverPortada(fotoPortada?: string | null): string {
-  if (!fotoPortada) return motoFallback;
-  if (fotoPortada.startsWith("http://") || fotoPortada.startsWith("https://") || fotoPortada.startsWith("data:")) {
-    return fotoPortada;
-  }
-  return `${API_URL}${fotoPortada.startsWith("/") ? "" : "/"}${fotoPortada}`;
-}
-
 function Home() {
   const navigate = useNavigate();
 
@@ -64,8 +55,8 @@ function Home() {
   const [busqueda, setBusqueda] = useState("");
   const [categoriaHero, setCategoriaHero] = useState("");
 
-  // Vitrina viva conectada al catálogo real
-  const [motosDestacadas, setMotosDestacadas] = useState<MotoCatalogo[]>([]);
+  // Motocicletas reales para el mapa de cercanía
+  const [motosDisponibles, setMotosDisponibles] = useState<MotoCatalogo[]>([]);
   const [cargandoMotos, setCargandoMotos] = useState(true);
 
   // Calculadora interactiva de ingresos para propietarios (85% neto)
@@ -83,7 +74,7 @@ function Home() {
         const disponibles = res.data.filter(
           (m) => !m.status || m.status === "AVAILABLE"
         );
-        setMotosDestacadas(disponibles.slice(0, 6));
+        setMotosDisponibles(disponibles);
       }
       setCargandoMotos(false);
     });
@@ -109,18 +100,8 @@ function Home() {
   return (
     <div className="home">
       <main>
-        {/* 1. HERO FULL-BLEED CON BUSCADOR REAL INTEGRADO */}
-        <section className="hero" aria-label="Portada MotoRent Colombia">
-          <div className="hero-media" aria-hidden="true">
-            <img
-              src={heroMotoPro}
-              alt=""
-              className="hero-bg-img"
-              fetchPriority="high"
-            />
-            <div className="hero-scrim" />
-          </div>
-
+        {/* 1. HERO EDITORIAL LIMPIO (SIN FONDO DE FOTO) + BUSCADOR INTEGRADO */}
+        <section className="hero hero--clean" aria-label="Portada MotoRent Colombia">
           <div className="hero-inner">
             <div className="hero-content">
               <span className="hero-badge">
@@ -175,12 +156,12 @@ function Home() {
               </form>
 
               <div className="hero-subactions">
-                <a href="#propietarios" className="hero-inline-link">
-                  ¿Tienes moto? Calcula cuánto puedes ganar al mes ↓
+                <a href="#mapa-cercanas" className="hero-inline-link">
+                  Ver motos cerca de ti en el mapa ↓
                 </a>
                 <span className="hero-subsep" aria-hidden="true">·</span>
-                <a href="#vitrina" className="hero-inline-link">
-                  Ver flota disponible ahora
+                <a href="#propietarios" className="hero-inline-link">
+                  ¿Tienes moto? Calcula tus ingresos mensuales
                 </a>
               </div>
             </div>
@@ -232,87 +213,8 @@ function Home() {
           </div>
         </section>
 
-        {/* 3. VITRINA VIVA — FLOTA REAL DEL CATÁLOGO */}
-        <section id="vitrina" className="section-showcase">
-          <div className="section-top-row">
-            <div>
-              <span className="section-eyebrow">FLOTA DISPONIBLE HOY</span>
-              <h2>Motocicletas listas para rodar</h2>
-              <p>Precios transparentes por día. Elige una moto y revisa disponibilidad al instante.</p>
-            </div>
-            <Link to="/motos" className="btn-outline-link">
-              Explorar catálogo completo <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-
-          {cargandoMotos ? (
-            <div className="showcase-grid" aria-busy="true">
-              {[1, 2, 3].map((n) => (
-                <div key={n} className="showcase-skeleton">
-                  <div className="sk-photo" />
-                  <div className="sk-line sk-line-lg" />
-                  <div className="sk-line sk-line-sm" />
-                </div>
-              ))}
-            </div>
-          ) : motosDestacadas.length > 0 ? (
-            <div className="showcase-grid">
-              {motosDestacadas.map((moto) => {
-                const tarifa = Number(moto.dailyRate) || 0;
-                return (
-                  <Link
-                    key={moto.id}
-                    to="/motos"
-                    className="showcase-card"
-                  >
-                    <div className="showcase-photo-wrap">
-                      <img
-                        src={resolverPortada(moto.fotoPortada)}
-                        alt={`${moto.brand} ${moto.model} ${moto.year}`}
-                        loading="lazy"
-                      />
-                      <span className="showcase-pill">Disponible</span>
-                    </div>
-
-                    <div className="showcase-body">
-                      <div className="showcase-head">
-                        <h3>
-                          {moto.brand} {moto.model}
-                        </h3>
-                        <span className="showcase-year mono">{moto.year}</span>
-                      </div>
-
-                      <div className="showcase-specs">
-                        <span className="tabular-nums">{moto.displacement} cc</span>
-                        {typeof moto.KM === "number" && (
-                          <span className="tabular-nums">{formatearMiles(moto.KM)} km</span>
-                        )}
-                        {moto.color && <span>{moto.color}</span>}
-                      </div>
-
-                      <div className="showcase-footer">
-                        <div className="showcase-price">
-                          <strong className="tabular-nums">
-                            ${formatearMiles(tarifa)}
-                          </strong>
-                          <span>COP / día</span>
-                        </div>
-                        <span className="showcase-cta">Ver detalle →</span>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="showcase-empty">
-              <p>Consulta el catálogo completo para ver las motocicletas activas en este momento.</p>
-              <Link to="/motos" className="btn-primary-cta">
-                Abrir catálogo de motos →
-              </Link>
-            </div>
-          )}
-        </section>
+        {/* 3. MAPA INTERACTIVO DE MOTOCICLETAS CERCANAS + BANNER DE UBICACIÓN */}
+        <MotosMapaCercanas motos={motosDisponibles} cargando={cargandoMotos} />
 
         {/* 4. CATEGORÍAS POR ESTILO DE RUTA */}
         <section className="section-categories">
