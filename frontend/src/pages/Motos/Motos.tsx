@@ -95,7 +95,7 @@ function Motos() {
 
   // Filtros (panel de precisión oculto por defecto hasta que el usuario lo despliegue)
   const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
-  const [busqueda, setBusqueda] = useState("");
+  const [busqueda, setBusqueda] = useState(() => searchParams.get("q") || "");
   const [categoria, setCategoria] = useState(categoriaInicial);
   const [rangoCc, setRangoCc] = useState<RangoCilindraje>("TODOS");
   const [ccTexto, setCcTexto] = useState("");

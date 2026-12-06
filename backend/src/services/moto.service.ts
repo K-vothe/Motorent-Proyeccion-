@@ -1,5 +1,6 @@
 import * as motoRepository from "../repositories/moto.repository.js";
 import { obtenerPortadaMoto } from "./moto-galeria.service.js";
+import { obtenerCalificacionesPendientes } from "./resena.service.js";
 
 interface CrearMotoData {
   brand: string;
@@ -72,7 +73,15 @@ export const registrarMoto = async (userId: string, data: CrearMotoData) => {
     );
   }
 
-  // 3. Crear el recurso
+  // Bloqueo simétrico por reseñas obligatorias pendientes
+  const pendientes = await obtenerCalificacionesPendientes(userId);
+  if (pendientes.tienePendientes) {
+    throw new Error(
+      `Tienes ${pendientes.cantidad} calificación(es) obligatoria(s) pendiente(s). Complétalas en Mis rentas antes de publicar una nueva motocicleta.`
+    );
+  }
+
+  // 3. Crear el recurso (entra en PENDING_APPROVAL para revisión de Admin antes de salir al catálogo)
   const newMoto = await motoRepository.crearMoto({
     brand: String(brand).trim(),
     model: String(model).trim(),
@@ -83,6 +92,7 @@ export const registrarMoto = async (userId: string, data: CrearMotoData) => {
     color: String(color).trim(),
     KM: Math.round(kmNumero),
     ownerId: owner.id,
+    status: "PENDING_APPROVAL",
   });
 
   return newMoto;

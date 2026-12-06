@@ -2,6 +2,7 @@ import "./Navbar.css";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { leerUsuarioLocal } from "../services/dashboard.service";
+import { API_URL } from "../services/motos.service";
 import { obtenerEstadoVerificacionLocal } from "../services/verificacion.service";
 import {
   EVENTO_CAMBIO_ROL,
@@ -70,25 +71,56 @@ function Navbar() {
   const notifRef = useRef<HTMLDivElement>(null);
   const perfilRef = useRef<HTMLDivElement>(null);
 
-  // Notificaciones de ejemplo (se conectarán al backend en Fase 3)
-  const [notificaciones, setNotificaciones] = useState([
-    {
-      id: 1,
-      titulo: "Estado de verificación",
-      mensaje: "Revisa el progreso de tus documentos desde tu panel de control.",
-      tiempo: "Reciente",
-      leida: false,
-    },
-    {
-      id: 2,
-      titulo: "Recordatorio de plataforma",
-      mensaje: "Mantén tus datos de contacto actualizados en Mi Perfil.",
-      tiempo: "Hoy",
-      leida: true,
-    },
-  ]);
+  // Notificaciones reales conectadas al backend (GET /api/notificaciones)
+  const [notificaciones, setNotificaciones] = useState<
+    { id: string; titulo: string; mensaje: string; tiempo: string; ruta: string; leida: boolean }[]
+  >([]);
 
   const noLeidas = notificaciones.filter((n) => !n.leida).length;
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token || token === "undefined" || token === "null") {
+      return;
+    }
+
+    let activo = true;
+    fetch(`${API_URL}/api/notificaciones`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => {
+        if (!activo || !body) return;
+        const lista = Array.isArray(body?.data) ? body.data : [];
+        let leidasGuardadas: string[];
+        try {
+          const parsed = JSON.parse(localStorage.getItem("motorent_notif_leidas") || "[]");
+          leidasGuardadas = Array.isArray(parsed) ? parsed : [];
+        } catch {
+          leidasGuardadas = [];
+        }
+        const setLeidas = new Set(leidasGuardadas);
+        setNotificaciones(
+          lista.map(
+            (n: { id: string; titulo: string; mensaje: string; tiempo: string; ruta?: string }) => ({
+              id: String(n.id),
+              titulo: n.titulo,
+              mensaje: n.mensaje,
+              tiempo: n.tiempo,
+              ruta: n.ruta || "/rentas",
+              leida: setLeidas.has(String(n.id)),
+            })
+          )
+        );
+      })
+      .catch(() => {
+        // Silencioso si el servidor está despertando
+      });
+
+    return () => {
+      activo = false;
+    };
+  }, [location.pathname, menuNotificaciones]);
 
   // Escuchamos cambios de rol/sesión y preferencias (tema claro/oscuro)
   useEffect(() => {
@@ -225,7 +257,15 @@ function Navbar() {
   }
 
   function marcarLeidas() {
-    setNotificaciones((prev) => prev.map((n) => ({ ...n, leida: true })));
+    setNotificaciones((prev) => {
+      const ids = prev.map((n) => n.id);
+      try {
+        localStorage.setItem("motorent_notif_leidas", JSON.stringify(ids.slice(-50)));
+      } catch {
+        // Ignorar cuota de almacenamiento
+      }
+      return prev.map((n) => ({ ...n, leida: true }));
+    });
   }
 
   function alternarTemaRapido() {
@@ -303,16 +343,39 @@ function Navbar() {
                     )}
                   </div>
                   <div className="notif-list">
-                    {notificaciones.map((n) => (
-                      <div
-                        key={n.id}
-                        className={`notif-item ${!n.leida ? "unread" : ""}`}
-                      >
-                        <p className="notif-title">{n.titulo}</p>
-                        <p className="notif-desc">{n.mensaje}</p>
-                        <span className="notif-time">{n.tiempo}</span>
+                    {notificaciones.length === 0 ? (
+                      <div className="notif-item">
+                        <p className="notif-title">Todo al día</p>
+                        <p className="notif-desc">
+                          No tienes alertas pendientes en este momento.
+                        </p>
                       </div>
-                    ))}
+                    ) : (
+                      notificaciones.map((n) => (
+                        <div
+                          key={n.id}
+                          className={`notif-item ${!n.leida ? "unread" : ""}`}
+                          role="button"
+                          tabIndex={0}
+                          style={{ cursor: "pointer" }}
+                          onClick={() => {
+                            setMenuNotificaciones(false);
+                            navigate(n.ruta);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setMenuNotificaciones(false);
+                              navigate(n.ruta);
+                            }
+                          }}
+                        >
+                          <p className="notif-title">{n.titulo}</p>
+                          <p className="notif-desc">{n.mensaje}</p>
+                          <span className="notif-time">{n.tiempo}</span>
+                        </div>
+                      ))
+                    )}
                   </div>
                 </div>
               )}

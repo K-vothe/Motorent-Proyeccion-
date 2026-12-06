@@ -10,6 +10,7 @@ test("createMoto responde 201 cuando el registro es exitoso", async () => {
   const originalFindFirst = prisma.moto.findFirst;
   const originalFindUniqueOwner = prisma.owner.findUnique;
   const originalCreateMoto = prisma.moto.create;
+  const originalFindManyRental = prisma.rental.findMany;
 
   // Se sustituyen las funciones de persistencia por mocks controlados en memoria.
   // mockFindFirst simula que la placa NO existe previamente (retorna null).
@@ -34,6 +35,7 @@ test("createMoto responde 201 cuando el registro es exitoso", async () => {
   prisma.moto.findFirst = mockFindFirst as any;
   prisma.owner.findUnique = mockFindOwner as any;
   prisma.moto.create = mockCreateMoto as any;
+  prisma.rental.findMany = (async () => []) as any;
 
   try {
     // 2. Construcción de objetos simulados req y res adaptados al controlador real
@@ -130,6 +132,7 @@ test("createMoto responde 201 cuando el registro es exitoso", async () => {
     prisma.moto.findFirst = originalFindFirst;
     prisma.owner.findUnique = originalFindUniqueOwner;
     prisma.moto.create = originalCreateMoto;
+    prisma.rental.findMany = originalFindManyRental;
     await prisma.$disconnect();
   }
 });
@@ -138,6 +141,7 @@ test("createMoto responde 400 cuando el usuario no tiene perfil Owner aprobado",
   const originalFindFirst = prisma.moto.findFirst;
   const originalFindUniqueOwner = prisma.owner.findUnique;
   const originalCreateMoto = prisma.moto.create;
+  const originalFindManyRental = prisma.rental.findMany;
 
   const mockFindFirst = mock.fn(async () => null);
   const mockFindOwner = mock.fn(async () => ({
@@ -150,6 +154,7 @@ test("createMoto responde 400 cuando el usuario no tiene perfil Owner aprobado",
   prisma.moto.findFirst = mockFindFirst as any;
   prisma.owner.findUnique = mockFindOwner as any;
   prisma.moto.create = mockCreateMoto as any;
+  prisma.rental.findMany = (async () => []) as any;
 
   try {
     const req: any = {
@@ -191,6 +196,7 @@ test("createMoto responde 400 cuando el usuario no tiene perfil Owner aprobado",
     prisma.moto.findFirst = originalFindFirst;
     prisma.owner.findUnique = originalFindUniqueOwner;
     prisma.moto.create = originalCreateMoto;
+    prisma.rental.findMany = originalFindManyRental;
     await prisma.$disconnect();
   }
 });

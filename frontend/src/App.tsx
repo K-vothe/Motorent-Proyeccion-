@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import { TransitionProvider } from "./components/SessionTransitionOverlay";
@@ -16,7 +16,6 @@ import Perfil from "./pages/perfil/perfil";
 import PerfilPublico from "./pages/PerfilPublico/PerfilPublico";
 import Configuracion from "./pages/Configuracion/Configuracion";
 import Rentas from "./pages/Rentas/rentas";
-import Contrato from "./pages/Contrato/Contrato";
 import PublicarMoto from "./pages/Publicarmoto/publicarmoto";
 import ForgotPassword from "./pages/ForgotPassword/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword/ResetPassword";
@@ -51,7 +50,7 @@ function App() {
           <Route path="/perfil" element={<Perfil />} />
           <Route path="/configuracion" element={<Configuracion />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/contrato" element={<Contrato />} />
+          <Route path="/contrato" element={<Navigate to="/rentas" replace />} />
           <Route path="/verificar-renter" element={<VerificarRenter />} />
           <Route path="/verificar-owner" element={<VerificarOwner />} />
 

@@ -325,6 +325,13 @@ export async function aprobarRenta(
   if (renta.ownerApprovedAt) {
     throw new AppError("Esta solicitud ya fue aprobada", 409);
   }
+  const pendientes = await deps.obtenerPendientesResena(requester.id);
+  if (pendientes.bloqueado) {
+    throw new AppError(
+      `Tienes ${pendientes.totalPendientes} calificación(es) obligatoria(s) pendiente(s). Complétalas en Mis rentas antes de aprobar nuevas solicitudes.`,
+      409
+    );
+  }
   return deps.repo.aprobarRentaPorDueno(rentalId, deps.ahora());
 }
 
