@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { IconMoto, IconShieldCheck } from "./Icons";
 import { formatearMiles, type MotoCatalogo } from "../utils/moto.utils";
