@@ -43,9 +43,22 @@ function MotoCard({ moto, fotoPortada, fotoRespaldo, onVerDetalle }: MotoCardPro
           src={fotoPortada}
           alt={titulo}
           loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
           onError={(evento) => {
-            if (evento.currentTarget.src !== fotoRespaldo) {
-              evento.currentTarget.src = fotoRespaldo;
+            const img = evento.currentTarget;
+            const intentos = Number(img.dataset.retries ?? "0");
+            if (intentos < 2 && fotoPortada && img.src !== fotoRespaldo) {
+              img.dataset.retries = String(intentos + 1);
+              const esperaMs = (intentos + 1) * 700 + Math.floor(Math.random() * 500);
+              window.setTimeout(() => {
+                const sep = fotoPortada.includes("?") ? "&" : "?";
+                img.src = `${fotoPortada}${sep}_r=${intentos + 1}`;
+              }, esperaMs);
+              return;
+            }
+            if (img.src !== fotoRespaldo) {
+              img.src = fotoRespaldo;
             }
           }}
         />
