@@ -1450,7 +1450,7 @@
 
 
 /* ========================================================================== */
-/* 13. SIMULADOR COMPACTO CON DELINEADO SUTIL (AZUL DIURNO / NARANJA NOCTURNO)*/
+/* 13. SIMULADOR COMPACTO SIN LUZ DE ESQUINA (AZUL DIURNO / NARANJA NOCTURNO) */
 /* ========================================================================== */
 .section-owner-banner .owner-calculator {
   max-width: 470px;
@@ -1458,10 +1458,10 @@
   justify-self: end;
   padding: 22px 24px;
   gap: 15px;
-  background: radial-gradient(circle at 0% 0%, rgba(59, 111, 212, 0.16) 0%, #070a10 54%, #04060a 100%);
-  border: 1px solid rgba(102, 149, 242, 0.26);
-  box-shadow: 0 14px 32px -18px rgba(10, 26, 58, 0.35);
-  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  background: #080b12;
+  border: 1px solid rgba(102, 149, 242, 0.28);
+  box-shadow: none;
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
 }
 
 .section-owner-banner .owner-calculator .calc-big-number {
@@ -1481,7 +1481,7 @@
 }
 
 .section-owner-banner .owner-calculator .calc-breakdown {
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(255, 255, 255, 0.03);
   border-color: rgba(255, 255, 255, 0.08);
   padding: 11px 14px;
   gap: 6px;
@@ -1503,11 +1503,68 @@
   }
 }
 
-/* Variante Modo Nocturno: delineado fino y sutil en cobre/naranja */
+/* Encuadre fino de las 3 fotografías reales de categorías */
+.cat-photo-card--tall img {
+  object-position: center 68%;
+}
+.categories-bento .cat-photo-card:nth-child(2) img {
+  object-position: center 78%;
+}
+.categories-bento .cat-photo-card:nth-child(3) img {
+  object-position: center center;
+}
+
+/* ========================================================================== */
+/* 14. MODO NOCHE NEGRO PURO (#000000) SOLO EN LA LANDING PAGE                */
+/* ========================================================================== */
+:root[data-theme="dark"] .home {
+  background-color: #000000;
+  color: #ffffff;
+  --bg-main: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-card: #0a0a0a;
+  --bg-subtle: #141414;
+  --bg-elevated: #141414;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text-main: #ffffff;
+  --text-body: #d4d4d8;
+  --text-muted: #9ca3af;
+}
+
+:root[data-theme="dark"] .home .section-owner-banner,
+:root[data-theme="dark"] .home .footer {
+  background-color: #000000;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .home .hero-frame,
+:root[data-theme="dark"] .home .cat-photo-card,
+:root[data-theme="dark"] .home .map-canvas {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="dark"] .home .map-side-panel,
+:root[data-theme="dark"] .home .faq-item,
+:root[data-theme="dark"] .home .final-cta-card {
+  background-color: #0a0a0a;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .home .btn-outline-link,
+:root[data-theme="dark"] .home .btn-outline-dark {
+  background-color: #111111;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Simulador en modo noche: negro puro plano + delineado fino naranja sin luz de esquina */
 :root[data-theme="dark"] .section-owner-banner .owner-calculator {
-  background: radial-gradient(circle at 0% 0%, rgba(255, 116, 68, 0.15) 0%, #0b0807 54%, #060606 100%);
-  border-color: rgba(255, 134, 92, 0.26);
-  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.55);
+  background: #0a0a0a;
+  border-color: rgba(255, 134, 92, 0.3);
+  box-shadow: none;
 }
 
 :root[data-theme="dark"] .section-owner-banner .owner-calculator .calc-eyebrow {
