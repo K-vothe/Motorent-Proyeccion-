@@ -17,18 +17,26 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
-/* LOGO */
+/* LOGO (firma oficial MotoRentLogo idéntica a la animación) */
 .navbar-logo {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  width: clamp(128px, 14vw, 158px);
+  flex-shrink: 0;
   text-decoration: none;
-  color: #0F2537;
-  white-space: nowrap;
+  color: #111111;
+  line-height: 0;
 }
 
-.navbar-logo span {
-  color: #FF6A3D;
+.navbar-logo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+:root[data-theme="dark"] .navbar-logo-svg g {
+  fill: #f1f5f9;
 }
 
 /* ENLACES DEL CENTRO */

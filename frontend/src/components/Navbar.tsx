@@ -20,6 +20,7 @@ import {
   type ConfirmacionCambioPerfil,
 } from "../utils/transicion.utils";
 import { useAppTransition } from "./SessionTransitionOverlay";
+import { MotoRentLogo } from "./MotoRentLogo";
 import {
   EVENTO_PREFERENCIAS,
   detectarTemaOscuroSistema,
@@ -280,8 +281,9 @@ function Navbar() {
         ref={headerLogoRef}
         to={haySesion ? "/dashboard" : "/"}
         className="navbar-logo"
+        aria-label="MotoRent, inicio"
       >
-        <span>MOTO</span>RENT
+        <MotoRentLogo className="navbar-logo-svg" />
       </Link>
 
       {/* CENTRO: ENLACES ADAPTADOS AL ROL ACTIVO */}
