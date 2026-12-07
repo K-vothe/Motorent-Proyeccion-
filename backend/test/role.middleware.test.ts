@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { permitirRoles } from "../src/middleware/role.middleware.js";
+import { permitirRoles, crearPermitirPropietarioOAdmin } from "../src/middleware/role.middleware.js";
 
 function crearRespuestaSimulada() {
   return {
@@ -88,4 +88,32 @@ test("permitirRoles normaliza mayúsculas/minúsculas y permite el paso a ADMIN"
 
   assert.strictEqual(nextLlamado, true);
   assert.strictEqual(res.statusCode, 0);
+});
+
+test("permitirPropietarioOAdmin permite el paso a un usuario Dual (role USER con perfil Owner APPROVED)", async () => {
+  const middleware = crearPermitirPropietarioOAdmin(async (id) => id === "u-dual");
+  const req: any = { usuario: { id: "u-dual", role: "USER" } };
+  const res = crearRespuestaSimulada();
+  let nextLlamado = false;
+
+  await middleware(req, res as any, () => {
+    nextLlamado = true;
+  });
+
+  assert.strictEqual(nextLlamado, true);
+  assert.strictEqual(res.statusCode, 0);
+});
+
+test("permitirPropietarioOAdmin bloquea con 403 a un usuario sin perfil Owner aprobado", async () => {
+  const middleware = crearPermitirPropietarioOAdmin(async () => false);
+  const req: any = { usuario: { id: "u-renter", role: "RENTER" } };
+  const res = crearRespuestaSimulada();
+  let nextLlamado = false;
+
+  await middleware(req, res as any, () => {
+    nextLlamado = true;
+  });
+
+  assert.strictEqual(nextLlamado, false);
+  assert.strictEqual(res.statusCode, 403);
 });

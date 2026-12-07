@@ -2,7 +2,7 @@ import { Router } from "express";
 import { getMotos, createMoto } from "../controllers/moto.controller.js";
 import { getGaleriaMoto, postGaleriaMoto } from "../controllers/moto-galeria.controller.js";
 import { verificarToken } from "../middleware/auth.middleware.js";
-import { permitirRoles } from "../middleware/role.middleware.js";
+import { permitirPropietarioOAdmin } from "../middleware/role.middleware.js";
 
 const router = Router();
 
@@ -90,7 +90,7 @@ router.get("/motos", getMotos);
 router.post(
   "/create/moto",
   verificarToken,
-  permitirRoles("OWNER", "ADMIN"),
+  permitirPropietarioOAdmin,
   createMoto
 );
 
@@ -147,7 +147,7 @@ router.get("/motos/:id/galeria", getGaleriaMoto);
 router.post(
   "/motos/:id/galeria",
   verificarToken,
-  permitirRoles("OWNER", "ADMIN"),
+  permitirPropietarioOAdmin,
   postGaleriaMoto
 );
 
